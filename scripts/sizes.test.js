@@ -13,21 +13,21 @@ const manifest = {
   '_react.js': { file: 'assets/react.js' },
   '_parts.js': { file: 'assets/parts.js', imports: ['_react.js'] },
   '_base64.js': { file: 'assets/base64.js' },
-  'src/components/tool/TransformTool.jsx': {
+  'src/toolkit/TransformTool.jsx': {
     file: 'assets/TransformTool.js',
     isDynamicEntry: true,
     imports: ['_parts.js'],
   },
-  'src/tools/base64-encode/tool.js': {
+  'src/tools/encoding/base64-encode/tool.js': {
     file: 'assets/tool-a.js',
     isDynamicEntry: true,
     imports: ['_base64.js'],
   },
-  'src/tools/word-counter/tool.js': { file: 'assets/tool-b.js', isDynamicEntry: true },
-  'src/tools/word-counter/Tool.jsx': {
+  'src/tools/text/word-counter/tool.js': { file: 'assets/tool-b.js', isDynamicEntry: true },
+  'src/tools/text/word-counter/View.jsx': {
     file: 'assets/Tool-b.js',
     isDynamicEntry: true,
-    imports: ['_parts.js', 'src/tools/word-counter/tool.js'],
+    imports: ['_parts.js', 'src/tools/text/word-counter/tool.js'],
     css: ['assets/Tool-b.css'],
   },
 }
@@ -48,11 +48,11 @@ const sizes = {
 
 describe('staticClosure', () => {
   it('follows static imports', () => {
-    expect([...staticClosure(manifest, ['src/tools/word-counter/Tool.jsx'])].sort()).toEqual([
+    expect([...staticClosure(manifest, ['src/tools/text/word-counter/View.jsx'])].sort()).toEqual([
       '_parts.js',
       '_react.js',
-      'src/tools/word-counter/Tool.jsx',
-      'src/tools/word-counter/tool.js',
+      'src/tools/text/word-counter/View.jsx',
+      'src/tools/text/word-counter/tool.js',
     ])
   })
 
@@ -63,11 +63,11 @@ describe('staticClosure', () => {
 
 describe('measure', () => {
   it('counts shared code once, and each tool beyond it', () => {
-    const kinds = new Map([
-      ['base64-encode', 'transform'],
-      ['word-counter', 'custom'],
-    ])
-    expect(measure(manifest, kinds, (file) => sizes[file])).toEqual({
+    const tools = [
+      { slug: 'base64-encode', folder: 'encoding/base64-encode', kind: 'transform' },
+      { slug: 'word-counter', folder: 'text/word-counter', kind: 'custom' },
+    ]
+    expect(measure(manifest, tools, (file) => sizes[file])).toEqual({
       shared: 1000 + 2000 + 500 + 10000,
       tools: [
         { slug: 'base64-encode', bytes: 20 + 40 + 200 + 300 },

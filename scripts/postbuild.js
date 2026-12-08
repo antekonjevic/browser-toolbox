@@ -7,7 +7,7 @@ import { readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { LAUNCHED, SITE_URL } from '../src/config.js'
+import { LAUNCHED, SITE_URL } from '#site/config.js'
 import { addPolicy } from './csp.js'
 import {
   cacheVersion,
@@ -17,7 +17,7 @@ import {
   sitemapXml,
 } from './site-files.js'
 import { LIMITS, TOOL_SIZE_EXCEPTIONS, checkSizes, measure } from './sizes.js'
-import { sitePaths, toolSlugs } from './tool-folders.js'
+import { sitePaths, toolFolders } from './tool-folders.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..')
@@ -34,13 +34,15 @@ async function siteFiles() {
 
 // 0. Size limits, from Vite's manifest. Over a limit, the build fails.
 const manifest = JSON.parse(await readFile(path.join(site, '.vite/manifest.json'), 'utf8'))
-const kinds = new Map()
-for (const slug of toolSlugs()) {
-  kinds.set(slug, (await import(`../src/tools/${slug}/meta.js`)).default.kind)
-}
+const tools = await Promise.all(
+  toolFolders().map(async (tool) => ({
+    ...tool,
+    kind: (await import(`../src/tools/${tool.folder}/meta.js`)).default.kind,
+  })),
+)
 const sizes = measure(
   manifest,
-  kinds,
+  tools,
   (file) => gzipSync(readFileSync(path.join(site, file))).length,
 )
 const largest = [...sizes.tools].sort((a, b) => b.bytes - a.bytes)[0]

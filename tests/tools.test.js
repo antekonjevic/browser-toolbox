@@ -6,21 +6,20 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { readTable } from '../scripts/csv.js'
-import { toolSlugs } from '../scripts/tool-folders.js'
-import { categories } from '../src/categories.js'
-import { FIELD_TYPES, defaultValues } from '../src/lib/fields.js'
-import { cryptoRandom, seededRandom } from '../src/lib/random.js'
+import { toolFolders } from '../scripts/tool-folders.js'
+import { categories } from '#site/categories.js'
+import { FIELD_TYPES, defaultValues } from '#toolkit/fields.js'
+import { cryptoRandom, seededRandom } from '#lib/crypto/random.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const toolsDir = path.join(root, 'src/tools')
-const has = (slug, file) => existsSync(path.join(toolsDir, slug, file))
+const has = (tool, file) => existsSync(path.join(toolsDir, tool.category, tool.folder, file))
 
 const KINDS = ['transform', 'generate', 'calculate', 'custom']
 const META_KEYS = [
   'slug',
   'title',
   'description',
-  'category',
   'kind',
   'keywords',
   'related',
@@ -38,10 +37,12 @@ const csv = new Map(rows.map((row) => [row.slug, row]))
 const categoryIds = new Set(categories.map((category) => category.id))
 
 const tools = await Promise.all(
-  toolSlugs().map(async (folder) => ({
-    folder,
-    meta: (await import(`../src/tools/${folder}/meta.js`)).default,
-    module: await import(`../src/tools/${folder}/tool.js`),
+  // `folder` is the tool's own folder name; its parent folder is its category.
+  toolFolders().map(async ({ slug, category }) => ({
+    folder: slug,
+    category,
+    meta: (await import(`../src/tools/${category}/${slug}/meta.js`)).default,
+    module: await import(`../src/tools/${category}/${slug}/tool.js`),
   })),
 )
 const bySlug = new Map(tools.map((tool) => [tool.meta.slug, tool]))
@@ -90,9 +91,10 @@ describe('every tool folder', () => {
     titles.set(meta.title, (titles.get(meta.title) ?? 0) + 1)
   }
 
-  describe.each(tools)('$folder', ({ folder, meta, module }) => {
+  describe.each(tools)('$folder', ({ folder, category, meta, module }) => {
+    const tool = { folder, category }
     it('has the required metadata and nothing unknown', () => {
-      for (const key of ['slug', 'title', 'description', 'category', 'kind']) {
+      for (const key of ['slug', 'title', 'description', 'kind']) {
         expect(meta[key], key).toEqual(expect.any(String))
       }
       expect(meta.keywords.every((keyword) => typeof keyword === 'string')).toBe(true)
@@ -107,12 +109,12 @@ describe('every tool folder', () => {
       expect(row, 'row in tools.csv').toBeDefined()
       expect(row.status).toBe('planned')
       expect(meta.title).toBe(row.title)
-      expect(meta.category).toBe(row.category)
+      expect(category, 'the category folder').toBe(row.category)
       expect(meta.kind).toBe(row.kind)
     })
 
     it('has a valid category and kind', () => {
-      expect(categoryIds.has(meta.category)).toBe(true)
+      expect(categoryIds.has(category)).toBe(true)
       expect(KINDS).toContain(meta.kind)
     })
 
@@ -143,10 +145,10 @@ describe('every tool folder', () => {
     })
 
     it('has the files and exports its kind needs', () => {
-      expect(has(folder, 'Tool.jsx')).toBe(meta.kind === 'custom')
+      expect(has(tool, 'View.jsx')).toBe(meta.kind === 'custom')
       const examples = module.examples ?? []
       if (meta.kind === 'custom') {
-        expect(examples.length > 0 || has(folder, 'tool.e2e.js')).toBe(true)
+        expect(examples.length > 0 || has(tool, 'tool.e2e.js')).toBe(true)
         return
       }
       expect(examples.length).toBeGreaterThan(0)

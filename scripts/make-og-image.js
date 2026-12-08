@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
-import { SITE_DESCRIPTION, SITE_NAME } from '../src/config.js'
+import { SITE_DESCRIPTION, SITE_NAME } from '#site/config.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const icon = await readFile(path.join(root, 'public/favicon.svg'), 'utf8')

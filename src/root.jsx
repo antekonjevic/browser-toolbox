@@ -4,10 +4,10 @@ import '@mantine/notifications/styles.css'
 
 import { Center, ColorSchemeScript, Loader, MantineProvider, mantineHtmlProps } from '@mantine/core'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
-import { ErrorScreen } from './components/ErrorScreen.jsx'
-import { Shell } from './components/Shell.jsx'
-import { SITE_NAME } from './config.js'
-import { cssVariablesResolver, theme } from './theme.js'
+import { ErrorScreen } from '#site/ErrorScreen.jsx'
+import { Shell } from '#site/Shell.jsx'
+import { SITE_NAME } from '#site/config.js'
+import { cssVariablesResolver, theme } from '#site/theme.js'
 
 export const links = () => [{ rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }]
 

@@ -28,7 +28,12 @@ export default defineConfig({
     ],
     coverage: {
       provider: 'v8',
-      include: ['src/lib/**/*.js', 'src/tools/**/tool.js'],
+      include: [
+        'src/lib/**/*.js',
+        'src/site/**/*.js',
+        'src/toolkit/**/*.js',
+        'src/tools/**/tool.js',
+      ],
       exclude: ['**/*.test.js'],
       thresholds: { lines: 100 },
     },

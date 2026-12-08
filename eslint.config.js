@@ -26,8 +26,8 @@ export default [
     },
   },
   {
-    // Tool browser tests (src/tools/*/tool.e2e.js) run in Playwright, on Node.
-    files: ['*.config.js', 'scripts/**', 'tests/**', 'src/tools/*/tool.e2e.js'],
+    // Tool browser tests (tool.e2e.js in a tool's folder) run in Playwright, on Node.
+    files: ['*.config.js', 'scripts/**', 'tests/**', 'src/tools/*/*/tool.e2e.js'],
     languageOptions: { globals: globals.node },
   },
   {

@@ -1,6 +1,6 @@
 // Checks every page of the built site: loads cleanly, passes the
 // accessibility check in both themes, and carries the right tags.
-import { LAUNCHED, SITE_URL } from '../../src/config.js'
+import { LAUNCHED, SITE_URL } from '#site/config.js'
 import { sitePaths } from '../../scripts/tool-folders.js'
 import { axeViolations, expect, expectNoProblems, test } from './fixtures.js'
 

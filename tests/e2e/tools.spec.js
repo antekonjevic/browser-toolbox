@@ -2,17 +2,17 @@
 // interface is in the HTML without JavaScript, and tool code that fails to
 // load shows the error screen inside the site.
 import { existsSync } from 'node:fs'
-import { formatResult } from '../../src/lib/format.js'
-import { toolSlugs } from '../../scripts/tool-folders.js'
+import { formatResult } from '#toolkit/format.js'
+import { toolFolders } from '../../scripts/tool-folders.js'
 import { expect, expectAccessible, expectNoProblems, test } from './fixtures.js'
 
 const tools = await Promise.all(
-  toolSlugs().map(async (slug) => {
-    const e2e = new URL(`../../src/tools/${slug}/tool.e2e.js`, import.meta.url)
+  toolFolders().map(async ({ slug, folder }) => {
+    const e2e = new URL(`../../src/tools/${folder}/tool.e2e.js`, import.meta.url)
     return {
       slug,
-      meta: (await import(`../../src/tools/${slug}/meta.js`)).default,
-      module: await import(`../../src/tools/${slug}/tool.js`),
+      meta: (await import(`../../src/tools/${folder}/meta.js`)).default,
+      module: await import(`../../src/tools/${folder}/tool.js`),
       e2e: existsSync(e2e) ? (await import(e2e.href)).default : null,
     }
   }),

@@ -1,0 +1,20 @@
+// Sidebar order and headings.
+export const categories = [
+  { id: 'encoding', label: 'Encoding and decoding' },
+  { id: 'formatting', label: 'Formatting and validation' },
+  { id: 'code', label: 'Code converters' },
+  { id: 'generators', label: 'Generators' },
+  { id: 'text', label: 'Text utilities' },
+  { id: 'developer', label: 'Developer helpers' },
+  { id: 'web', label: 'Web and security headers' },
+  { id: 'time', label: 'Time and dates' },
+  { id: 'color', label: 'Color and CSS' },
+  { id: 'calculators', label: 'Calculators and converters' },
+  { id: 'math', label: 'Math and statistics' },
+  { id: 'finance', label: 'Finance and business' },
+  { id: 'security', label: 'Security and privacy' },
+  { id: 'audio', label: 'Audio' },
+  { id: 'cloud', label: 'Cloud and AI sizing' },
+  { id: 'misc', label: 'Miscellaneous' },
+  { id: 'fun', label: 'Fun and games' },
+]

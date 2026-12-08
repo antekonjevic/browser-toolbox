@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.react-router/
+test-results/
+playwright-report/
+*.local
+.DS_Store
+
+# Working notes, kept out of the repository
+docs/

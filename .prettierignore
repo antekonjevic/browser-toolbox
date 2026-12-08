@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+package-lock.json
+.react-router
+test-results
+playwright-report
+tools.csv

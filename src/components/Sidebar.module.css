@@ -1,0 +1,55 @@
+.filter {
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-md) var(--mantine-spacing-xs);
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 var(--mantine-spacing-sm) var(--mantine-spacing-xl);
+}
+
+.heading {
+  margin: var(--mantine-spacing-md) 0 4px;
+  padding: 0 var(--mantine-spacing-xs);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mantine-color-dimmed);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: block;
+  padding: 3px var(--mantine-spacing-xs);
+  border-radius: var(--mantine-radius-sm);
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.5;
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--mantine-color-default-hover);
+  }
+
+  /* Teal 9 on teal 0 is 4.67:1 (WCAG AA); Mantine's light variant is 4.32:1. */
+  &[aria-current='page'] {
+    background-color: var(--mantine-color-teal-0);
+    color: var(--mantine-color-teal-9);
+    font-weight: 600;
+
+    @mixin dark {
+      background-color: var(--mantine-primary-color-light);
+      color: var(--mantine-primary-color-light-color);
+    }
+  }
+}
+
+.empty {
+  padding: var(--mantine-spacing-xs);
+}

@@ -1,0 +1,31 @@
+# Toolbox
+
+Hundreds of small single-purpose tools (encoders, formatters, generators, calculators and more) that run entirely in your browser.
+
+- **Private by design.** Nothing you type, paste or drop into a tool leaves your device. A Content Security Policy on every page blocks requests to other sites, and the test suite fails if a page makes one. The site is hosted on GitHub Pages, which, like any web host, sees your IP address and the pages you load.
+- **Works offline** after the first visit.
+- **No accounts, no tracking, no analytics.** MIT licensed.
+
+**Status:** in development. The tool list, with a status for each tool, is in [tools.csv](tools.csv).
+
+## Development
+
+Requires Node.js 22.22 or later.
+
+```sh
+npm install
+npm run dev            # dev server
+npm run build          # static site in dist/client
+npm run preview        # serve dist/client the way GitHub Pages does
+npm run lint           # ESLint
+npm run format         # Prettier
+npm test               # unit and component tests (Vitest)
+npm run test:coverage  # the same, with the coverage minimum
+npm run test:e2e       # build, then browser tests (Playwright)
+```
+
+Before the first `npm run test:e2e`, install the test browser with `npx playwright install chromium`.
+
+## License
+
+[MIT](LICENSE)

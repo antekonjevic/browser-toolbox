@@ -153,13 +153,64 @@ async function pemBlockToJwk({ label, bytes }) {
     return exportJwk('pkcs8', pkcs8, { name: 'RSA-PSS', hash: 'SHA-256' })
   }
   if (label === 'EC PRIVATE KEY') {
-    throw new ToolError(
-      'This is an EC key in SEC 1 form (BEGIN EC PRIVATE KEY). Convert it to PKCS #8 first: openssl pkcs8 -topk8 -nocrypt -in key.pem',
-    )
+    const pkcs8 = wrapSec1(bytes)
+    return exportJwk('pkcs8', pkcs8.bytes, pkcs8.algorithm)
   }
   throw new ToolError(
     `“${label}” is not a key this tool reads. Use a PUBLIC KEY or PRIVATE KEY block.`,
   )
+}
+
+// id-ecPublicKey, the algorithm of every EC key.
+const EC_PUBLIC_KEY = der(0x06, [42, 134, 72, 206, 61, 2, 1])
+
+/** An EC key in SEC 1 form (BEGIN EC PRIVATE KEY) wrapped in PKCS #8, with its algorithm. */
+function wrapSec1(bytes) {
+  // The curve is in the optional [0] member of the SEC 1 structure.
+  const curve = children(bytes, readDer(bytes)).find((node) => node.tag === 0xa0)
+  if (!curve) {
+    throw new ToolError(
+      'This EC key does not say which curve it is on. Convert it to PKCS #8 first: openssl pkcs8 -topk8 -nocrypt -in key.pem',
+    )
+  }
+  const identifier = der(0x30, EC_PUBLIC_KEY, bytes.subarray(curve.start, curve.end))
+  return {
+    bytes: der(0x30, [0x02, 0x01, 0x00], identifier, der(0x04, bytes)),
+    algorithm: algorithmFor(identifier, readDer(identifier)),
+  }
+}
+
+/**
+ * The private key in a PEM text, ready for Web Crypto: its PKCS #8 bytes and
+ * the algorithm to import it with. The older RSA (PKCS #1) and EC (SEC 1)
+ * forms are wrapped in PKCS #8.
+ */
+export function readPrivateKey(text) {
+  const blocks = readPem(text)
+  const block = blocks.find(({ label }) => label.endsWith('PRIVATE KEY'))
+  if (!block) {
+    throw new ToolError(
+      `This is a ${blocks[0].label.replace(/^(RSA|EC) /, '').toLowerCase()}, not a private key. Signing needs the private key: a block that starts with -----BEGIN PRIVATE KEY-----.`,
+    )
+  }
+  const { label, bytes } = block
+  if (label === 'ENCRYPTED PRIVATE KEY') {
+    throw new ToolError(
+      'This key is protected by a password. Remove it first: openssl pkcs8 -in key.pem -out plain.pem',
+    )
+  }
+  const top = readDer(bytes)
+  if (label === 'RSA PRIVATE KEY') {
+    return {
+      bytes: der(0x30, [0x02, 0x01, 0x00], RSA_ALGORITHM, der(0x04, bytes)),
+      algorithm: { name: 'RSA-PSS', hash: 'SHA-256' },
+    }
+  }
+  if (label === 'EC PRIVATE KEY') return wrapSec1(bytes)
+  if (label !== 'PRIVATE KEY') {
+    throw new ToolError(`“${label}” is not a key this tool reads. Use a PRIVATE KEY block.`)
+  }
+  return { bytes, algorithm: algorithmFor(bytes, children(bytes, top)[1]) }
 }
 
 /** One JWK for one PEM key; a JWK Set ({ keys }) for several. */

@@ -3,6 +3,7 @@
 // load shows the error screen inside the site.
 import { existsSync } from 'node:fs'
 import { formatResult } from '#toolkit/format.js'
+import { countLabel } from '#toolkit/reference.js'
 import { toolFolders } from '../../scripts/tool-folders.js'
 import { expect, expectAccessible, expectNoProblems, test } from './fixtures.js'
 
@@ -145,6 +146,18 @@ for (const { slug, meta, module, e2e } of tools) {
             formatResult(output, example.results[output.id]),
           )
         }
+      }
+      // A table to look things up in: the filter leaves the rows the example says.
+      if (meta.kind === 'custom' && module.entries && !e2e) {
+        const shown = page.locator('tr[data-entry]')
+        await expect(shown).toHaveCount(module.entries.length)
+        await textbox(page, 'Filter').fill(example.query)
+        await expect(shown).toHaveCount(example.count)
+        await expect(shown.first().locator('td').first()).toHaveText(example.first)
+        await expect(page.locator('[data-output="count"]')).toHaveText(
+          countLabel(example.count, module.entries.length, module.noun),
+        )
+        await expectAccessible(page)
       }
       if (e2e) await e2e({ page, expect, expectAccessible })
 

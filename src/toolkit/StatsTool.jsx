@@ -5,22 +5,22 @@ import { Highlights } from './Highlights.jsx'
 import { OutputBox } from './parts.jsx'
 
 /**
- * Labelled results in a grid. `outputs` is [{ id, label, decimals?, suffix? }];
+ * Labelled results in a grid. `outputs` is [{ id, label, decimals?, suffix?, wide? }];
  * `values` holds a number or a text for each id, and is undefined until there
- * is a result.
+ * is a result. A `wide` output is a sentence: it gets a row of its own.
  */
 export function Stats({ outputs, values }) {
   return (
     <SimpleGrid component="dl" cols={{ base: 2, sm: 3 }} spacing="md" m={0}>
       {outputs.map((output) => (
-        <div key={output.id}>
+        <div key={output.id} style={output.wide ? { gridColumn: '1 / -1' } : undefined}>
           <Text component="dt" size="sm" c="dimmed">
             {output.label}
           </Text>
           <Text
             component="dd"
             m={0}
-            size="xl"
+            size={output.wide ? 'md' : 'xl'}
             fw={600}
             data-output={output.id}
             style={{ overflowWrap: 'anywhere' }}

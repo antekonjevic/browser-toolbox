@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { graphemes, mapLines, SKIP_EMPTY_FIELD, splitLines } from './lines.js'
+import { eachLine, graphemes, mapLines, SKIP_EMPTY_FIELD, splitLines } from './lines.js'
 
 describe('lines', () => {
   it('splits at every kind of line ending', () => {
@@ -20,6 +20,20 @@ describe('lines', () => {
       '👨\u{200d}👩\u{200d}👧',
     ])
     expect(graphemes('')).toEqual([])
+  })
+
+  it('changes every line that has text, trimmed, and keeps blank lines', () => {
+    expect(eachLine('  a \r\n\n b\n   \n', (line) => line.toUpperCase())).toBe('A\n\nB\n\n')
+    expect(eachLine('', () => 'never')).toBe('')
+  })
+
+  it('names the line an error is on, when there are several', () => {
+    const change = (line) => {
+      if (line === 'bad') throw new Error('No good.')
+      return line
+    }
+    expect(() => eachLine('ok\n\nbad', change)).toThrow('Line 3: No good.')
+    expect(() => eachLine('bad', change)).toThrow(/^No good\.$/)
   })
 
   it('offers the switch for empty lines', () => {

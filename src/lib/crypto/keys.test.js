@@ -1,6 +1,7 @@
+import { Buffer } from 'node:buffer'
 import { createPrivateKey, createPublicKey, generateKeyPairSync } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { jwkToPem, pemToJwk, readPem, writePem } from './keys.js'
+import { jwkToPem, pemToJwk, readPem, readPrivateKey, writePem } from './keys.js'
 import { ToolError } from '#toolkit/tool-error.js'
 
 // Node's own key handling is the reference: its JWK export must match ours.
@@ -49,6 +50,23 @@ describe('PKCS #1 RSA keys', () => {
   })
 })
 
+describe('SEC 1 EC keys', () => {
+  it.each(['EC P-256', 'EC P-384', 'EC P-521'])('are read too: %s', async (name) => {
+    const { privateKey } = pairs[name]
+    const pem = privateKey.export({ type: 'sec1', format: 'pem' })
+    expect(pem).toMatch(/^-----BEGIN EC PRIVATE KEY-----/)
+    expect(sorted(await pemToJwk(pem))).toEqual(sorted(privateKey.export({ format: 'jwk' })))
+  })
+
+  it('are refused when they leave their curve out', async () => {
+    // SEQUENCE { INTEGER 1, OCTET STRING of 32 bytes }
+    const bare = Uint8Array.from([0x30, 0x25, 0x02, 0x01, 0x01, 0x04, 0x20, ...new Uint8Array(32)])
+    await expect(pemToJwk(writePem('EC PRIVATE KEY', bare))).rejects.toThrow(
+      'This EC key does not say which curve it is on.',
+    )
+  })
+})
+
 describe('several keys', () => {
   it('become a JWK Set, and back', async () => {
     const a = pairs['EC P-256'].publicKey
@@ -71,7 +89,6 @@ describe('PEM helpers', () => {
 describe('bad input', () => {
   const ec = generateKeyPairSync('ec', { namedCurve: 'secp256k1' })
   const ed448 = generateKeyPairSync('ed448')
-  const sec1 = pairs['EC P-256'].privateKey.export({ type: 'sec1', format: 'pem' })
 
   // A P-256 public key whose point is moved off the curve.
   const spki = pairs['EC P-256'].publicKey.export({ type: 'spki', format: 'der' })
@@ -82,7 +99,6 @@ describe('bad input', () => {
     ['a key with a broken point', writePem('PUBLIC KEY', brokenPoint), /could not be read/],
     ['no PEM at all', 'hello', /No PEM key found/],
     ['a certificate', writePem('CERTIFICATE', new Uint8Array(4)), /not a key this tool reads/],
-    ['a SEC 1 EC key', sec1, /openssl pkcs8/],
     [
       'an unsupported curve',
       ec.publicKey.export({ type: 'spki', format: 'pem' }),
@@ -129,5 +145,91 @@ describe('bad input', () => {
     ['missing members', '{"kty":"EC","crv":"P-256","x":"AA"}', /could not be read/],
   ])('rejects a JWK with %s', async (_, json, message) => {
     await expect(jwkToPem(json)).rejects.toThrow(message)
+  })
+})
+
+describe('readPrivateKey', () => {
+  const rsa = pairs['RSA 2048'].privateKey
+  const ec = pairs['EC P-384'].privateKey
+
+  /** The key Web Crypto makes of what was read, as a JWK. */
+  const imported = async (pem, usage = 'sign') => {
+    const { bytes, algorithm } = readPrivateKey(pem)
+    const key = await crypto.subtle.importKey('pkcs8', bytes, algorithm, true, [usage])
+    return sorted(await crypto.subtle.exportKey('jwk', key))
+  }
+  const jwk = (key) => expect.objectContaining(key.export({ format: 'jwk' }))
+
+  it('gives a PKCS #8 key as it is, with its algorithm', async () => {
+    const pem = rsa.export({ type: 'pkcs8', format: 'pem' })
+    const { bytes, algorithm } = readPrivateKey(pem)
+    expect(algorithm).toEqual({ name: 'RSA-PSS', hash: 'SHA-256' })
+    expect(Buffer.from(bytes)).toEqual(rsa.export({ type: 'pkcs8', format: 'der' }))
+    expect(readPrivateKey(ec.export({ type: 'pkcs8', format: 'pem' })).algorithm).toEqual({
+      name: 'ECDSA',
+      namedCurve: 'P-384',
+    })
+    expect(
+      readPrivateKey(pairs.Ed25519.privateKey.export({ type: 'pkcs8', format: 'pem' })).algorithm,
+    ).toEqual({ name: 'Ed25519' })
+  })
+
+  it('wraps a PKCS #1 RSA key in PKCS #8', async () => {
+    expect(await imported(rsa.export({ type: 'pkcs1', format: 'pem' }))).toEqual(jwk(rsa))
+  })
+
+  it.each(['EC P-256', 'EC P-384', 'EC P-521'])('wraps a SEC 1 key: %s', async (name) => {
+    const key = pairs[name].privateKey
+    const pem = key.export({ type: 'sec1', format: 'pem' })
+    expect(readPrivateKey(pem).algorithm).toEqual({ name: 'ECDSA', namedCurve: name.slice(3) })
+    expect(await imported(pem)).toEqual(jwk(key))
+  })
+
+  it('picks the private key out of several blocks', () => {
+    const both = `${pairs['EC P-256'].publicKey.export({ type: 'spki', format: 'pem' })}\n${ec.export({ type: 'pkcs8', format: 'pem' })}`
+    expect(readPrivateKey(both).algorithm.namedCurve).toBe('P-384')
+  })
+
+  // SEQUENCE { INTEGER 1, OCTET STRING of 32 bytes }: a SEC 1 key that leaves its curve out.
+  const noCurve = Uint8Array.from([0x30, 0x25, 0x02, 0x01, 0x01, 0x04, 0x20, ...new Uint8Array(32)])
+
+  it.each([
+    [
+      'a public key',
+      rsa.export({ type: 'pkcs1', format: 'pem' }).replaceAll('PRIVATE', 'PUBLIC'),
+      'This is a public key, not a private key.',
+    ],
+    [
+      'a certificate',
+      writePem('CERTIFICATE', new Uint8Array(4)),
+      'This is a certificate, not a private key.',
+    ],
+    [
+      'a key under a password',
+      writePem('ENCRYPTED PRIVATE KEY', new Uint8Array(4)),
+      'This key is protected by a password.',
+    ],
+    [
+      'a SEC 1 key without its curve',
+      writePem('EC PRIVATE KEY', noCurve),
+      'This EC key does not say which curve it is on.',
+    ],
+    [
+      'a SEC 1 key on a curve browsers do not have',
+      generateKeyPairSync('ec', { namedCurve: 'secp256k1' }).privateKey.export({
+        type: 'sec1',
+        format: 'pem',
+      }),
+      'This EC key uses a curve browsers do not support.',
+    ],
+    [
+      'another kind of private key',
+      writePem('OPENSSH PRIVATE KEY', noCurve),
+      '\u{201c}OPENSSH PRIVATE KEY\u{201d} is not a key this tool reads.',
+    ],
+    ['no PEM at all', 'hello', 'No PEM key found.'],
+  ])('refuses %s', (_, pem, message) => {
+    expect(() => readPrivateKey(pem)).toThrow(ToolError)
+    expect(() => readPrivateKey(pem)).toThrow(message)
   })
 })

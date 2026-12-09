@@ -1,7 +1,8 @@
 // Component tests for the forms that show their result in the standard output
 // box or as a grid of numbers: the page shows the example's result after "Try
 // this example". A form with its own way of showing results has a
-// View.test.jsx in its folder.
+// View.test.jsx in its folder. The reference tables are tested here too: each
+// example's filter leaves the rows it says.
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
@@ -15,11 +16,13 @@ const modules = import.meta.glob('../src/tools/*/*/tool.js')
 const ownTests = import.meta.glob('../src/tools/*/*/View.test.jsx')
 
 const forms = []
+const references = []
 for (const { slug, folder } of toolFolders()) {
   const view = views[`../src/tools/${folder}/View.jsx`]
   if (!view || `../src/tools/${folder}/View.test.jsx` in ownTests) continue
   const module = await modules[`../src/tools/${folder}/tool.js`]()
   if (module.build) forms.push({ slug, module, view })
+  if (module.entries) references.push({ slug, module, view })
 }
 
 describe.runIf(forms.length > 0)('forms with a standard result', () => {
@@ -49,5 +52,18 @@ describe.runIf(forms.length > 0)('forms with a standard result', () => {
     }
     if ('output' in example) await vi.waitFor(() => expect(output()).toHaveValue(example.output))
     else await vi.waitFor(() => expect(output().value).toMatch(example.pattern))
+  })
+})
+
+describe.runIf(references.length > 0)('reference tables', () => {
+  it.each(references)('$slug filters its rows', async ({ module, view }) => {
+    const { default: View } = await view()
+    renderWithTheme(<View />)
+    const shown = () => document.querySelectorAll('tr[data-entry]')
+    expect(shown()).toHaveLength(module.entries.length)
+    const [example] = module.examples
+    await userEvent.type(screen.getByRole('textbox', { name: 'Filter' }), example.query)
+    expect(shown()).toHaveLength(example.count)
+    expect(shown()[0].cells[0]).toHaveTextContent(example.first)
   })
 })

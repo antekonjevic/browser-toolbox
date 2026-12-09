@@ -9,6 +9,7 @@ import { readTable } from '../scripts/csv.js'
 import { toolFolders } from '../scripts/tool-folders.js'
 import { categories } from '#site/categories.js'
 import { FIELD_TYPES, defaultValues } from '#toolkit/fields.js'
+import { filterEntries } from '#toolkit/reference.js'
 import { cryptoRandom, seededRandom } from '#lib/crypto/random.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -336,6 +337,35 @@ describe.each(forms)('form: $folder', ({ module }) => {
 
   it.each(module.invalid ?? [])('rejects invalid values $#', async ({ values }) => {
     await expectToolError(() => build(values))
+  })
+})
+
+// A table to look things up in (ReferenceTool).
+const references = ofKind('custom').filter(({ module }) => module.entries)
+
+describe.each(references)('reference: $folder', ({ module }) => {
+  const [first] = module.columns
+
+  it('has a value for every column of every entry', () => {
+    expect(module.noun).toBeTypeOf('string')
+    for (const entry of module.entries) {
+      for (const column of module.columns) {
+        expect(entry[column.id], JSON.stringify(entry)).toBeTypeOf('string')
+        expect(entry[column.id]).not.toBe('')
+      }
+    }
+  })
+
+  it('keeps the entries of a group together', () => {
+    const groups = module.entries.map((entry) => entry.group)
+    const starts = groups.filter((group, i) => group !== groups[i - 1])
+    expect(new Set(starts).size).toBe(starts.length)
+  })
+
+  it.each(module.examples)('finds "$query"', ({ query, count, first: top }) => {
+    const found = filterEntries(module, query)
+    expect(found).toHaveLength(count)
+    expect(found[0][first.id]).toBe(top)
   })
 })
 

@@ -12,7 +12,7 @@ const counter = {
   outputs: [
     { id: 'letters', label: 'Letters' },
     { id: 'share', label: 'Share of vowels', decimals: 1, suffix: '%' },
-    { id: 'verdict', label: 'Verdict' },
+    { id: 'verdict', label: 'Verdict', wide: true },
   ],
   build({ text }) {
     if (text === 'boom') throw new ToolError('That text cannot be counted.')
@@ -41,6 +41,12 @@ describe('Stats', () => {
     expect(shown('letters')).toHaveTextContent('12,345')
     expect(shown('share')).toHaveTextContent('33.3%')
     expect(shown('verdict')).toHaveTextContent('Has vowels')
+  })
+
+  it('gives a sentence a row of its own', () => {
+    renderWithTheme(<Stats outputs={counter.outputs} />)
+    expect(shown('verdict').parentElement).toHaveStyle({ gridColumn: '1 / -1' })
+    expect(shown('letters').parentElement).not.toHaveStyle({ gridColumn: '1 / -1' })
   })
 })
 

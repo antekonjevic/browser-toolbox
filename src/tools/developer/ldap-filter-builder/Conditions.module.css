@@ -1,0 +1,35 @@
+/* The rows of conditions. */
+.conditions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.conditions legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.4fr auto;
+  gap: var(--mantine-spacing-xs);
+}
+
+/* On a phone the value takes a row of its own. */
+@media (max-width: 36em) {
+  .row {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .value {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

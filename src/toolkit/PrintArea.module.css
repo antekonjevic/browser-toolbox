@@ -1,0 +1,36 @@
+/* The copy of the document that is printed. On screen it is hidden; on paper
+   it is the only thing shown, while a tool with a printable document is open. */
+.print {
+  display: none;
+}
+
+@media print {
+  :global(body:has(> [data-print-root])) > :not([data-print-root]) {
+    display: none !important;
+  }
+
+  :global(body:has(> [data-print-root])) {
+    background: #fff !important;
+  }
+
+  .print {
+    display: block;
+  }
+}
+
+/* Paper is white and ink is black in both themes. */
+.sheet {
+  color: #111;
+  background: #fff;
+  font-family: var(--mantine-font-family);
+  font-size: 11pt;
+  line-height: 1.4;
+}
+
+.preview {
+  overflow: auto;
+  padding: var(--mantine-spacing-md);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background: #fff;
+}

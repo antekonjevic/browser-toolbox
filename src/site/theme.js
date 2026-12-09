@@ -1,4 +1,4 @@
-import { createTheme } from '@mantine/core'
+import { createTheme, darken } from '@mantine/core'
 
 const systemSans =
   'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji"'
@@ -27,6 +27,16 @@ export const theme = createTheme({
   },
 })
 
+// A filled button under the pointer: Mantine would go one shade lighter
+// (teal 8, 3.9:1 with white text), so it goes darker than teal 9 instead.
+const filledHover = (mantineTheme) => {
+  const color = darken(mantineTheme.colors.teal[9], 0.15)
+  return {
+    '--mantine-primary-color-filled-hover': color,
+    '--mantine-color-teal-filled-hover': color,
+  }
+}
+
 // Mantine's default "dimmed" and error text are too faint for WCAG AA on
 // both backgrounds; these shades pass. (Its "light" button variant fails too,
 // so the site doesn't use it.)
@@ -35,9 +45,11 @@ export const cssVariablesResolver = (mantineTheme) => ({
   light: {
     '--mantine-color-dimmed': mantineTheme.colors.gray[7],
     '--mantine-color-error': mantineTheme.colors.red[9],
+    ...filledHover(mantineTheme),
   },
   dark: {
     '--mantine-color-dimmed': mantineTheme.colors.dark[1],
     '--mantine-color-error': mantineTheme.colors.red[4],
+    ...filledHover(mantineTheme),
   },
 })

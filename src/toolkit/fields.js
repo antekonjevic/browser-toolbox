@@ -1,7 +1,21 @@
 // Shared by the tool UIs: option and input definitions, their starting values,
 // and reading what the user typed into a number field.
 
-export const FIELD_TYPES = ['switch', 'select', 'segmented', 'number', 'text']
+export const FIELD_TYPES = [
+  'switch',
+  'select',
+  'segmented',
+  'number',
+  'text',
+  // Only in forms (FormTool):
+  'textarea',
+  'color',
+  'datetime',
+  'date',
+  'chips',
+  // A list of rows, drawn by a component the tool brings itself:
+  'items',
+]
 
 /**
  * Reads a number the way people type it: "1,234.5", " -2 ", "1e3". Returns

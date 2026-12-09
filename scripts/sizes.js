@@ -8,8 +8,13 @@
 export const LIMITS = { sharedKb: 300, toolKb: 50 }
 
 // Tools allowed over toolKb, each with its own limit in KB. yaml-to-toml and
-// toml-to-yaml load both the yaml and the smol-toml library.
-export const TOOL_SIZE_EXCEPTIONS = { 'yaml-to-toml': 55, 'toml-to-yaml': 55 }
+// toml-to-yaml load both the yaml and the smol-toml library; qr-code-reader
+// loads a QR decoder of 46 KB.
+export const TOOL_SIZE_EXCEPTIONS = {
+  'yaml-to-toml': 55,
+  'toml-to-yaml': 55,
+  'qr-code-reader': 55,
+}
 
 // The shared interface each kind loads (src/toolkit/ToolArea.jsx).
 export const KIND_INTERFACES = {

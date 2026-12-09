@@ -1,0 +1,154 @@
+/* The lines of the form. */
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.items legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 6rem 8rem auto;
+  gap: var(--mantine-spacing-xs);
+}
+
+/* On a phone the description takes a row of its own. */
+@media (max-width: 36em) {
+  .row {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .description {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The document. Sizes are for paper. */
+.document {
+  min-width: 34rem;
+}
+
+.top {
+  display: flex;
+  gap: 10mm;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-size: 22pt;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: right;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.5mm 4mm;
+  justify-content: end;
+  margin: 3mm 0 0;
+  font-size: 10pt;
+}
+
+.facts dt {
+  color: #555;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10mm;
+  margin-top: 8mm;
+}
+
+.label {
+  margin: 0 0 1mm;
+  color: #555;
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* An address keeps its lines. */
+.text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.lines {
+  width: 100%;
+  margin-top: 8mm;
+  border-collapse: collapse;
+}
+
+.lines th {
+  padding: 2mm;
+  border-bottom: 0.4mm solid #111;
+  font-size: 9pt;
+  text-align: left;
+}
+
+.lines td {
+  padding: 2mm;
+  border-bottom: 0.2mm solid #bbb;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.lines tr {
+  break-inside: avoid;
+}
+
+.lines .amount,
+.sums td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sums {
+  min-width: 45%;
+  margin: 4mm 0 0 auto;
+  border-collapse: collapse;
+  break-inside: avoid;
+}
+
+.sums th {
+  padding: 1.2mm 2mm;
+  font-weight: 400;
+  text-align: left;
+}
+
+.sums td {
+  padding: 1.2mm 2mm;
+}
+
+.sums .main th,
+.sums .main td {
+  border-top: 0.4mm solid #111;
+  font-size: 13pt;
+  font-weight: 700;
+}
+
+.notes {
+  margin-top: 10mm;
+}

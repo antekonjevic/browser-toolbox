@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { renderWithTheme } from '../../tests/render.jsx'
 import * as base64Decode from '../tools/encoding/base64-decode/tool.js'
 import * as base64Encode from '../tools/encoding/base64-encode/tool.js'
+import * as shuffler from '../tools/generators/list-shuffler/tool.js'
 import * as sha256 from '../tools/generators/sha256-hash-generator/tool.js'
 import TransformTool from './TransformTool.jsx'
 
@@ -99,5 +100,51 @@ describe('TransformTool', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Try this example' }))
     expect(box('Text')).toHaveValue('Hello, world!')
     expect(await screen.findByDisplayValue('SGVsbG8sIHdvcmxkIQ==')).toBe(box('Base64'))
+  })
+
+  describe('a tool that uses randomness', () => {
+    const items = Array.from({ length: 30 }, (_, index) => `item ${index + 1}`).join('\n')
+
+    it('gets a random source, and runs again on request', async () => {
+      const seen = []
+      const tool = {
+        again: 'Roll again',
+        run: (input, options, random) => {
+          seen.push(random)
+          return `${input}: ${random.int(1000000)}`
+        },
+      }
+      renderWithTheme(<TransformTool tool={tool} />)
+      const button = screen.getByRole('button', { name: 'Roll again' })
+      expect(button).toBeDisabled()
+      await userEvent.type(box('Input'), 'd')
+      await vi.waitFor(() => expect(box('Output').value).toMatch(/^d: \d+$/))
+      const first = box('Output').value
+      await userEvent.click(button)
+      await vi.waitFor(() => expect(box('Output')).not.toHaveValue(first))
+      expect(seen.at(-1).bytes(4)).toHaveLength(4)
+    })
+
+    it('shows the example as it is written, then draws anew when it is edited', async () => {
+      renderWithTheme(<TransformTool tool={shuffler} />)
+      const [example] = shuffler.examples
+      await userEvent.click(screen.getByRole('button', { name: 'Try this example' }))
+      await vi.waitFor(() => expect(box('Shuffled list')).toHaveValue(example.output))
+
+      // Thirty items in the same order twice would be chance of one in 30 factorial.
+      await userEvent.clear(box('List (one item per line)'))
+      await userEvent.click(box('List (one item per line)'))
+      await userEvent.paste(items)
+      await vi.waitFor(() => expect(box('Shuffled list').value.split('\n')).toHaveLength(30))
+      const first = box('Shuffled list').value
+      expect(first.split('\n').sort()).toEqual(items.split('\n').sort())
+      await userEvent.click(screen.getByRole('button', { name: 'Shuffle again' }))
+      await vi.waitFor(() => expect(box('Shuffled list')).not.toHaveValue(first))
+    })
+
+    it('has no button for a tool without randomness', () => {
+      renderWithTheme(<TransformTool tool={base64Encode} />)
+      expect(screen.queryByRole('button', { name: /again/ })).toBeNull()
+    })
   })
 })

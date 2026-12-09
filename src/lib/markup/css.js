@@ -248,3 +248,45 @@ export function formatCss(text, unit = '  ') {
   }
   return write(parseCss(text), 0)
 }
+
+/**
+ * The tree in the form the converters use. Lists of:
+ *   { type: 'rule', atRule, head, selectors, children }
+ *     head is the text before the block; selectors is empty for an at-rule
+ *   { type: 'declaration', property, value }  the value includes !important
+ *   { type: 'statement', text }  an at-rule without a block, such as @import
+ *   { type: 'comment', value }
+ */
+export function cssTree(text) {
+  const convert = (items) =>
+    items.map((item) => {
+      if (item.type === 'comment') return item
+      if (item.type === 'rule') {
+        const atRule = preludeContext(item.prelude) === 'at-rule'
+        const list = atRule ? [] : selectors(item.prelude)
+        const head = atRule
+          ? join(item.prelude, { minify: false, context: 'at-rule' }).trim()
+          : list.join(', ')
+        if (head === '') fail(text, item.start, 'this block has no selector before it.')
+        return { type: 'rule', atRule, head, selectors: list, children: convert(item.children) }
+      }
+      const line = join(item.tokens, { minify: false, context: 'declaration' }).trim()
+      if (line.startsWith('@')) return { type: 'statement', text: line }
+      const colon = line.indexOf(':')
+      if (colon < 1 || colon === line.length - 1) {
+        const first = item.tokens.find((token) => token.type !== 'space')
+        fail(
+          text,
+          first.start,
+          `“${line}” is not a declaration: it needs a property, a colon and a value.`,
+        )
+      }
+      const property = line.slice(0, colon).trim()
+      return {
+        type: 'declaration',
+        property: property.startsWith('--') ? property : property.toLowerCase(),
+        value: line.slice(colon + 1).trim(),
+      }
+    })
+  return convert(parseCss(text))
+}

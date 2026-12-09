@@ -73,8 +73,22 @@ function checkFields(fields) {
     if (field.type === 'select' || field.type === 'segmented') {
       expect(field.data.map((item) => item.value)).toContain(field.default)
     }
+    if (field.type === 'chips') {
+      const choices = field.data.map((item) => item.value)
+      expect(new Set(choices).size, `${field.id} has no choice twice`).toBe(choices.length)
+      for (const value of field.default) expect(choices).toContain(value)
+    }
+    if (['text', 'textarea', 'color', 'datetime', 'date'].includes(field.type)) {
+      expect(typeof field.default).toBe('string')
+    }
+    if (field.type === 'items') expect(Array.isArray(field.default)).toBe(true)
     if (field.type === 'switch') expect(typeof field.default).toBe('boolean')
-    if (field.type === 'number') expect(typeof field.default).toBe('number')
+    if (field.type === 'number') {
+      // A number that may be left empty (in a form) starts empty.
+      if (field.optional)
+        expect(field.default === null || typeof field.default === 'number').toBe(true)
+      else expect(typeof field.default).toBe('number')
+    }
   }
 }
 
@@ -149,6 +163,24 @@ describe('every tool folder', () => {
       const examples = module.examples ?? []
       if (meta.kind === 'custom') {
         expect(examples.length > 0 || has(tool, 'tool.e2e.js')).toBe(true)
+        // A form (FormTool): fields in, a result out.
+        if (module.build) {
+          checkFields(module.fields)
+          expect(examples.length).toBeGreaterThan(0)
+          for (const example of examples) {
+            knownKeys(example.values, module.fields)
+            // What the result is checked against: all of it, a pattern, or some of its parts.
+            const checked =
+              'output' in example ||
+              example.pattern instanceof RegExp ||
+              Object.keys(example.includes ?? {}).length > 0
+            expect(checked).toBe(true)
+          }
+          // The generated browser test checks a random result by its shape.
+          if (module.again && !has(tool, 'tool.e2e.js')) {
+            expect(examples[0].pattern).toBeInstanceOf(RegExp)
+          }
+        }
         return
       }
       expect(examples.length).toBeGreaterThan(0)
@@ -159,7 +191,11 @@ describe('every tool folder', () => {
           expect(example.input).toBeTypeOf('string')
           expect(example.output).toBeTypeOf('string')
           knownKeys(example.options, module.options ?? [])
+          // A tool that uses randomness fixes it in its examples.
+          if (module.again) expect(example.seed).toBeTypeOf('number')
         }
+        // The browser test checks the first example's shape, not its exact output.
+        if (module.again) expect(examples[0].pattern).toBeInstanceOf(RegExp)
       }
       if (meta.kind === 'generate') {
         expect(module.generate).toBeTypeOf('function')
@@ -198,10 +234,17 @@ const ofKind = (kind) => tools.filter(({ meta }) => meta.kind === kind)
 
 describe.each(ofKind('transform'))('transform: $folder', ({ meta, module }) => {
   const defaults = defaultValues(module.options ?? [])
-  const run = (input, options) => module.run(input, { ...defaults, ...options })
+  const run = (input, options, seed = 1) =>
+    module.run(input, { ...defaults, ...options }, module.again ? seededRandom(seed) : undefined)
 
   it.each(module.examples)('example $#', async (example) => {
-    expect(await run(example.input, example.options)).toBe(example.output)
+    expect(await run(example.input, example.options, example.seed)).toBe(example.output)
+  })
+
+  it.runIf(module.again)('gives a result with real randomness', async () => {
+    const [{ input, options }] = module.examples
+    const output = await module.run(input, { ...defaults, ...options }, cryptoRandom())
+    expect(output).toBeTypeOf('string')
   })
 
   it.each(EDGE_INPUTS.map((input) => [input.slice(0, 20), input]))(
@@ -255,6 +298,44 @@ describe.each(ofKind('generate'))('generate: $folder', ({ module }) => {
 
   it.each(module.invalid ?? [])('rejects invalid options $#', async ({ options }) => {
     await expectToolError(() => generate(options, seededRandom(1)))
+  })
+})
+
+const forms = ofKind('custom').filter(({ module }) => module.build)
+
+describe.each(forms)('form: $folder', ({ module }) => {
+  const defaults = defaultValues(module.fields)
+  const build = (values, seed = 1, now = FIXED_NOW) =>
+    module.build({ ...defaults, ...values }, seededRandom(seed), new Date(now))
+  // What the page waits for before it runs the tool (FormTool).
+  const waits = module.fields.some(
+    (field) =>
+      (!field.show || field.show(defaults)) &&
+      field.required &&
+      (field.default === '' || field.default.length === 0),
+  )
+
+  it.each(module.examples)('example $#', async (example) => {
+    const output = await build(example.values, example.seed, example.now)
+    if ('output' in example) expect(output).toEqual(example.output)
+    // A result too long to write out, such as an image, is checked by its parts.
+    if (example.includes) expect(output).toMatchObject(example.includes)
+    if (example.pattern) expect(output).toMatch(example.pattern)
+  })
+
+  it.runIf(!waits)('gives a result or a ToolError for the default values', async () => {
+    const { value, error } = await resultOrToolError(() => build({}))
+    expect(value !== undefined || error !== undefined).toBe(true)
+  })
+
+  it('shows only fields that exist, and decides it from the values alone', () => {
+    for (const field of module.fields) {
+      if (field.show) expect(field.show(defaults)).toBeTypeOf('boolean')
+    }
+  })
+
+  it.each(module.invalid ?? [])('rejects invalid values $#', async ({ values }) => {
+    await expectToolError(() => build(values))
   })
 })
 

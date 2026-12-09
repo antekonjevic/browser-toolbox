@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { renderWithTheme } from '../../tests/render.jsx'
+import * as sequence from '../tools/generators/arithmetic-sequence-generator/tool.js'
 import * as password from '../tools/generators/password-generator/tool.js'
 import * as uuid from '../tools/generators/uuid-generator/tool.js'
 import GenerateTool from './GenerateTool.jsx'
@@ -52,5 +53,13 @@ describe('GenerateTool', () => {
     }
     expect(await screen.findByText('Choose at least one kind of character.')).toBeInTheDocument()
     expect(output('Password')).toHaveValue('')
+  })
+
+  it('has no button to generate again when the result depends on the options alone', async () => {
+    renderWithTheme(<GenerateTool tool={sequence} />)
+    const label = sequence.outputLabel ?? 'Output'
+    await vi.waitFor(() => expect(output(label).value).not.toBe(''))
+    expect(screen.queryByRole('button', { name: 'Generate again' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeEnabled()
   })
 })

@@ -1,0 +1,67 @@
+/* Sizes are for paper: a month fills a landscape page, a year a portrait one. */
+.title {
+  margin: 0 0 4mm;
+  font-size: 20pt;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.month {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.month th,
+.month td {
+  border: 0.3mm solid #444;
+}
+
+.month th {
+  padding: 1.5mm 2mm;
+  font-size: 10pt;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Room to write in. Six weeks of 24mm fit on the page under the title. */
+.month td {
+  height: 24mm;
+  padding: 1.5mm 2mm;
+  font-size: 12pt;
+  vertical-align: top;
+}
+
+.year {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7mm 8mm;
+  min-width: 520px;
+}
+
+.mini {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.mini caption {
+  padding-bottom: 1mm;
+  font-size: 11pt;
+  font-weight: 600;
+  text-align: left;
+}
+
+.mini th,
+.mini td {
+  padding: 0.9mm 0;
+  font-size: 8.5pt;
+  text-align: center;
+}
+
+.mini th {
+  color: #555;
+  font-weight: 600;
+}

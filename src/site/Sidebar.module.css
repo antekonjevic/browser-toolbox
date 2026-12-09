@@ -9,13 +9,61 @@
 }
 
 .heading {
-  margin: var(--mantine-spacing-md) 0 4px;
-  padding: 0 var(--mantine-spacing-xs);
+  margin: var(--mantine-spacing-xs) 0 0;
   font-size: var(--mantine-font-size-xs);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--mantine-color-dimmed);
+}
+
+/* The heading's content: a button, or a plain line while the filter is in use. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 6px var(--mantine-spacing-xs);
+  border: 0;
+  border-radius: var(--mantine-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+}
+
+button.row {
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--mantine-color-default-hover);
+  }
+}
+
+.label {
+  flex: 1;
+}
+
+.count {
+  font-weight: 500;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+  flex: none;
+  transition: transform 150ms ease;
+
+  [aria-expanded='true'] > & {
+    transform: rotate(90deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .list {

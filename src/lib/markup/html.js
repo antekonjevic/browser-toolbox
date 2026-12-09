@@ -20,7 +20,7 @@ export const VOID = new Set([
 ])
 
 // Elements that sit inside a line of text.
-const INLINE = new Set([
+export const INLINE = new Set([
   'a',
   'abbr',
   'b',
@@ -60,7 +60,7 @@ const INLINE = new Set([
 // Whose content is shown exactly as written.
 const VERBATIM = new Set(['pre', 'textarea', 'script', 'style'])
 
-const BOOLEAN_ATTRIBUTES = new Set([
+export const BOOLEAN_ATTRIBUTES = new Set([
   'allowfullscreen',
   'async',
   'autofocus',

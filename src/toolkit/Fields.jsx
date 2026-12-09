@@ -42,6 +42,8 @@ export function Field({ field, value, error, onChange }) {
           label={field.label}
           value={value}
           error={error}
+          placeholder={field.placeholder}
+          description={field.description}
           // Number fields are text fields, so "1,000" and "-" can be typed freely.
           inputMode={field.type === 'number' ? 'decimal' : undefined}
           autoComplete="off"
@@ -86,8 +88,9 @@ export function describeSettings(fields, values = {}) {
     .map((field) => {
       const value = values[field.id]
       if (field.type === 'switch') return `${field.label}: ${value ? 'on' : 'off'}`
-      const choice = field.data?.find((item) => item.value === value)
-      return `${field.label}: ${choice ? choice.label : value}${field.suffix ?? ''}`
+      const label = (one) => field.data?.find((item) => item.value === one)?.label ?? one
+      const text = Array.isArray(value) ? value.map(label).join(' + ') : label(value)
+      return `${field.label}: ${text}${field.suffix ?? ''}`
     })
     .join(', ')
 }

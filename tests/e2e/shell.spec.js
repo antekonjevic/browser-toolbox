@@ -1,6 +1,6 @@
 // The shell's behaviour: sidebar, search, theme, mobile menu, trailing
 // slashes, the 404 page and recovery from failed loads.
-import { axeViolations, expect, expectNoProblems, test } from './fixtures.js'
+import { axeViolations, expect, expectAccessible, expectNoProblems, test } from './fixtures.js'
 
 const heading = (page) => page.getByRole('heading', { level: 1 })
 const sidebar = (page) => page.getByRole('navigation', { name: 'Tools', exact: true })
@@ -27,6 +27,36 @@ test.describe('sidebar', () => {
     await expect(sidebar(page).getByRole('link')).toHaveText(['Base64 decode'])
     await page.getByRole('textbox', { name: 'Filter tools' }).fill('nothing like this')
     await expect(sidebar(page).getByRole('status')).toHaveText(/No tools match/)
+    expectNoProblems(problems)
+  })
+
+  test('folds a category, and opens it again for a tool found by search', async ({
+    page,
+    problems,
+  }) => {
+    await page.goto('/')
+    const toggle = sidebar(page).getByRole('button', { name: /^Encoding and decoding/ })
+    const link = sidebar(page).getByRole('link', { name: 'Base64 encode', exact: true })
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(link).toBeVisible()
+
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(link).toBeHidden()
+    await expectAccessible(page)
+
+    // The filter looks inside folded categories too.
+    await page.getByRole('textbox', { name: 'Filter tools' }).fill('btoa')
+    await expect(sidebar(page).getByRole('link')).toHaveText(['Base64 encode'])
+    await page.getByRole('button', { name: 'Clear filter' }).click()
+    await expect(link).toBeHidden()
+
+    await page.keyboard.press('Control+K')
+    await page.getByRole('textbox', { name: 'Search tools' }).fill('btoa')
+    await page.getByRole('button', { name: /Base64 encode/ }).click()
+    await expect(page).toHaveURL('/base64-encode/')
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(link).toHaveAttribute('aria-current', 'page')
     expectNoProblems(problems)
   })
 

@@ -45,6 +45,20 @@ async function setField(page, field, value) {
       await page.locator(`label[for="${await radio.getAttribute('id')}"]`).click()
       return expect(radio).toBeChecked()
     }
+    case 'chips': {
+      const group = page.getByRole('group', { name: field.label, exact: true })
+      for (const item of field.data) {
+        const chip = group.getByRole('checkbox', { name: item.label, exact: true })
+        if ((await chip.isChecked()) !== value.includes(item.value)) {
+          // Mantine keeps the checkbox out of view; people click its label.
+          await page.locator(`label[for="${await chip.getAttribute('id')}"]`).click()
+        }
+      }
+      return
+    }
+    case 'datetime':
+    case 'date':
+      return page.getByLabel(field.label, { exact: true }).fill(value)
     default:
       return textbox(page, field.label).fill(String(value))
   }
@@ -65,16 +79,41 @@ for (const { slug, meta, module, e2e } of tools) {
       if (meta.kind === 'transform') {
         await setFields(page, module.options ?? [], example.options)
         await textbox(page, module.inputLabel ?? 'Input').fill(example.input)
-        await expect(textbox(page, module.outputLabel ?? 'Output')).toHaveValue(example.output)
+        const output = textbox(page, module.outputLabel ?? 'Output')
+        if (module.again) {
+          // Random output: it has the example's shape, before and after running again.
+          await expect(output).toHaveValue(example.pattern)
+          await page.getByRole('button', { name: module.again }).click()
+          await expect(output).toHaveValue(example.pattern)
+        } else {
+          await expect(output).toHaveValue(example.output)
+        }
       }
       if (meta.kind === 'generate') {
         await setFields(page, module.options ?? [], example.options)
         const output = textbox(page, module.outputLabel ?? 'Output')
         await expect(output).toHaveValue(example.pattern)
-        const first = await output.inputValue()
-        await page.getByRole('button', { name: 'Generate again' }).click()
-        await expect(output).not.toHaveValue(first)
-        await expect(output).toHaveValue(example.pattern)
+        if (module.again === false) {
+          await expect(page.getByRole('button', { name: 'Generate again' })).toHaveCount(0)
+        } else {
+          const first = await output.inputValue()
+          await page.getByRole('button', { name: 'Generate again' }).click()
+          await expect(output).not.toHaveValue(first)
+          await expect(output).toHaveValue(example.pattern)
+        }
+      }
+      // A form with the standard output box; other forms bring their own steps.
+      if (meta.kind === 'custom' && module.build && !e2e) {
+        await setFields(page, module.fields, example.values)
+        const output = textbox(page, module.outputLabel ?? 'Output')
+        if (module.again) {
+          await expect(output).toHaveValue(example.pattern)
+          await page.getByRole('button', { name: module.again }).click()
+          await expect(output).toHaveValue(example.pattern)
+        } else {
+          await expect(output).toHaveValue(example.output ?? example.pattern)
+        }
+        await expectAccessible(page)
       }
       if (meta.kind === 'calculate') {
         await setFields(page, module.inputs, example.values)
@@ -89,13 +128,16 @@ for (const { slug, meta, module, e2e } of tools) {
       expectNoProblems(problems)
     })
 
-    if (meta.kind === 'transform' || meta.kind === 'calculate') {
+    const form = meta.kind === 'custom' && module.build && !e2e
+    if (meta.kind === 'transform' || meta.kind === 'calculate' || form) {
       test('"Try this example" loads the first example', async ({ page }) => {
         await openTool(page, slug)
         await page.getByRole('button', { name: 'Try this example' }).click()
         const example = module.examples[0]
-        if (meta.kind === 'transform') {
-          await expect(textbox(page, module.outputLabel ?? 'Output')).toHaveValue(example.output)
+        if (meta.kind === 'transform' || form) {
+          await expect(textbox(page, module.outputLabel ?? 'Output')).toHaveValue(
+            example.output ?? example.pattern,
+          )
         } else {
           for (const output of module.outputs) {
             await expect(page.locator(`[data-output="${output.id}"]`)).toHaveText(
@@ -112,7 +154,15 @@ for (const { slug, meta, module, e2e } of tools) {
       await page.goto(`/${slug}/`)
       await expect(page.locator('[data-tool-area]')).toBeVisible()
       await expect(page.getByLabel('Loading the tool')).toHaveCount(0)
-      const fields = meta.kind === 'calculate' ? module.inputs : (module.options ?? [])
+      const defaults = Object.fromEntries(
+        (module.fields ?? []).map((field) => [field.id, field.default]),
+      )
+      const fields =
+        meta.kind === 'calculate'
+          ? module.inputs
+          : meta.kind === 'custom'
+            ? (module.fields ?? []).filter((field) => !field.show || field.show(defaults))
+            : (module.options ?? [])
       for (const field of fields) {
         await expect(page.getByText(field.label, { exact: true }).first()).toBeVisible()
       }

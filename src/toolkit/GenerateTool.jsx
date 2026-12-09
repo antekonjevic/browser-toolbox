@@ -7,7 +7,11 @@ import { Fields } from './Fields.jsx'
 import { OutputBox, ToolFrame, ToolMessage } from './parts.jsx'
 import { useToolResult } from './useToolResult.js'
 
-/** Options in, fresh output on every change: the shared interface for `generate` tools. */
+/**
+ * Options in, fresh output on every change: the shared interface for
+ * `generate` tools. A tool whose output depends only on its options (a number
+ * sequence) exports `again = false`, and gets no "Generate again" button.
+ */
 export default function GenerateTool({ tool }) {
   const fields = tool.options ?? []
   const [state, setState] = useState(() => initialFieldState(fields))
@@ -30,13 +34,15 @@ export default function GenerateTool({ tool }) {
         label={tool.outputLabel ?? 'Output'}
         value={result.value ?? ''}
         actions={
-          <Button
-            leftSection={<IconRefresh size={16} />}
-            onClick={() => setRound((n) => n + 1)}
-            disabled={!ready}
-          >
-            Generate again
-          </Button>
+          tool.again !== false && (
+            <Button
+              leftSection={<IconRefresh size={16} />}
+              onClick={() => setRound((n) => n + 1)}
+              disabled={!ready}
+            >
+              Generate again
+            </Button>
+          )
         }
       />
       <ToolMessage error={result.error} />

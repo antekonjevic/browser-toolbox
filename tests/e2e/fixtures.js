@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright'
 import { test as base, expect } from '@playwright/test'
 
+const SANDBOX_REFUSAL =
+  /^Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed/
+
 /**
  * Adds `problems` to every test: console errors, uncaught page errors and any
  * request to another host. A test ends by expecting all three to be empty.
@@ -11,7 +14,11 @@ export const test = base.extend({
     const problems = { consoleErrors: [], pageErrors: [], foreignRequests: [] }
 
     page.on('console', (message) => {
-      if (message.type() === 'error') problems.consoleErrors.push(message.text())
+      if (message.type() !== 'error') return
+      // A preview frame that runs no scripts also refuses the scripts this test
+      // runner puts into every frame; the browser reports each refusal.
+      if (SANDBOX_REFUSAL.test(message.text())) return
+      problems.consoleErrors.push(message.text())
     })
     page.on('pageerror', (error) => problems.pageErrors.push(error.message))
     page.on('request', (request) => {
@@ -36,7 +43,9 @@ export const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
 /** Runs the accessibility check on the page as it is now, in the current theme. */
 export async function axeViolations(page) {
-  return (await new AxeBuilder({ page }).withTags(WCAG).analyze()).violations
+  // A frame that runs no scripts cannot run the checker either; it is left out.
+  return (await new AxeBuilder({ page }).withTags(WCAG).exclude('iframe[sandbox=""]').analyze())
+    .violations
 }
 
 /**

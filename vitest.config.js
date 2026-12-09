@@ -21,7 +21,7 @@ export default defineConfig({
         test: {
           name: 'components',
           environment: 'jsdom',
-          include: ['src/**/*.test.jsx'],
+          include: ['src/**/*.test.jsx', 'tests/*.test.jsx'],
           setupFiles: ['tests/setup-dom.js'],
         },
       },

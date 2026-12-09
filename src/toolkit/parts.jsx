@@ -1,5 +1,6 @@
 import { Button, CopyButton, Group, Paper, Stack, Text, Textarea, Title } from '@mantine/core'
 import { useMounted } from '@mantine/hooks'
+import { useState } from 'react'
 import { IconCheck, IconCopy } from '@tabler/icons-react'
 import { errorMessage } from './useToolResult.js'
 
@@ -35,8 +36,37 @@ export function CopyResult({ value, name }) {
   )
 }
 
+/**
+ * Copies formatted text (italics, links, a table) the way a word processor or
+ * mail program takes it, with a plain version for everything else.
+ */
+export function CopyFormatted({ html, text, label = 'Copy with formatting' }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    const part = (value, type) => new Blob([value], { type })
+    await navigator.clipboard.write([
+      new ClipboardItem({
+        'text/html': part(html, 'text/html'),
+        'text/plain': part(text, 'text/plain'),
+      }),
+    ])
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1000)
+  }
+  return (
+    <Button
+      variant="default"
+      leftSection={copied ? <IconCheck size={16} /> : <IconCopy size={16} />}
+      onClick={copy}
+      disabled={!html}
+    >
+      {copied ? 'Copied' : label}
+    </Button>
+  )
+}
+
 /** A read-only result with its copy button. */
-export function OutputBox({ label, value, actions }) {
+export function OutputBox({ label, value, actions, minRows = 4, copyName }) {
   return (
     <Stack gap="xs">
       <Textarea
@@ -44,13 +74,13 @@ export function OutputBox({ label, value, actions }) {
         value={value}
         readOnly
         autosize
-        minRows={4}
+        minRows={minRows}
         maxRows={16}
         spellCheck={false}
         styles={{ input: { fontFamily: 'var(--mantine-font-family-monospace)' } }}
       />
       <Group gap="xs">
-        <CopyResult value={value} />
+        <CopyResult value={value} name={copyName} />
         {actions}
       </Group>
     </Stack>

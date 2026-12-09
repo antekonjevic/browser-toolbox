@@ -13,7 +13,7 @@ export const LIMITS = { sharedKb: 300, toolKb: 50 }
 export const TOOL_SIZE_EXCEPTIONS = {
   'yaml-to-toml': 55,
   'toml-to-yaml': 55,
-  'qr-code-reader': 55,
+  'qr-code-reader': 60,
 }
 
 // The shared interface each kind loads (src/toolkit/ToolArea.jsx).

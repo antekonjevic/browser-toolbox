@@ -1,0 +1,48 @@
+.diff {
+  max-height: 34rem;
+  overflow: auto;
+  font-family: var(--mantine-font-family-monospace);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.5;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3rem 3rem 1.5rem minmax(0, 1fr);
+}
+
+.number {
+  padding-right: 0.5rem;
+  text-align: right;
+  user-select: none;
+}
+
+.sign {
+  text-align: center;
+  font-weight: 700;
+  user-select: none;
+}
+
+.text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.added {
+  background: var(--mantine-color-green-light);
+}
+
+.removed {
+  background: var(--mantine-color-red-light);
+}
+
+.changed {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.gap {
+  padding: 0.25rem 1rem;
+  font-style: italic;
+}

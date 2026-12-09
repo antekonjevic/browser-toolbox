@@ -1,9 +1,11 @@
 // Component tests for the forms that show their result in the standard output
-// box: the page shows the example's output after "Try this example". A form
-// with its own way of showing results has a View.test.jsx in its folder.
+// box or as a grid of numbers: the page shows the example's result after "Try
+// this example". A form with its own way of showing results has a
+// View.test.jsx in its folder.
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import { formatResult } from '#toolkit/format.js'
 import { toolFolders } from '../scripts/tool-folders.js'
 import { renderWithTheme } from './render.jsx'
 
@@ -20,13 +22,31 @@ for (const { slug, folder } of toolFolders()) {
   if (module.build) forms.push({ slug, module, view })
 }
 
-describe.runIf(forms.length > 0)('forms with the standard output box', () => {
+describe.runIf(forms.length > 0)('forms with a standard result', () => {
   it.each(forms)('$slug shows its example', async ({ module, view }) => {
     const { default: View } = await view()
     renderWithTheme(<View />)
     const output = () => screen.getByRole('textbox', { name: module.outputLabel ?? 'Output' })
     const [example] = module.examples
     await userEvent.click(screen.getByRole('button', { name: 'Try this example' }))
+    if (module.outputs) {
+      const results = example.output ?? example.includes
+      for (const item of module.outputs.filter(({ id }) => id in results)) {
+        const shown = document.querySelector(`[data-output="${item.id}"]`)
+        await vi.waitFor(() =>
+          expect(shown).toHaveTextContent(formatResult(item, results[item.id])),
+        )
+      }
+      if (module.highlightsLabel) {
+        const marked = document.querySelector('[data-output="highlights"]')
+        expect(marked.textContent).toBe(results.parts.map((part) => part.text).join(''))
+        expect(marked.querySelectorAll('mark')).toHaveLength(
+          results.parts.filter((part) => part.mark).length,
+        )
+      }
+      if (module.outputLabel) expect(output()).toHaveValue(results.text)
+      return
+    }
     if ('output' in example) await vi.waitFor(() => expect(output()).toHaveValue(example.output))
     else await vi.waitFor(() => expect(output().value).toMatch(example.pattern))
   })

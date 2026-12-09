@@ -12,4 +12,8 @@ export default async function wordCounter({ page, expect, expectAccessible }) {
   await expect(stat('lines')).toHaveText('2')
   await expect(stat('readingMinutes')).toHaveText('1 minute')
   await expectAccessible(page)
+
+  // A line break at the end does not start a new line.
+  await page.getByRole('textbox', { name: 'Text', exact: true }).fill('One\nTwo\n')
+  await expect(stat('lines')).toHaveText('2')
 }

@@ -2,14 +2,14 @@ import { fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { renderWithTheme } from '../../../../tests/render.jsx'
-import BionicReadingConverter from './View.jsx'
+import BoldFirstLetters from './View.jsx'
 
 const preview = () => document.querySelector('[data-output="preview"]')
 const bold = () => [...preview().querySelectorAll('b')].map((part) => part.textContent)
 
-describe('BionicReadingConverter', () => {
+describe('BoldFirstLetters', () => {
   it('shows the text with the start of every word in bold', async () => {
-    renderWithTheme(<BionicReadingConverter />)
+    renderWithTheme(<BoldFirstLetters />)
     expect(
       screen.getByText('The text appears here with the start of every word in bold.'),
     ).toBeInTheDocument()
@@ -32,7 +32,7 @@ describe('BionicReadingConverter', () => {
   })
 
   it('makes more of each word bold on request', async () => {
-    renderWithTheme(<BionicReadingConverter />)
+    renderWithTheme(<BoldFirstLetters />)
     fireEvent.change(screen.getByRole('textbox', { name: 'Text' }), {
       target: { value: 'internationalization' },
     })

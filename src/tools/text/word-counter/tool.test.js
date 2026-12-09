@@ -39,6 +39,13 @@ describe('countText', () => {
     expect(countText('a\r\nb\rc\nd').lines).toBe(4)
   })
 
+  it('does not count a line break at the end as a new line', () => {
+    expect(countText('a\nb\n').lines).toBe(2)
+    expect(countText('a\r\n').lines).toBe(1)
+    expect(countText('a\n\n').lines).toBe(2)
+    expect(countText('\n').lines).toBe(1)
+  })
+
   it('rounds reading time up', () => {
     expect(countText('word '.repeat(239)).readingMinutes).toBe(2)
   })

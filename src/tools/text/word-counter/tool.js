@@ -4,6 +4,13 @@
 // A common estimate for silent reading of English prose.
 export const WORDS_PER_MINUTE = 238
 
+function countLines(text) {
+  if (text === '') return 0
+  const lines = text.split(/\r\n|\r|\n/)
+  // A line break at the very end closes the last line; it does not start a new one.
+  return lines.at(-1) === '' ? lines.length - 1 : lines.length
+}
+
 export function countText(text) {
   const words = [...new Intl.Segmenter('en', { granularity: 'word' }).segment(text)].filter(
     (segment) => segment.isWordLike,
@@ -19,7 +26,7 @@ export function countText(text) {
     characters: graphemes.length,
     charactersWithoutSpaces: graphemes.filter((char) => !/^\s+$/u.test(char)).length,
     sentences,
-    lines: text === '' ? 0 : text.split(/\r\n|\r|\n/).length,
+    lines: countLines(text),
     readingMinutes: Math.ceil(words / WORDS_PER_MINUTE),
   }
 }

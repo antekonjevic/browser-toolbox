@@ -7,14 +7,14 @@ function Result({ result }) {
   return (
     <>
       <Stack gap="xs">
-        <Text size="sm" fw={500} id="bionic-preview-label">
+        <Text size="sm" fw={500} id="bold-preview-label">
           Preview
         </Text>
         <Paper
           withBorder
           p="md"
           role="region"
-          aria-labelledby="bionic-preview-label"
+          aria-labelledby="bold-preview-label"
           // A long text scrolls, so the block must be reachable by keyboard.
           tabIndex={0}
           mah={420}
@@ -40,6 +40,6 @@ function Result({ result }) {
   )
 }
 
-export default function BionicReadingConverter() {
+export default function BoldFirstLetters() {
   return <FormTool tool={tool}>{(result) => <Result result={result} />}</FormTool>
 }

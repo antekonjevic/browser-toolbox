@@ -1,6 +1,6 @@
 export default {
-  slug: 'bionic-reading-converter',
-  title: 'Bionic reading converter',
+  slug: 'bold-first-letters',
+  title: 'Bold first letters',
   description:
     'Make the first letters of every word bold, a reading aid that guides the eye through a text. Copy the result with formatting or as Markdown.',
   kind: 'custom',

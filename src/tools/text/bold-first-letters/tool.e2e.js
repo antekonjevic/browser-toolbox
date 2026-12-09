@@ -1,5 +1,5 @@
-// Extra browser steps for the bionic reading converter (run by tests/e2e/tools.spec.js).
-export default async function bionicReading({ page, expect, expectAccessible }) {
+// Extra browser steps for the bold first letters page (run by tests/e2e/tools.spec.js).
+export default async function boldFirstLetters({ page, expect, expectAccessible }) {
   const preview = page.locator('[data-output="preview"]')
   await page.getByRole('button', { name: 'Try this example' }).click()
   await expect(preview).toHaveText('Reading is easier when the eye has an anchor in every word.')

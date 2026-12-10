@@ -1,18 +1,36 @@
 // scrypt (RFC 7914): a password hash that needs a lot of memory on purpose.
-// PBKDF2 comes from Web Crypto; the memory-hard middle part is here.
+// HMAC comes from Web Crypto; PBKDF2 and the memory-hard middle part are here.
 import { ToolError } from '#toolkit/tool-error.js'
 
 /** The most memory a run may take: the work area is 128 × N × r bytes. */
 export const SCRYPT_MOST_MEMORY = 256 * 1024 * 1024
 
+/**
+ * PBKDF2 with HMAC-SHA-256 and one iteration, which is all scrypt uses. With
+ * one iteration each 32 bytes of the result are one HMAC of the salt and the
+ * number of the block (RFC 8018, 5.2). Written out here, since Firefox's own
+ * PBKDF2 gives 256 bytes at most and scrypt asks for 128 × r × p.
+ */
 async function pbkdf2(password, salt, size) {
-  const key = await crypto.subtle.importKey('raw', password, 'PBKDF2', false, ['deriveBits'])
-  const bits = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 1 },
-    key,
-    size * 8,
+  // An HMAC key cannot be empty; one zero byte is the same key, as short keys are filled with zeros.
+  const secret = password.length > 0 ? password : new Uint8Array(1)
+  const key = await crypto.subtle.importKey(
+    'raw',
+    secret,
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
   )
-  return new Uint8Array(bits)
+  const result = new Uint8Array(size)
+  const message = new Uint8Array(salt.length + 4)
+  message.set(salt)
+  const number = new DataView(message.buffer, salt.length)
+  for (let block = 1, at = 0; at < size; block++, at += 32) {
+    number.setUint32(0, block)
+    const part = new Uint8Array(await crypto.subtle.sign('HMAC', key, message))
+    result.set(part.subarray(0, size - at), at)
+  }
+  return result
 }
 
 const turn = (value, bits) => (value << bits) | (value >>> (32 - bits))

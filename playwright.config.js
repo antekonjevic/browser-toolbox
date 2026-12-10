@@ -3,13 +3,12 @@ import { defineConfig, devices } from '@playwright/test'
 const PORT = 4173
 
 // Runs against the built site (dist/client), served like GitHub Pages.
-// `npm run test:e2e` builds first.
+// `npm run test:e2e` builds first. No pipeline runs these tests: the pre-push
+// hook in .githooks does, on the machine that pushes.
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [['github'], ['list']] : 'list',
+  reporter: 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,
     locale: 'en-US',
@@ -32,6 +31,6 @@ export default defineConfig({
     command: 'node scripts/serve.js',
     env: { PORT: String(PORT) },
     url: `http://localhost:${PORT}/`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: true,
   },
 })

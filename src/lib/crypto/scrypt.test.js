@@ -43,6 +43,18 @@ describe('scrypt', () => {
     }
   })
 
+  // Firefox's own PBKDF2 stops at 256 bytes; the first step of scrypt asks for 128 × r × p.
+  it('gives long results, and takes an empty password with a salt', async () => {
+    for (const [password, salt, n, r, p, size] of [
+      ['password', 'salt', 16, 8, 1, 1024],
+      ['', 'salt', 16, 2, 3, 257],
+      ['password', '', 4, 1, 1, 31],
+    ]) {
+      const expected = scryptSync(password, salt, size, { N: n, r, p })
+      expect(await run(password, salt, { n, r, p, size })).toBe(expected.toString('hex'))
+    }
+  })
+
   it('gives up when nobody waits for the result', async () => {
     let asked = 0
     const alive = () => ++asked < 2

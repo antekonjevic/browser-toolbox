@@ -5,6 +5,9 @@ import { sitePaths } from '../../scripts/tool-folders.js'
 import { axeViolations, expect, expectNoProblems, test } from './fixtures.js'
 
 const PAGES = sitePaths()
+// Pages with thousands of controls: their accessibility check takes many times
+// as long as the others', and longer still on a busy machine.
+const HEAVY = ['/emoji-picker/']
 
 for (const path of PAGES) {
   for (const colorScheme of ['light', 'dark']) {
@@ -12,6 +15,7 @@ for (const path of PAGES) {
       test.use({ colorScheme })
 
       test('loads cleanly and passes the accessibility check', async ({ page, problems }) => {
+        test.slow(HEAVY.includes(path))
         const response = await page.goto(path)
         expect(response.status()).toBe(200)
         await expect(page.locator('html')).toHaveAttribute('data-mantine-color-scheme', colorScheme)

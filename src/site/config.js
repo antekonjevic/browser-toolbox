@@ -1,8 +1,8 @@
 // Site-wide settings. SITE_URL is the only place the domain is written.
 
-// Switch on at launch. While false, every page carries
+// Switched on at launch. While false, every page carries
 // noindex and no sitemap is written, so early deploys stay out of search results.
-export const LAUNCHED = false
+export const LAUNCHED = true
 
 export const SITE_NAME = 'Toolbox'
 export const REPO_URL = 'https://github.com/antekonjevic/browser-toolbox'

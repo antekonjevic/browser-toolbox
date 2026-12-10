@@ -7,15 +7,13 @@ export const outputLabel = 'Original'
 const SAFE_LINK =
   /https?:\/\/[\w.-]*safelinks\.protection\.(?:outlook\.com|office365\.us|partner\.outlook\.cn)\/[^\s<>"')\]]*/gi
 
+// Only the query is read. Browsers do not agree on which host names are
+// addresses at all, and the pattern above has already found the host.
 function original(link) {
   // Copied out of HTML source, the "&" between parameters is written "&amp;".
-  let url
-  try {
-    url = new URL(link.replace(/&amp;/gi, '&'))
-  } catch {
-    return null
-  }
-  return url.searchParams.get('url')
+  const [address] = link.replace(/&amp;/gi, '&').split('#')
+  const query = address.split('?').slice(1).join('?')
+  return new URLSearchParams(query).get('url')
 }
 
 export function run(input) {
@@ -42,9 +40,9 @@ export const examples = [
   },
   {
     input:
-      'Hi, see <https://eur01.safelinks.protection.outlook.com/?url=http%3A%2F%2Fexample.org%2Fa%20b&amp;data=05&amp;reserved=0> and\n(https://gcc02.safelinks.protection.office365.us/?url=https%3A%2F%2Fexample.net%2F&data=x).\nNot rewritten: https://example.com/plain and https://x.safelinks.protection.outlook.com/?data=1 and https://xn--.safelinks.protection.outlook.com/?url=x',
+      'Hi, see <https://eur01.safelinks.protection.outlook.com/?url=http%3A%2F%2Fexample.org%2Fa%20b&amp;data=05&amp;reserved=0> and\n(https://gcc02.safelinks.protection.office365.us/?url=https%3A%2F%2Fexample.net%2F&data=x).\nNot rewritten: https://example.com/plain and https://x.safelinks.protection.outlook.com/?data=1 and https://y.safelinks.protection.outlook.com/#?url=x',
     output:
-      'Hi, see <http://example.org/a b> and\n(https://example.net/).\nNot rewritten: https://example.com/plain and https://x.safelinks.protection.outlook.com/?data=1 and https://xn--.safelinks.protection.outlook.com/?url=x',
+      'Hi, see <http://example.org/a b> and\n(https://example.net/).\nNot rewritten: https://example.com/plain and https://x.safelinks.protection.outlook.com/?data=1 and https://y.safelinks.protection.outlook.com/#?url=x',
   },
 ]
 

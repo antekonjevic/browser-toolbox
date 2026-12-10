@@ -18,22 +18,26 @@ export const options = [
   },
 ]
 
+// The tenth byte of a gzip header names the operating system, and each system
+// and browser writes its own. "Unknown" gives the same result everywhere.
+const SYSTEM_AT = 9
+const UNKNOWN_SYSTEM = 255
+
 export async function run(input, { encoding }) {
   const bytes = await compress(utf8(input), 'gzip')
+  bytes[SYSTEM_AT] = UNKNOWN_SYSTEM
   return encoding === 'hex' ? formatBytes(bytes, 16) : bytesToBase64(bytes)
 }
 
-// Browsers may write a different "operating system" byte in the gzip header;
-// the result is still valid gzip.
 export const examples = [
   {
     input: 'Hello, world! Hello, world!',
-    output: 'H4sIAAAAAAAAE/NIzcnJ11Eozy/KSVFU8EDmAQCMQ58RGwAAAA==',
+    output: 'H4sIAAAAAAAA//NIzcnJ11Eozy/KSVFU8EDmAQCMQ58RGwAAAA==',
   },
   {
     input: 'Hello, world! Hello, world!',
     options: { encoding: 'hex' },
     output:
-      '1f 8b 08 00 00 00 00 00 00 13 f3 48 cd c9 c9 d7 51 28 cf 2f ca 49 51 54 f0 40 e6 01 00 8c 43 9f 11 1b 00 00 00',
+      '1f 8b 08 00 00 00 00 00 00 ff f3 48 cd c9 c9 d7 51 28 cf 2f ca 49 51 54 f0 40 e6 01 00 8c 43 9f 11 1b 00 00 00',
   },
 ]

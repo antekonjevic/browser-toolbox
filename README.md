@@ -6,7 +6,7 @@ Hundreds of small single-purpose tools (encoders, formatters, generators, calcul
 - **Works offline** if you switch it on: the switch at the bottom of every page downloads the whole site (about 4 MB) to your device. Until then nothing is stored.
 - **No accounts, no tracking, no analytics.** MIT licensed.
 
-**Status:** in development. The tool list, with a status for each tool (`done`, `planned`, `parked` or `dropped`), is in [tools.csv](tools.csv).
+**Status:** live at [toolbox.konjevicante.com](https://toolbox.konjevicante.com). The tool list, with a status for each tool (`done`, `planned`, `parked` or `dropped`), is in [tools.csv](tools.csv).
 
 ## Development
 

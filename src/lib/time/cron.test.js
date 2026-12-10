@@ -39,6 +39,9 @@ describe('parseCron', () => {
     expect(item('* * * * */2').dayOfWeek.items).toEqual([
       { kind: 'step', from: 0, to: 6, all: true, step: 2 },
     ])
+    // A step through the week starts on Sunday, written 0 or 7, and ends on Saturday.
+    expect(item('* * * * 1/2').dayOfWeek.items).toEqual([{ kind: 'step', from: 1, to: 6, step: 2 }])
+    expect(item('* * * * 7/3').dayOfWeek.items).toEqual([{ kind: 'step', from: 0, to: 6, step: 3 }])
     expect(item('* * * * mon-sun').dayOfWeek.items).toEqual([{ kind: 'range', from: 1, to: 7 }])
     expect(item('* * * * sun-sat').dayOfWeek.items).toEqual([{ kind: 'range', from: 0, to: 6 }])
     expect(item('* * * dec *').month.items).toEqual([{ kind: 'value', value: 12 }])
@@ -156,6 +159,14 @@ describe('describeCron', () => {
     ['0 0 LW * *', 'At 00:00, on the last weekday of the month.'],
     ['0 0 15W * *', 'At 00:00, on the weekday nearest day 15 of the month.'],
     ['0 0 1 * 1', 'At 00:00, on day 1 of the month or on Monday (either one is enough).'],
+    [
+      '0 0 */2 * 1',
+      'At 00:00, on every 2nd day of the month and on Monday (only on days that are both).',
+    ],
+    [
+      '0 0 1-7 * */2',
+      'At 00:00, on every day from 1 through 7 of the month and on every 2nd day of the week (only on days that are both).',
+    ],
     ['0 0 1 1 *', 'At 00:00, on day 1 of the month, in January.'],
     ['59 23 31 12 *', 'At 23:59, on day 31 of the month, in December.'],
     ['0 0 * jan,jun *', 'At 00:00, in January and June.'],

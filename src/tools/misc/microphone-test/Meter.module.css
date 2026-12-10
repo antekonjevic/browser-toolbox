@@ -1,0 +1,30 @@
+/* The level of the microphone: a bar that fills from the left. */
+.meter {
+  position: relative;
+  height: 1.5rem;
+  overflow: hidden;
+  background: var(--mantine-color-default-hover);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+}
+
+.bar {
+  height: 100%;
+  background: var(--mantine-primary-color-filled);
+}
+
+/* The loudest moment so far. */
+.mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -3px;
+  background: var(--mantine-color-text);
+}
+
+.audio {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+}

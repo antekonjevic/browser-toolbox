@@ -1,0 +1,68 @@
+/* The drawing of a keyboard: three blocks side by side, each a stack of rows. */
+.board {
+  --key: 2.4rem;
+  --gap: 4px;
+
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  padding: var(--mantine-spacing-md);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.row {
+  display: flex;
+  gap: var(--gap);
+  height: var(--key);
+}
+
+.key,
+.space {
+  flex: none;
+  /* A key of two units also spans the gap between them. */
+  width: calc(var(--key) * var(--width) + var(--gap) * (var(--width) - 1));
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 0.7rem;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+}
+
+/* Pressed at least once: filled, and marked in the corner, so that it does not rest on color alone. */
+.key[data-state='seen'] {
+  font-weight: 700;
+  background: var(--mantine-color-green-light);
+  border-color: var(--mantine-color-green-outline);
+  box-shadow: inset 0 -3px 0 var(--mantine-color-green-outline);
+}
+
+.key[data-state='held'] {
+  font-weight: 700;
+  color: var(--mantine-primary-color-contrast);
+  background: var(--mantine-primary-color-filled);
+  border-color: var(--mantine-primary-color-filled);
+}
+
+/* A narrow screen scrolls the keyboard sideways inside its frame. */
+.frame {
+  overflow-x: auto;
+  cursor: pointer;
+  border: 2px dashed var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.frame:focus {
+  outline: none;
+  border-color: var(--mantine-primary-color-filled);
+}

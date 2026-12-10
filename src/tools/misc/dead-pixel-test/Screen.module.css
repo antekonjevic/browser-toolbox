@@ -1,0 +1,30 @@
+/* The color that fills the screen. Without full screen it covers the window. */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  outline: none;
+}
+
+.hint {
+  max-width: 30rem;
+  padding: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #b0b0b0;
+  text-align: center;
+}
+
+.swatch {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+  vertical-align: -0.15rem;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 2px;
+}

@@ -88,7 +88,7 @@ export const examples = [
   {
     input: '0-30/5 0-20/2 */2 * */2',
     output:
-      'At every 5th minute from 0 through 30 of every 2nd hour from 0 through 20, on every 2nd day of the month or on every 2nd day of the week (either one is enough).\n\nminute        0-30/5\nhour          0-20/2\nday of month  */2\nmonth         *\nday of week   */2',
+      'At every 5th minute from 0 through 30 of every 2nd hour from 0 through 20, on every 2nd day of the month and on every 2nd day of the week (only on days that are both).\n\nminute        0-30/5\nhour          0-20/2\nday of month  */2\nmonth         *\nday of week   */2',
   },
   {
     input: '0 0 1-7 * 0',

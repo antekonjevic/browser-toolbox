@@ -102,9 +102,10 @@ function readItem(text, field) {
     return step === null ? { kind: 'range', from, to } : { kind: 'step', from, to, step }
   }
   const value = readNumber(base, field)
-  // "5/15" starts at 5 and goes on to the end of the field.
-  return step === null
-    ? { kind: 'value', value }
+  if (step === null) return { kind: 'value', value }
+  // "5/15" starts at 5 and goes on to the end of the field. A week runs from Sunday, 0 or 7, to Saturday.
+  return field.id === 'dayOfWeek'
+    ? { kind: 'step', from: value % 7, to: 6, step }
     : { kind: 'step', from: value, to: field.max, step }
 }
 
@@ -225,16 +226,25 @@ function dayOfWeekPart(field) {
   return `on ${list(out)}`
 }
 
+// Whether a day has to match both day fields. Cron runs on a day that matches
+// either the day of the month or the day of the week when both are set, but a
+// field that starts with a star, such as the */2 of every second day, does not
+// count as set: then a day has to match both.
+export const daysMustBothMatch = ({ dayOfMonth, dayOfWeek }) =>
+  /^[*?]/.test(dayOfMonth.text) || /^[*?]/.test(dayOfWeek.text)
+
 /** One sentence that says when a parsed expression runs. */
 export function describeCron({ reboot, fields }) {
   if (reboot) return 'Once, when the system starts.'
   const parts = [timePart(fields)]
   const onDate = !isAny(fields.dayOfMonth)
   const onDay = !isAny(fields.dayOfWeek)
-  // Cron runs on a day that matches either field when both are set.
   if (onDate && onDay) {
+    const [date, day] = [dayOfMonthPart(fields.dayOfMonth), dayOfWeekPart(fields.dayOfWeek)]
     parts.push(
-      `${dayOfMonthPart(fields.dayOfMonth)} or ${dayOfWeekPart(fields.dayOfWeek)} (either one is enough)`,
+      daysMustBothMatch(fields)
+        ? `${date} and ${day} (only on days that are both)`
+        : `${date} or ${day} (either one is enough)`,
     )
   } else if (onDate) parts.push(dayOfMonthPart(fields.dayOfMonth))
   else if (onDay) parts.push(dayOfWeekPart(fields.dayOfWeek))

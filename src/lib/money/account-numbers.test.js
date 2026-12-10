@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ibanChecks, luhnValid } from './account-numbers.js'
+import { ibanCheckDigits, ibanChecks, luhnCheckDigit, luhnValid } from './account-numbers.js'
 
 describe('luhnValid', () => {
   it('accepts the test numbers the card networks publish', () => {
@@ -53,5 +53,26 @@ describe('ibanChecks', () => {
     expect(ibanChecks('DE89 3704 0044 0532 0130 00')).toBe(false)
     expect(ibanChecks('DE8937040044')).toBe(false)
     expect(ibanChecks('')).toBe(false)
+  })
+})
+
+describe('the check digits themselves', () => {
+  it('works out the two check digits of an IBAN', () => {
+    expect(ibanCheckDigits('GB', 'WEST12345698765432')).toBe('82')
+    expect(ibanCheckDigits('DE', '370400440532013000')).toBe('89')
+    expect(ibanCheckDigits('NO', '86011117947')).toBe('93')
+    // A single digit gets a zero in front.
+    expect(ibanCheckDigits('SI', '263300012039086')).toBe('56')
+    expect(ibanCheckDigits('TL', '0080012345678910157')).toBe('38')
+    expect(ibanCheckDigits('BA', '1290079401028494')).toBe('39')
+    expect(ibanCheckDigits('ME', '505000012345678951')).toBe('25')
+    expect(ibanCheckDigits('GB', '0'.repeat(14) + '1105')).toHaveLength(2)
+  })
+
+  it('works out the last digit of a card number', () => {
+    expect(luhnCheckDigit('411111111111111')).toBe('1')
+    expect(luhnCheckDigit('37828224631000')).toBe('5')
+    expect(luhnCheckDigit('7992739871')).toBe('3')
+    expect(luhnCheckDigit('')).toBe('0')
   })
 })

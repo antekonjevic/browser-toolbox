@@ -153,8 +153,12 @@ for (const { slug, meta, module, e2e } of tools) {
           await expect(page.getByRole('button', { name: 'Generate again' })).toHaveCount(0)
         } else {
           const first = await output.inputValue()
-          await page.getByRole('button', { name: 'Generate again' }).click()
-          await expect(output).not.toHaveValue(first)
+          // A small draw can come out the same twice (one number from 1 to 100), so
+          // the button is pressed until the result is another one.
+          await expect(async () => {
+            await page.getByRole('button', { name: 'Generate again' }).click()
+            await expect(output).not.toHaveValue(first, { timeout: 1000 })
+          }).toPass({ timeout: 15000 })
           await expect(output).toHaveValue(example.pattern)
         }
       }

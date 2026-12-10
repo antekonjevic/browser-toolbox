@@ -3,6 +3,7 @@
 export const OID_NAMES = {
   // Public key and signature algorithms
   '1.2.840.113549.1.1.1': 'rsaEncryption',
+  '1.2.840.113549.1.1.4': 'md5WithRSAEncryption',
   '1.2.840.113549.1.1.5': 'sha1WithRSAEncryption',
   '1.2.840.113549.1.1.7': 'RSAES-OAEP',
   '1.2.840.113549.1.1.8': 'MGF1',
@@ -41,6 +42,7 @@ export const OID_NAMES = {
   '1.2.840.113549.1.7.2': 'signedData',
   '1.2.840.113549.1.7.3': 'envelopedData',
   '1.2.840.113549.1.9.1': 'emailAddress',
+  '1.2.840.113549.1.9.2': 'unstructuredName',
   '1.2.840.113549.1.9.3': 'contentType',
   '1.2.840.113549.1.9.4': 'messageDigest',
   '1.2.840.113549.1.9.5': 'signingTime',

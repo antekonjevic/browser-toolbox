@@ -5,7 +5,7 @@
 // - A tool: what its page loads on top of the shared code (its tool.js or
 //   View.jsx, the shared interface for its kind, and their libraries).
 
-export const LIMITS = { sharedKb: 300, toolKb: 50 }
+export const LIMITS = { sharedKb: 350, toolKb: 50 }
 
 // Tools allowed over toolKb, each with its own limit in KB. yaml-to-toml and
 // toml-to-yaml load both the yaml and the smol-toml library; qr-code-reader

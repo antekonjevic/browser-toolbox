@@ -549,7 +549,7 @@ llm-cost-calculator,LLM API cost calculator,cloud,custom,parked,LLM API cost cal
 context-window-visualizer,Context window visualizer,cloud,custom,parked,Context window visualizer,Depends on the token counting decision
 prompt-diff,Prompt diff,cloud,custom,planned,Prompt diff,Reuses the diff component
 rag-chunking-visualizer,RAG chunking visualizer,cloud,custom,planned,RAG chunking visualizer,
-function-calling-schema-generator,Tool / function JSON schema generator,cloud,custom,planned,Tool / function JSON schema generator,
+function-calling-schema-generator,Tool / function JSON schema generator,cloud,custom,parked,Tool / function JSON schema generator,The vendors change their formats often; parked until the rest is built
 pii-redactor,PII and secret redactor,cloud,transform,planned,PII and secret redactor for text,One page; both are pattern-based redaction
 ascii-art-generator,ASCII art generator,misc,transform,planned,Text to ASCII art / box-drawing table generator,A few bundled FIGlet fonts
 ascii-table-generator,ASCII table generator,misc,transform,planned,Text to ASCII art / box-drawing table generator,Box-drawing table from CSV

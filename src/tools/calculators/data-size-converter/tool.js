@@ -1,0 +1,91 @@
+// Amounts of data in bits and bytes, counted in thousands and in 1,024s.
+import { unitConverter } from '#lib/units/convert.js'
+import { DATA_SIZE } from '#lib/units/tables.js'
+
+export const { inputs, outputs, calculate } = unitConverter(DATA_SIZE, {
+  unit: 'gb',
+  significant: 15,
+})
+
+export const examples = [
+  {
+    values: { value: 1, unit: 'gb' },
+    results: {
+      bit: 8000000000,
+      kbit: 8000000,
+      mbit: 8000,
+      gbit: 8,
+      byte: 1000000000,
+      kb: 1000000,
+      mb: 1000,
+      gb: 1,
+      tb: 0.001,
+      pb: 0.000001,
+      kib: 976562.5,
+      mib: 953.67431640625,
+      gib: 0.931322574615479,
+      tib: 0.000909494701772928,
+      pib: 8.88178419700125e-7,
+    },
+  },
+  {
+    values: { value: 1, unit: 'gib' },
+    results: {
+      bit: 8589934592,
+      kbit: 8589934.592,
+      mbit: 8589.934592,
+      gbit: 8.589934592,
+      byte: 1073741824,
+      kb: 1073741.824,
+      mb: 1073.741824,
+      gb: 1.073741824,
+      tb: 0.001073741824,
+      pb: 0.000001073741824,
+      kib: 1048576,
+      mib: 1024,
+      gib: 1,
+      tib: 0.0009765625,
+      pib: 9.5367431640625e-7,
+    },
+  },
+  {
+    values: { value: 100, unit: 'mbit' },
+    results: {
+      bit: 100000000,
+      kbit: 100000,
+      mbit: 100,
+      gbit: 0.1,
+      byte: 12500000,
+      kb: 12500,
+      mb: 12.5,
+      gb: 0.0125,
+      tb: 0.0000125,
+      pb: 1.25e-8,
+      kib: 12207.03125,
+      mib: 11.9209289550781,
+      gib: 0.0116415321826935,
+      tib: 0.0000113686837721616,
+      pib: 1.11022302462516e-8,
+    },
+  },
+  {
+    values: { value: 1.5, unit: 'tb' },
+    results: {
+      bit: 12000000000000,
+      kbit: 12000000000,
+      mbit: 12000000,
+      gbit: 12000,
+      byte: 1500000000000,
+      kb: 1500000000,
+      mb: 1500000,
+      gb: 1500,
+      tb: 1.5,
+      pb: 0.0015,
+      kib: 1464843750,
+      mib: 1430511.47460938,
+      gib: 1396.98386192322,
+      tib: 1.36424205265939,
+      pib: 0.00133226762955019,
+    },
+  },
+]

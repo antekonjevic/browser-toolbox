@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { diffLines, diffSequences, diffWords } from './diff.js'
+import { compareTexts, diffLines, diffSequences, diffWords, foldUnchanged } from './diff.js'
 
 const types = (steps) => steps.map((step) => step.type[0]).join('')
 const chars = (text) => text.split('')
@@ -164,5 +164,102 @@ describe('diffLines', () => {
     expect(rows).toHaveLength(1200)
     expect(rows[0]).toMatchObject({ type: 'removed', left: 1 })
     expect(rows[600]).toMatchObject({ type: 'added', right: 1 })
+  })
+})
+
+describe('foldUnchanged', () => {
+  const same = (count) => Array.from({ length: count }, () => ({ type: 'same' }))
+  const types = (rows) => rows.map((row) => (row.type === 'gap' ? row.count : row.type[0]))
+
+  it('keeps three lines around each change and counts the rest', () => {
+    const rows = [...same(5), { type: 'removed' }, { type: 'added' }, ...same(9), { type: 'added' }]
+    expect(types(foldUnchanged(rows))).toEqual([
+      2,
+      's',
+      's',
+      's',
+      'r',
+      'a',
+      's',
+      's',
+      's',
+      3,
+      's',
+      's',
+      's',
+      'a',
+    ])
+  })
+
+  it('folds nothing when changes are close, and everything when there are none', () => {
+    const close = [{ type: 'added' }, ...same(6), { type: 'removed' }]
+    expect(foldUnchanged(close)).toEqual(close)
+    expect(foldUnchanged(same(4))).toEqual([{ type: 'gap', count: 4 }])
+    expect(foldUnchanged([])).toEqual([])
+  })
+})
+
+describe('compareTexts', () => {
+  it('counts the lines, sums them up and writes the comparison as text', () => {
+    const result = compareTexts('milk\nbread\ncoffee', 'milk\ntea\ncoffee\nsugar')
+    expect(result).toMatchObject({
+      added: 2,
+      removed: 1,
+      unchanged: 2,
+      summary: '1 line removed, 2 lines added, 2 lines unchanged.',
+      approximate: false,
+      text: '  milk\n- bread\n+ tea\n  coffee\n+ sugar',
+    })
+    expect(result.rows.map((row) => row.type)).toEqual([
+      'same',
+      'removed',
+      'added',
+      'same',
+      'added',
+    ])
+    expect(compareTexts('a\nb', 'a').summary).toBe(
+      '1 line removed, 0 lines added, 1 line unchanged.',
+    )
+  })
+
+  it('says when the texts are the same, with the options it is given', () => {
+    expect(
+      compareTexts('Hello  World ', 'hello world', { ignoreCase: true, ignoreSpace: true }),
+    ).toEqual({
+      added: 0,
+      removed: 0,
+      unchanged: 1,
+      summary: 'The two texts are the same.',
+      approximate: false,
+      rows: [{ type: 'same', text: 'Hello  World ', left: 1, right: 1 }],
+      text: '',
+    })
+    expect(compareTexts('Hello', 'hello').added).toBe(1)
+    // Texts that are the same are never folded away.
+    expect(compareTexts('a\nb', 'a\nb', { changesOnly: true }).rows).toHaveLength(2)
+  })
+
+  it('folds unchanged lines only when asked to', () => {
+    const lines = Array.from({ length: 12 }, (_, i) => `line ${i + 1}`)
+    const changed = lines.map((line) => (line === 'line 6' ? 'line six' : line))
+    const whole = compareTexts(lines.join('\n'), changed.join('\n'))
+    const folded = compareTexts(lines.join('\n'), changed.join('\n'), { changesOnly: true })
+    expect(whole.rows).toHaveLength(13)
+    expect(folded.rows.map((row) => row.type)).toEqual([
+      'gap',
+      'same',
+      'same',
+      'same',
+      'removed',
+      'added',
+      'same',
+      'same',
+      'same',
+      'gap',
+    ])
+    expect(folded.rows[0].count).toBe(2)
+    expect(folded.rows.at(-1).count).toBe(3)
+    // The text to copy has every line either way.
+    expect(folded.text).toBe(whole.text)
   })
 })

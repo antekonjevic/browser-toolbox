@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { renderWithTheme } from '../../tests/render.jsx'
@@ -53,6 +53,44 @@ describe('Fields', () => {
     expect(screen.getByRole('textbox', { name: 'Size' })).toHaveAttribute('inputmode', 'decimal')
     expect(screen.getByText('px')).toBeInTheDocument()
     expect(screen.getByText('Too big.')).toBeInTheDocument()
+  })
+
+  it('renders a field of several lines, with its hint', async () => {
+    const onChange = vi.fn()
+    const list = [
+      { id: 'numbers', type: 'textarea', label: 'Numbers', default: '', description: 'One a line' },
+      { id: 'more', type: 'textarea', label: 'More', default: '', rows: 2, placeholder: '1 2 3' },
+    ]
+    renderWithTheme(<Fields fields={list} state={{ numbers: '1', more: '' }} onChange={onChange} />)
+    const box = screen.getByRole('textbox', { name: 'Numbers' })
+    expect(box.tagName).toBe('TEXTAREA')
+    expect(box).toHaveAccessibleDescription('One a line')
+    expect(screen.getByRole('textbox', { name: 'More' })).toHaveAttribute('placeholder', '1 2 3')
+    await userEvent.type(box, '{Enter}')
+    expect(onChange).toHaveBeenLastCalledWith({ numbers: '1\n', more: '' })
+  })
+
+  it('renders dates as the browser\u{2019}s own date inputs', () => {
+    const onChange = vi.fn()
+    const dates = [
+      { id: 'day', type: 'date', label: 'Day', default: '', description: 'Empty: today' },
+      { id: 'when', type: 'datetime', label: 'When', default: '' },
+    ]
+    renderWithTheme(
+      <Fields
+        fields={dates}
+        state={{ day: '2026-01-31', when: '' }}
+        errors={{ when: 'Too late.' }}
+        onChange={onChange}
+      />,
+    )
+    expect(screen.getByLabelText('Day')).toHaveAttribute('type', 'date')
+    expect(screen.getByLabelText('Day')).toHaveValue('2026-01-31')
+    expect(screen.getByText('Empty: today')).toBeInTheDocument()
+    expect(screen.getByLabelText('When')).toHaveAttribute('type', 'datetime-local')
+    expect(screen.getByText('Too late.')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('When'), { target: { value: '2026-01-31T14:30' } })
+    expect(onChange).toHaveBeenLastCalledWith({ day: '2026-01-31', when: '2026-01-31T14:30' })
   })
 
   it('renders nothing without fields', () => {

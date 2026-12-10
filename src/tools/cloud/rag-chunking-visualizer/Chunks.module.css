@@ -1,0 +1,56 @@
+.text {
+  max-height: 30rem;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.9;
+}
+
+.odd,
+.even,
+.shared {
+  padding: 0.15em 0;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.odd {
+  background: var(--mantine-color-blue-light);
+}
+
+.even {
+  background: var(--mantine-color-orange-light);
+}
+
+/* Text that two chunks share is underlined as well, so that it does not rest on color alone. */
+.shared {
+  background: var(--mantine-color-grape-light);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 1.5em;
+  margin: 0 0.2em;
+  padding: 0 0.35em;
+  border-radius: 1em;
+  background: var(--mantine-color-text);
+  color: var(--mantine-color-body);
+  font-size: 0.7em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: 0.1em;
+  user-select: none;
+}
+
+.key {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.35em;
+  border-radius: 2px;
+  vertical-align: -0.1em;
+}

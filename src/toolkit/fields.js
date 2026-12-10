@@ -1,27 +1,33 @@
 // Shared by the tool UIs: option and input definitions, their starting values,
 // and reading what the user typed into a number field.
 
+import { COMMA_RULE, commasFit } from '#lib/math/grouping.js'
+
 export const FIELD_TYPES = [
   'switch',
   'select',
   'segmented',
   'number',
   'text',
-  // Only in forms (FormTool):
   'textarea',
-  'color',
   'datetime',
   'date',
+  // Only in forms (FormTool):
+  'color',
   'chips',
   // A list of rows, drawn by a component the tool brings itself:
   'items',
+  // A text that is hidden as it is typed, drawn by PasswordField, which the form brings:
+  'password',
 ]
 
 /**
  * Reads a number the way people type it: "1,234.5", " -2 ", "1e3". Returns
  * `{ value }`, `{ value: null }` when empty, or `{ error }` with a message.
+ * A comma that is not between thousands ("12,50") is an error, not a guess.
  */
 export function parseNumber(text, { min, max, integer = false } = {}) {
+  if (!commasFit(String(text))) return { error: COMMA_RULE }
   const clean = String(text)
     .trim()
     .replace(/[,_\s]/g, '')

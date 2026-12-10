@@ -26,6 +26,15 @@ describe('parseNumber', () => {
     expect(parseNumber(text)).toEqual({ error: 'Enter a number.' })
   })
 
+  it.each(['12,50', '1,5', '1.234,56', '1 234,5'])('does not guess at the comma of %j', (text) => {
+    expect(parseNumber(text).error).toMatch(/A comma can only separate thousands/)
+  })
+
+  it('takes commas between thousands, the Indian way too', () => {
+    expect(parseNumber('1,234,567')).toEqual({ value: 1234567 })
+    expect(parseNumber('12,34,567.5')).toEqual({ value: 1234567.5 })
+  })
+
   it('checks whole numbers and limits', () => {
     expect(parseNumber('1.5', { integer: true })).toEqual({ error: 'Enter a whole number.' })
     expect(parseNumber('3', { integer: true })).toEqual({ value: 3 })

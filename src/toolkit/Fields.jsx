@@ -1,4 +1,12 @@
-import { Group, NativeSelect, SegmentedControl, Switch, Text, TextInput } from '@mantine/core'
+import {
+  Group,
+  NativeSelect,
+  SegmentedControl,
+  Switch,
+  Text,
+  TextInput,
+  Textarea,
+} from '@mantine/core'
 import { useId } from 'react'
 
 /** One option or input field, of any type in FIELD_TYPES (fields.js). */
@@ -35,6 +43,36 @@ export function Field({ field, value, error, onChange }) {
             onChange={onChange}
           />
         </div>
+      )
+    // Several lines, such as a list of numbers: it takes the full width of the row.
+    case 'textarea':
+      return (
+        <Textarea
+          label={field.label}
+          description={field.description}
+          error={error}
+          value={value}
+          placeholder={field.placeholder}
+          onChange={(event) => onChange(event.currentTarget.value)}
+          autosize
+          minRows={field.rows ?? 3}
+          maxRows={12}
+          spellCheck={false}
+          autoComplete="off"
+          w="100%"
+        />
+      )
+    case 'datetime':
+    case 'date':
+      return (
+        <TextInput
+          label={field.label}
+          description={field.description}
+          error={error}
+          type={field.type === 'date' ? 'date' : 'datetime-local'}
+          value={value}
+          onChange={(event) => onChange(event.currentTarget.value)}
+        />
       )
     default:
       return (

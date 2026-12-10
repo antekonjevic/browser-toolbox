@@ -57,6 +57,8 @@ async function setField(page, field, value) {
       }
       return
     }
+    // A hidden text is no "textbox" to assistive technology: like a date, it is found by its label.
+    case 'password':
     case 'datetime':
     case 'date':
       return page.getByLabel(field.label, { exact: true }).fill(value)
@@ -67,7 +69,7 @@ async function setField(page, field, value) {
 
 /** The results a page shows by id, written the way the page writes them. */
 async function expectResults(page, module, results) {
-  for (const output of module.outputs.filter(({ id }) => id in results)) {
+  for (const output of (module.outputs ?? []).filter(({ id }) => id in results)) {
     await expect(page.locator(`[data-output="${output.id}"]`)).toHaveText(
       formatResult(output, results[output.id]),
     )
@@ -80,6 +82,27 @@ async function expectResults(page, module, results) {
   if (module.outputLabel) {
     await expect(textbox(page, module.outputLabel)).toHaveValue(results.text)
   }
+  if (results.colors) {
+    const shown = page.locator('[data-output="swatches"] [data-color]')
+    await expect(shown).toHaveCount(results.colors.length)
+    await expect(shown.first()).toHaveAttribute('data-color', results.colors[0].color)
+  }
+  // The preview is a frame that runs no scripts, so it is looked at from outside.
+  if (module.preview) {
+    const frame = page.locator('iframe[data-output="preview"]')
+    await expect(frame).toHaveAttribute('sandbox', '')
+    await expect.poll(() => frame.getAttribute('srcdoc')).toContain(results.text)
+  }
+}
+
+/**
+ * Whether a form's result has parts the page shows each in its place: numbers
+ * in a grid, a text in the output box, a preview, colors. The other forms give
+ * one text.
+ */
+function hasParts(module) {
+  const [example] = module.examples ?? [{}]
+  return Boolean(module.outputs) || typeof (example.output ?? example.includes) === 'object'
 }
 
 async function setFields(page, fields, values = {}) {
@@ -103,11 +126,26 @@ for (const { slug, meta, module, e2e } of tools) {
           await expect(output).toHaveValue(example.pattern)
           await page.getByRole('button', { name: module.again }).click()
           await expect(output).toHaveValue(example.pattern)
+        } else if (example.now) {
+          // The output says something about today: typed in by hand it has the example's shape.
+          await expect(output).toHaveValue(example.pattern)
         } else {
           await expect(output).toHaveValue(example.output)
         }
       }
-      if (meta.kind === 'generate') {
+      if (meta.kind === 'generate' && module.outputLabels) {
+        // A result of several parts (a key pair): a box each, with an empty line between them.
+        await setFields(page, module.options ?? [], example.options)
+        const boxes = module.outputLabels.map((label) => textbox(page, label))
+        const whole = async () =>
+          (await Promise.all(boxes.map((box) => box.inputValue()))).join('\n\n')
+        await expect.poll(whole, { timeout: 20000 }).toMatch(example.pattern)
+        const first = await boxes[0].inputValue()
+        await page.getByRole('button', { name: 'Generate again' }).click()
+        await expect(boxes[0]).not.toHaveValue(first, { timeout: 20000 })
+        await expect.poll(whole, { timeout: 20000 }).toMatch(example.pattern)
+      }
+      if (meta.kind === 'generate' && !module.outputLabels) {
         await setFields(page, module.options ?? [], example.options)
         const output = textbox(page, module.outputLabel ?? 'Output')
         await expect(output).toHaveValue(example.pattern)
@@ -120,14 +158,14 @@ for (const { slug, meta, module, e2e } of tools) {
           await expect(output).toHaveValue(example.pattern)
         }
       }
-      // A form that shows numbers in a grid.
-      if (meta.kind === 'custom' && module.outputs && !e2e) {
+      // A form that shows numbers in a grid, or code with a preview.
+      if (meta.kind === 'custom' && hasParts(module) && !e2e) {
         await setFields(page, module.fields, example.values)
         await expectResults(page, module, example.output ?? example.includes)
         await expectAccessible(page)
       }
       // A form with the standard output box; other forms bring their own steps.
-      if (meta.kind === 'custom' && module.build && !module.outputs && !e2e) {
+      if (meta.kind === 'custom' && module.build && !hasParts(module) && !e2e) {
         await setFields(page, module.fields, example.values)
         const output = textbox(page, module.outputLabel ?? 'Output')
         if (module.again) {
@@ -170,7 +208,7 @@ for (const { slug, meta, module, e2e } of tools) {
         await openTool(page, slug)
         await page.getByRole('button', { name: 'Try this example' }).click()
         const example = module.examples[0]
-        if (meta.kind === 'custom' && module.outputs) {
+        if (meta.kind === 'custom' && hasParts(module)) {
           await expectResults(page, module, example.output ?? example.includes)
         } else if (meta.kind === 'transform' || form) {
           await expect(textbox(page, module.outputLabel ?? 'Output')).toHaveValue(
@@ -192,15 +230,12 @@ for (const { slug, meta, module, e2e } of tools) {
       await page.goto(`/${slug}/`)
       await expect(page.locator('[data-tool-area]')).toBeVisible()
       await expect(page.getByLabel('Loading the tool')).toHaveCount(0)
-      const defaults = Object.fromEntries(
-        (module.fields ?? []).map((field) => [field.id, field.default]),
-      )
+      const own = meta.kind === 'calculate' ? module.inputs : (module.fields ?? [])
+      const defaults = Object.fromEntries(own.map((field) => [field.id, field.default]))
       const fields =
-        meta.kind === 'calculate'
-          ? module.inputs
-          : meta.kind === 'custom'
-            ? (module.fields ?? []).filter((field) => !field.show || field.show(defaults))
-            : (module.options ?? [])
+        meta.kind === 'calculate' || meta.kind === 'custom'
+          ? own.filter((field) => !field.show || field.show(defaults))
+          : (module.options ?? [])
       for (const field of fields) {
         await expect(page.getByText(field.label, { exact: true }).first()).toBeVisible()
       }

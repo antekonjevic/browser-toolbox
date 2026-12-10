@@ -1,4 +1,4 @@
-import { Chip, Group, SimpleGrid, Text, TextInput, Textarea } from '@mantine/core'
+import { Chip, Group, SimpleGrid, Text, TextInput } from '@mantine/core'
 import { useId } from 'react'
 import { Field } from './Fields.jsx'
 
@@ -67,36 +67,11 @@ function Color({ field, value, error, onChange }) {
  * type of the tool's own, drawn by the component `types` gives for it.
  */
 export function FormField({ field, value, error, onChange, types = {} }) {
-  const common = { label: field.label, description: field.description, error }
   const Own = types[field.type]
   if (Own) return <Own field={field} value={value} error={error} onChange={onChange} />
   switch (field.type) {
-    case 'textarea':
-      return (
-        <Textarea
-          {...common}
-          value={value}
-          placeholder={field.placeholder}
-          onChange={(event) => onChange(event.currentTarget.value)}
-          autosize
-          minRows={field.rows ?? 3}
-          maxRows={12}
-          spellCheck={false}
-          autoComplete="off"
-        />
-      )
     case 'color':
       return <Color field={field} value={value} error={error} onChange={onChange} />
-    case 'datetime':
-    case 'date':
-      return (
-        <TextInput
-          {...common}
-          type={field.type === 'date' ? 'date' : 'datetime-local'}
-          value={value}
-          onChange={(event) => onChange(event.currentTarget.value)}
-        />
-      )
     case 'chips':
       return <Chips field={field} value={value} onChange={onChange} />
     default:

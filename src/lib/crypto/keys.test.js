@@ -1,7 +1,15 @@
 import { Buffer } from 'node:buffer'
 import { createPrivateKey, createPublicKey, generateKeyPairSync } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { jwkToPem, pemToJwk, readPem, readPrivateKey, writePem } from './keys.js'
+import {
+  RSA_SIZES,
+  generateRsaPem,
+  jwkToPem,
+  pemToJwk,
+  readPem,
+  readPrivateKey,
+  writePem,
+} from './keys.js'
 import { ToolError } from '#toolkit/tool-error.js'
 
 // Node's own key handling is the reference: its JWK export must match ours.
@@ -231,5 +239,45 @@ describe('readPrivateKey', () => {
   ])('refuses %s', (_, pem, message) => {
     expect(() => readPrivateKey(pem)).toThrow(ToolError)
     expect(() => readPrivateKey(pem)).toThrow(message)
+  })
+})
+
+describe('generateRsaPem', () => {
+  it.each([false, true])(
+    'makes a pair another implementation reads (PKCS #1: %s)',
+    async (pkcs1) => {
+      const { privateKey, publicKey } = await generateRsaPem(2048, pkcs1)
+      const label = pkcs1 ? 'RSA PRIVATE KEY' : 'PRIVATE KEY'
+      expect(privateKey.split('\n')[0]).toBe(`-----BEGIN ${label}-----`)
+      expect(privateKey.split('\n').at(-1)).toBe(`-----END ${label}-----`)
+      expect(publicKey.split('\n')[0]).toBe('-----BEGIN PUBLIC KEY-----')
+      expect(
+        privateKey
+          .split('\n')
+          .slice(1, -2)
+          .every((line) => line.length === 64),
+      ).toBe(true)
+
+      const key = createPrivateKey(privateKey)
+      expect(key.asymmetricKeyType).toBe('rsa')
+      expect(key.asymmetricKeyDetails.modulusLength).toBe(2048)
+      expect(key.asymmetricKeyDetails.publicExponent).toBe(65537n)
+      // The public key is the one that belongs to the private key.
+      const derived = createPublicKey(key).export({ type: 'spki', format: 'pem' }).trim()
+      expect(publicKey).toBe(derived)
+    },
+  )
+
+  it('makes another key every time', async () => {
+    const first = await generateRsaPem(2048)
+    const second = await generateRsaPem(2048)
+    expect(second.publicKey).not.toBe(first.publicKey)
+  })
+
+  it('refuses sizes it does not offer', async () => {
+    expect(RSA_SIZES).toEqual([2048, 3072, 4096])
+    await expect(generateRsaPem(1024)).rejects.toThrow(
+      'An RSA key has 2048, 3072 or 4096 bits here.',
+    )
   })
 })

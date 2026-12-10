@@ -6,6 +6,7 @@ import * as sequence from '../tools/generators/arithmetic-sequence-generator/too
 import * as password from '../tools/generators/password-generator/tool.js'
 import * as uuid from '../tools/generators/uuid-generator/tool.js'
 import GenerateTool from './GenerateTool.jsx'
+import { ToolError } from './tool-error.js'
 
 const output = (name) => screen.getByRole('textbox', { name })
 
@@ -53,6 +54,36 @@ describe('GenerateTool', () => {
     }
     expect(await screen.findByText('Choose at least one kind of character.')).toBeInTheDocument()
     expect(output('Password')).toHaveValue('')
+  })
+
+  it('shows a result of several parts in a box each', async () => {
+    let round = 0
+    const tool = {
+      generate: () => `private ${++round}\nsecond line\n\npublic ${round}`,
+      outputLabels: ['Private key', 'Public key'],
+    }
+    renderWithTheme(<GenerateTool tool={tool} />)
+    await vi.waitFor(() => expect(output('Private key')).toHaveValue('private 1\nsecond line'))
+    expect(output('Public key')).toHaveValue('public 1')
+    expect(screen.getAllByRole('button', { name: /^Copy/ })).toHaveLength(2)
+    // One button makes both anew.
+    expect(screen.getAllByRole('button', { name: 'Generate again' })).toHaveLength(1)
+    await userEvent.click(screen.getByRole('button', { name: 'Generate again' }))
+    await vi.waitFor(() => expect(output('Public key')).toHaveValue('public 2'))
+    expect(output('Private key')).toHaveValue('private 2\nsecond line')
+  })
+
+  it('leaves the boxes empty while a result of several parts is not there', async () => {
+    const tool = {
+      generate: () => {
+        throw new ToolError('No key today.')
+      },
+      outputLabels: ['Private key', 'Public key'],
+    }
+    renderWithTheme(<GenerateTool tool={tool} />)
+    expect(await screen.findByText('No key today.')).toBeInTheDocument()
+    expect(output('Private key')).toHaveValue('')
+    expect(output('Public key')).toHaveValue('')
   })
 
   it('has no button to generate again when the result depends on the options alone', async () => {

@@ -1,4 +1,4 @@
-import { diffLines } from '#lib/text/diff.js'
+import { compareTexts } from '#lib/text/diff.js'
 
 export const fields = [
   {
@@ -34,50 +34,7 @@ export const fields = [
   },
 ]
 
-const CONTEXT = 3
-const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`
-
-/**
- * The rows with long unchanged stretches folded: only `CONTEXT` lines stay
- * around each change, and a { type: 'gap', count } row stands for the rest.
- */
-export function foldUnchanged(rows) {
-  const keep = new Array(rows.length).fill(false)
-  rows.forEach((row, i) => {
-    if (row.type === 'same') return
-    for (let j = Math.max(0, i - CONTEXT); j <= Math.min(rows.length - 1, i + CONTEXT); j++) {
-      keep[j] = true
-    }
-  })
-  const result = []
-  rows.forEach((row, i) => {
-    if (keep[i]) result.push(row)
-    else if (result.at(-1)?.type === 'gap') result.at(-1).count++
-    else result.push({ type: 'gap', count: 1 })
-  })
-  return result
-}
-
-const SIGNS = { same: ' ', removed: '-', added: '+' }
-
-export function build({ first, second, ignoreCase, ignoreSpace, changesOnly }) {
-  const { rows, approximate } = diffLines(first, second, { ignoreCase, ignoreSpace })
-  const count = (type) => rows.filter((row) => row.type === type).length
-  const [added, removed] = [count('added'), count('removed')]
-  const identical = added === 0 && removed === 0
-  return {
-    added,
-    removed,
-    unchanged: count('same'),
-    summary: identical
-      ? 'The two texts are the same.'
-      : `${plural(removed, 'line')} removed, ${plural(added, 'line')} added, ${plural(count('same'), 'line')} unchanged.`,
-    approximate,
-    rows: changesOnly && !identical ? foldUnchanged(rows) : rows,
-    // The comparison as text, in the notation of diff and Git.
-    text: identical ? '' : rows.map((row) => `${SIGNS[row.type]} ${row.text}`).join('\n'),
-  }
-}
+export const build = ({ first, second, ...options }) => compareTexts(first, second, options)
 
 const NUMBERED = Array.from({ length: 12 }, (_, i) => `line ${i + 1}`)
 

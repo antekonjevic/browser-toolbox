@@ -111,7 +111,8 @@ export function ExampleBlock({ children, settings, onTry }) {
         Example
       </Title>
       {settings && (
-        <Text size="sm" c="dimmed">
+        // A setting can be one long word (a key, an encrypted text): it breaks where it must.
+        <Text size="sm" c="dimmed" style={{ overflowWrap: 'anywhere' }}>
           {settings}
         </Text>
       )}

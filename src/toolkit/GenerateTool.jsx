@@ -11,6 +11,9 @@ import { useToolResult } from './useToolResult.js'
  * Options in, fresh output on every change: the shared interface for
  * `generate` tools. A tool whose output depends only on its options (a number
  * sequence) exports `again = false`, and gets no "Generate again" button.
+ * A tool with several results (a key pair) exports `outputLabels`: its output
+ * is then those parts with an empty line between them, each shown in a box of
+ * its own.
  */
 export default function GenerateTool({ tool }) {
   const fields = tool.options ?? []
@@ -27,24 +30,32 @@ export default function GenerateTool({ tool }) {
     JSON.stringify([state, round]),
   )
 
+  const labels = tool.outputLabels ?? [tool.outputLabel ?? 'Output']
+  const parts = labels.length === 1 ? [result.value ?? ''] : (result.value ?? '').split('\n\n')
+  const again = tool.again !== false && (
+    <Button
+      leftSection={<IconRefresh size={16} />}
+      onClick={() => setRound((n) => n + 1)}
+      disabled={!ready}
+    >
+      Generate again
+    </Button>
+  )
+
   return (
     <ToolFrame>
       <Fields fields={fields} state={state} errors={errors} onChange={setState} />
-      <OutputBox
-        label={tool.outputLabel ?? 'Output'}
-        value={result.value ?? ''}
-        actions={
-          tool.again !== false && (
-            <Button
-              leftSection={<IconRefresh size={16} />}
-              onClick={() => setRound((n) => n + 1)}
-              disabled={!ready}
-            >
-              Generate again
-            </Button>
-          )
-        }
-      />
+      {labels.map((label, index) => (
+        <OutputBox
+          key={label}
+          label={label}
+          value={parts[index] ?? ''}
+          actions={index === 0 && again}
+          // Several boxes under each other: a short part (one line of a public key) stays low.
+          minRows={labels.length === 1 ? undefined : 2}
+          copyName={labels.length === 1 ? undefined : label}
+        />
+      ))}
       <ToolMessage error={result.error} />
     </ToolFrame>
   )

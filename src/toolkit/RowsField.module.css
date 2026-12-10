@@ -1,0 +1,58 @@
+/* Rows of text boxes under one heading, each with a number and a remove button. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rows legend {
+  margin-bottom: 2px;
+  padding: 0;
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-dimmed);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2.5rem repeat(2, minmax(0, 11rem)) auto;
+  gap: var(--mantine-spacing-xs);
+  align-items: center;
+}
+
+.row[data-cells='3'] {
+  grid-template-columns: 2.5rem repeat(3, minmax(0, 11rem)) auto;
+}
+
+.row[data-cells='4'] {
+  grid-template-columns: 2.5rem repeat(4, minmax(0, 11rem)) auto;
+}
+
+.row[data-named] {
+  grid-template-columns: 1.5rem minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)) auto;
+  max-width: 38rem;
+}
+
+.row[data-named][data-cells='4'] {
+  grid-template-columns: 1.5rem minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)) auto;
+  max-width: 46rem;
+}
+
+.heading {
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-dimmed);
+}
+
+.number {
+  font-size: var(--mantine-font-size-sm);
+  color: var(--mantine-color-dimmed);
+}

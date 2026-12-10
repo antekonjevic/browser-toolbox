@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { renderWithTheme } from '../../tests/render.jsx'
 import * as base64Decode from '../tools/encoding/base64-decode/tool.js'
+import * as hexToRgb from '../tools/color/hex-to-rgb/tool.js'
+import * as calculator from '../tools/calculators/math-expression-calculator/tool.js'
 import * as base64Encode from '../tools/encoding/base64-encode/tool.js'
 import * as shuffler from '../tools/generators/list-shuffler/tool.js'
 import * as sha256 from '../tools/generators/sha256-hash-generator/tool.js'
@@ -50,6 +52,23 @@ describe('TransformTool', () => {
     consoleError.mockRestore()
   })
 
+  it('says under the label what can be typed, for a tool that has a hint', () => {
+    const { unmount } = renderWithTheme(<TransformTool tool={calculator} />)
+    expect(box('Calculations')).toHaveAccessibleDescription(/200 \+ 10% is 220/)
+    unmount()
+    renderWithTheme(<TransformTool tool={base64Encode} />)
+    expect(box('Text')).toHaveAccessibleDescription('')
+  })
+
+  it('shows the colors of the output of a tool that has them', async () => {
+    renderWithTheme(<TransformTool tool={hexToRgb} />)
+    expect(screen.queryByRole('group', { name: 'Colors' })).toBeNull()
+    await userEvent.type(box('HEX colors'), '#f80{Enter}#1c7ed680')
+    await screen.findByDisplayValue(/rgba\(28, 126, 214, 0.5\)/)
+    const shown = screen.getAllByRole('img').map((swatch) => swatch.getAttribute('aria-label'))
+    expect(shown).toEqual(['#ff8800', '#1c7ed680'])
+  })
+
   it('does not run on empty input, unless the tool asks to', async () => {
     const run = vi.fn(() => 'ran')
     renderWithTheme(<TransformTool tool={{ run }} />)
@@ -90,7 +109,7 @@ describe('TransformTool', () => {
     await userEvent.type(box('Size'), '1.5')
     expect(await screen.findByText('Enter a whole number.')).toBeInTheDocument()
     expect(box('Output')).toHaveValue('')
-    expect(run).not.toHaveBeenCalledWith('a', { size: 1.5 })
+    expect(run.mock.calls.map(([, options]) => options.size)).not.toContain(1.5)
   })
 
   it('shows the first example, and loads it on request', async () => {
@@ -100,6 +119,40 @@ describe('TransformTool', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Try this example' }))
     expect(box('Text')).toHaveValue('Hello, world!')
     expect(await screen.findByDisplayValue('SGVsbG8sIHdvcmxkIQ==')).toBe(box('Base64'))
+  })
+
+  describe('a tool that reads the time', () => {
+    const tool = {
+      run: (input, options, random, now) => `${input} in ${now.getUTCFullYear()}: ${random}`,
+      examples: [{ input: 'then', now: '2001-02-03T04:05:06Z', output: 'then in 2001: undefined' }],
+    }
+
+    it('gets the current time, and no random source', async () => {
+      renderWithTheme(<TransformTool tool={tool} />)
+      await userEvent.type(box('Input'), 'a')
+      const year = new Date().getUTCFullYear()
+      expect(await screen.findByDisplayValue(`a in ${year}: undefined`)).toBe(box('Output'))
+    })
+
+    it('shows the example at the time it was written for, until it is edited', async () => {
+      renderWithTheme(<TransformTool tool={tool} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Try this example' }))
+      expect(await screen.findByDisplayValue('then in 2001: undefined')).toBe(box('Output'))
+      await userEvent.type(box('Input'), '!')
+      const year = new Date().getUTCFullYear()
+      expect(await screen.findByDisplayValue(`then! in ${year}: undefined`)).toBe(box('Output'))
+    })
+
+    it('gives a tool with randomness the time as well', async () => {
+      const random = {
+        ...tool,
+        again: 'Again',
+        run: (input, options, random, now) => `${random.int(1)} ${now.getUTCFullYear()}`,
+      }
+      renderWithTheme(<TransformTool tool={random} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Try this example' }))
+      expect(await screen.findByDisplayValue('0 2001')).toBe(box('Output'))
+    })
   })
 
   describe('a tool that uses randomness', () => {

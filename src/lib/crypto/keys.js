@@ -266,3 +266,38 @@ export async function jwkToPem(text) {
   const list = Array.isArray(value?.keys) ? value.keys : [value]
   return (await Promise.all(list.map(jwkToPemBlock))).join('\n')
 }
+
+// ---- New RSA keys ---------------------------------------------------------------
+
+export const RSA_SIZES = [2048, 3072, 4096]
+
+/**
+ * A new RSA key pair, made by the browser: `{ privateKey, publicKey }` as PEM.
+ * The private key is PKCS #8 (BEGIN PRIVATE KEY) or, with `pkcs1`, the older
+ * form (BEGIN RSA PRIVATE KEY); the public key is always BEGIN PUBLIC KEY.
+ */
+export async function generateRsaPem(bits, pkcs1 = false) {
+  if (!RSA_SIZES.includes(bits)) {
+    throw new ToolError(
+      `An RSA key has ${RSA_SIZES.join(', ').replace(/, (\d+)$/, ' or $1')} bits here.`,
+    )
+  }
+  const pair = await crypto.subtle.generateKey(
+    {
+      name: 'RSASSA-PKCS1-v1_5',
+      modulusLength: bits,
+      publicExponent: Uint8Array.of(1, 0, 1),
+      hash: 'SHA-256',
+    },
+    true,
+    ['sign', 'verify'],
+  )
+  const pkcs8 = new Uint8Array(await crypto.subtle.exportKey('pkcs8', pair.privateKey))
+  const spki = new Uint8Array(await crypto.subtle.exportKey('spki', pair.publicKey))
+  // PKCS #8 is the older form with a wrapper that names the algorithm around it.
+  const inner = () => children(pkcs8, readDer(pkcs8))[2].body
+  return {
+    privateKey: pkcs1 ? writePem('RSA PRIVATE KEY', inner()) : writePem('PRIVATE KEY', pkcs8),
+    publicKey: writePem('PUBLIC KEY', spki),
+  }
+}

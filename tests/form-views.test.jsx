@@ -1,6 +1,6 @@
 // Component tests for the forms that show their result in the standard output
-// box or as a grid of numbers: the page shows the example's result after "Try
-// this example". A form with its own way of showing results has a
+// box, as a grid of numbers or as code with a preview: the page shows the
+// example's result after "Try this example". A form with its own way of showing results has a
 // View.test.jsx in its folder. The reference tables are tested here too: each
 // example's filter leaves the rows it says.
 import { screen } from '@testing-library/react'
@@ -32,9 +32,10 @@ describe.runIf(forms.length > 0)('forms with a standard result', () => {
     const output = () => screen.getByRole('textbox', { name: module.outputLabel ?? 'Output' })
     const [example] = module.examples
     await userEvent.click(screen.getByRole('button', { name: 'Try this example' }))
-    if (module.outputs) {
-      const results = example.output ?? example.includes
-      for (const item of module.outputs.filter(({ id }) => id in results)) {
+    const results = example.output ?? example.includes
+    // A result with parts: numbers in a grid, a text in the output box, a preview, colors.
+    if (module.outputs || typeof results === 'object') {
+      for (const item of (module.outputs ?? []).filter(({ id }) => id in results)) {
         const shown = document.querySelector(`[data-output="${item.id}"]`)
         await vi.waitFor(() =>
           expect(shown).toHaveTextContent(formatResult(item, results[item.id])),
@@ -47,7 +48,17 @@ describe.runIf(forms.length > 0)('forms with a standard result', () => {
           results.parts.filter((part) => part.mark).length,
         )
       }
-      if (module.outputLabel) expect(output()).toHaveValue(results.text)
+      if (module.outputLabel) await vi.waitFor(() => expect(output()).toHaveValue(results.text))
+      if (results.colors) {
+        const shown = [...document.querySelectorAll('[data-output="swatches"] [data-color]')]
+        expect(shown.map((swatch) => swatch.dataset.color)).toEqual(
+          results.colors.map(({ color }) => color),
+        )
+      }
+      if (module.preview) {
+        const frame = document.querySelector('iframe[data-output="preview"]')
+        expect(frame.getAttribute('srcdoc')).toContain(results.text)
+      }
       return
     }
     if ('output' in example) await vi.waitFor(() => expect(output()).toHaveValue(example.output))

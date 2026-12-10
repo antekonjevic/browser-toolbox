@@ -38,11 +38,12 @@ export function Stats({ outputs, values }) {
  * to `fields`, and `build` returns a value for each output id. A tool can show
  * more below the numbers: with `highlightsLabel`, the `parts` of its result as
  * a marked text; with `outputLabel`, the `text` of its result in the output
- * box; and anything else with `children(result, values)`.
+ * box; and anything else with `children(result, values)`. `fieldTypes` are
+ * the tool's own field types, as in FormTool.
  */
-export function StatsTool({ tool, children }) {
+export function StatsTool({ tool, children, fieldTypes }) {
   return (
-    <FormTool tool={tool}>
+    <FormTool tool={tool} fieldTypes={fieldTypes}>
       {(result, values) => (
         <>
           <Stats outputs={tool.outputs} values={result} />

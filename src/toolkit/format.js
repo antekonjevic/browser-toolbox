@@ -19,12 +19,35 @@ export function finite(value) {
 }
 
 /**
+ * A number the way an output asks for it. `decimals` is the most decimal
+ * places; with `fixed` it is always that many (money). `significant` counts
+ * digits from the first one that is not zero, for results that can be very
+ * large or very small (unit conversions); a whole number is never cut short.
+ */
+export function formatOutput(output, value) {
+  if (output.fixed) {
+    return new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: output.decimals,
+      maximumFractionDigits: output.decimals,
+      signDisplay: 'negative',
+    }).format(value)
+  }
+  if (output.significant && !(Number.isInteger(value) && Math.abs(value) <= 2 ** 53)) {
+    return new Intl.NumberFormat('en-US', {
+      maximumSignificantDigits: output.significant,
+      signDisplay: 'negative',
+    }).format(value)
+  }
+  return formatNumber(value, output.decimals)
+}
+
+/**
  * Shows a calculator result the way the page and the tests expect it. A suffix
  * carries its own spacing: '%' and 'rem' attach, ' kg' has a space.
  */
 export function formatResult(output, value) {
   if (value === undefined || value === null) return '—'
-  const text = typeof value === 'number' ? formatNumber(value, output.decimals) : String(value)
+  const text = typeof value === 'number' ? formatOutput(output, value) : String(value)
   return text + (output.suffix ?? '')
 }
 

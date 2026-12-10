@@ -79,7 +79,7 @@ function checkFields(fields) {
       expect(new Set(choices).size, `${field.id} has no choice twice`).toBe(choices.length)
       for (const value of field.default) expect(choices).toContain(value)
     }
-    if (['text', 'textarea', 'color', 'datetime', 'date'].includes(field.type)) {
+    if (['text', 'password', 'textarea', 'color', 'datetime', 'date'].includes(field.type)) {
       expect(typeof field.default).toBe('string')
     }
     if (field.type === 'items') expect(Array.isArray(field.default)).toBe(true)
@@ -187,6 +187,7 @@ describe('every tool folder', () => {
       expect(examples.length).toBeGreaterThan(0)
       if (meta.kind === 'transform') {
         expect(module.run).toBeTypeOf('function')
+        expect(module.inputHint ?? '').toBeTypeOf('string')
         checkFields(module.options ?? [])
         for (const example of examples) {
           expect(example.input).toBeTypeOf('string')
@@ -196,10 +197,12 @@ describe('every tool folder', () => {
           if (module.again) expect(example.seed).toBeTypeOf('number')
         }
         // The browser test checks the first example's shape, not its exact output.
-        if (module.again) expect(examples[0].pattern).toBeInstanceOf(RegExp)
+        if (module.again || examples[0].now) expect(examples[0].pattern).toBeInstanceOf(RegExp)
       }
       if (meta.kind === 'generate') {
         expect(module.generate).toBeTypeOf('function')
+        // A result of several parts names each of them.
+        for (const label of module.outputLabels ?? []) expect(label).toBeTypeOf('string')
         checkFields(module.options ?? [])
         for (const example of examples) {
           expect(example.seed).toBeTypeOf('number')
@@ -235,11 +238,17 @@ const ofKind = (kind) => tools.filter(({ meta }) => meta.kind === kind)
 
 describe.each(ofKind('transform'))('transform: $folder', ({ meta, module }) => {
   const defaults = defaultValues(module.options ?? [])
-  const run = (input, options, seed = 1) =>
-    module.run(input, { ...defaults, ...options }, module.again ? seededRandom(seed) : undefined)
+  const run = (input, options, seed = 1, now = FIXED_NOW) =>
+    module.run(
+      input,
+      { ...defaults, ...options },
+      module.again ? seededRandom(seed) : undefined,
+      new Date(now),
+    )
 
   it.each(module.examples)('example $#', async (example) => {
-    expect(await run(example.input, example.options, example.seed)).toBe(example.output)
+    const output = await run(example.input, example.options, example.seed, example.now)
+    expect(output).toBe(example.output)
   })
 
   it.runIf(module.again)('gives a result with real randomness', async () => {
@@ -284,8 +293,13 @@ describe.each(ofKind('generate'))('generate: $folder', ({ module }) => {
 
   it.each(module.examples)('example $#, with a fixed seed', async (example) => {
     const output = await generate(example.options, seededRandom(example.seed), example.now)
-    expect(output).toBe(example.output)
+    // Keys the browser makes itself cannot be seeded: such an example has a pattern only.
+    if ('output' in example) expect(output).toBe(example.output)
     expect(output).toMatch(example.pattern)
+    // The page cuts a result of several parts at the empty lines.
+    if (module.outputLabels) {
+      expect(output.split('\n\n')).toHaveLength(module.outputLabels.length)
+    }
   })
 
   it.each(module.examples)('example $#, with real randomness', async (example) => {
@@ -324,9 +338,28 @@ describe.each(forms)('form: $folder', ({ module }) => {
     if (example.pattern) expect(output).toMatch(example.pattern)
   })
 
+  // The page describes the first example from its values; rows of fields need words of their own.
+  it('says what the first example holds', () => {
+    const [first] = module.examples
+    const rows = Object.values(first.values).some(
+      (value) => Array.isArray(value) && value.some((one) => typeof one === 'object'),
+    )
+    expect(rows ? first.note : '').toBeTypeOf('string')
+  })
+
   it.runIf(!waits)('gives a result or a ToolError for the default values', async () => {
     const { value, error } = await resultOrToolError(() => build({}))
     expect(value !== undefined || error !== undefined).toBe(true)
+  })
+
+  // Code with a preview (PreviewTool): the code is shown, and it is what the preview draws.
+  it.runIf(module.preview)('gives code and the markup to preview it with', async () => {
+    expect(module.outputLabel).toBeTypeOf('string')
+    for (const example of module.examples) {
+      const result = await build(example.values, example.seed, example.now)
+      expect(result.text).toBeTypeOf('string')
+      expect(result.html).toBeTypeOf('string')
+    }
   })
 
   it('shows only fields that exist, and decides it from the values alone', () => {
@@ -399,6 +432,12 @@ describe.each(ofKind('calculate'))('calculate: $folder', ({ module }) => {
     )
     const { value } = await resultOrToolError(() => calculate(zeros))
     if (value !== undefined) expectResults(value)
+  })
+
+  it('shows only inputs that exist, and decides it from the values alone', () => {
+    for (const input of module.inputs) {
+      if (input.show) expect(input.show(defaults)).toBeTypeOf('boolean')
+    }
   })
 
   it.each(module.invalid ?? [])('rejects invalid values $#', async ({ values }) => {

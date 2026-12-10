@@ -1,0 +1,47 @@
+/* Sizes are for paper: the largest grid, a title and forty words fit on a portrait A4 page. */
+.title {
+  margin: 0 0 5mm;
+  font-size: 18pt;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.grid {
+  --cell: min(10mm, calc(178mm / var(--size)));
+
+  margin: 0 auto;
+  border: 0.4mm solid #111;
+  border-collapse: collapse;
+}
+
+.grid td {
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  font-family: var(--mantine-font-family-monospace);
+  font-size: calc(var(--cell) * 0.58);
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+
+/* A letter of a hidden word: marked by a frame as well as by color, and printed with both. */
+.grid .answer {
+  outline: 0.3mm solid #111;
+  outline-offset: -0.3mm;
+  background: #ffe066;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.words {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1mm 6mm;
+  min-width: 480px;
+  margin: 6mm 0 0;
+  padding: 0;
+  font-size: 11pt;
+  list-style: none;
+}

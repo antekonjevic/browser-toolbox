@@ -12,10 +12,5 @@ export default {
     'how many characters',
     'string length',
   ],
-  related: [
-    'word-counter',
-    'social-character-counter',
-    'line-counter',
-    'character-frequency-counter',
-  ],
+  related: ['word-counter', 'line-counter', 'character-frequency-counter'],
 }

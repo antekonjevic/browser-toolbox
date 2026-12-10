@@ -1,0 +1,31 @@
+.bars {
+  display: flex;
+  gap: 1px;
+  align-items: flex-end;
+  height: 240px;
+  padding: 4px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+}
+
+.bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: 2px 2px 0 0;
+  background: var(--mantine-color-gray-6);
+}
+
+/* The two values that were just compared. */
+.compare {
+  background: var(--mantine-color-yellow-6);
+}
+
+/* A value that was just moved. */
+.swap,
+.write {
+  background: var(--mantine-color-red-6);
+}
+
+.sorted .bar {
+  background: var(--mantine-color-teal-6);
+}

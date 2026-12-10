@@ -8,6 +8,11 @@ export function readYaml(text) {
   const document = parseDocument(text)
   const [error] = document.errors
   if (error) {
+    // The library reads nesting by calling itself, and reports the engine's
+    // own words when that goes too deep.
+    if (error.message.startsWith('Maximum call stack')) {
+      throw new ToolError('The YAML is nested too deeply to read.')
+    }
     const message = error.message.replace(/ at line \d+, column \d+:[\s\S]*$/, '')
     const [{ line, col }] = error.linePos
     throw new ToolError(`Line ${line}, column ${col}: ${message}.`)

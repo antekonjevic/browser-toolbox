@@ -1,3 +1,4 @@
+import { runPattern } from '#lib/text/patterns.js'
 import { FLAGS, explainRegex, formatExplanation } from '#lib/text/regex-explain.js'
 import { markParts } from '#toolkit/mark-parts.js'
 import { ToolError } from '#toolkit/tool-error.js'
@@ -82,7 +83,7 @@ function describeMatch(match, number, names) {
   return lines.join('\n')
 }
 
-export function build({ pattern, flags, text }) {
+function test({ pattern, flags, text }) {
   const regex = readPattern(pattern, flags)
   const names = groupNames(regex.source)
   // An empty alternative always matches, and its result has a place for every group.
@@ -117,6 +118,8 @@ export function build({ pattern, flags, text }) {
     ].join('\n'),
   }
 }
+
+export const build = (values) => runPattern(() => test(values))
 
 const LOG = 'Released 2024-03-15, patched 2024-11-02.'
 
@@ -232,5 +235,7 @@ export const invalid = [
   { values: { pattern: '(unclosed', text: 'text' } },
   { values: { pattern: '[a-', text: 'text' } },
   { values: { pattern: '/a/gg', text: 'text' } },
+  // Valid, but too large for a browser to run.
+  { values: { pattern: 'a'.repeat(300000), text: 'text' } },
   { values: { pattern: '\\p{Nope}', flags: ['u'], text: 'text' } },
 ]

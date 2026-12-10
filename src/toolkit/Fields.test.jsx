@@ -1,6 +1,6 @@
-import { fireEvent, screen } from '@testing-library/react'
+import { act, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderWithTheme } from '../../tests/render.jsx'
 import { Fields, describeSettings } from './Fields.jsx'
 
@@ -30,6 +30,63 @@ const fields = [
   { id: 'name', type: 'text', label: 'Name', default: '' },
 ]
 const state = { on: false, pick: 'a', mode: 'x', size: '16', name: '' }
+
+describe('a row of choices', () => {
+  // The test page has no layout: the widths are given, and the browser's
+  // notice of a changed size is sent by hand.
+  function renderChoices({ row, room }) {
+    const sizes = { row, room }
+    // The control keeps observers of its own; all are told.
+    const observers = []
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback) {
+          observers.push(callback)
+        }
+        observe() {}
+        disconnect() {}
+      },
+    )
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(() => sizes.row)
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => sizes.room)
+    const mode = fields.filter((field) => field.id === 'mode')
+    renderWithTheme(<Fields fields={mode} state={state} onChange={vi.fn()} />)
+    return {
+      control: () => screen.getByRole('radiogroup', { name: 'Mode' }),
+      resize: (next) => {
+        Object.assign(sizes, next)
+        act(() => observers.forEach((tell) => tell([])))
+      },
+    }
+  }
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  it('stands in a row where there is room', () => {
+    const { control, resize } = renderChoices({ row: 300, room: 400 })
+    resize({})
+    expect(control()).toHaveAttribute('data-orientation', 'horizontal')
+  })
+
+  it('stands below each other where the row is wider than its place, and goes back', () => {
+    const { control, resize } = renderChoices({ row: 300, room: 400 })
+    resize({ room: 288 })
+    expect(control()).toHaveAttribute('data-orientation', 'vertical')
+    // Stacked, the control is narrow: the width of the row is remembered.
+    resize({ row: 120 })
+    expect(control()).toHaveAttribute('data-orientation', 'vertical')
+    resize({ room: 299 })
+    expect(control()).toHaveAttribute('data-orientation', 'vertical')
+    resize({ room: 300 })
+    expect(control()).toHaveAttribute('data-orientation', 'horizontal')
+    // In a row again, the row is measured again.
+    resize({ row: 310 })
+    expect(control()).toHaveAttribute('data-orientation', 'vertical')
+  })
+})
 
 describe('Fields', () => {
   it('renders every field type with its label, and reports changes', async () => {

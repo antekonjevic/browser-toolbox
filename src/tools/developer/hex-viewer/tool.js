@@ -1,3 +1,4 @@
+import { checkCommas } from '#lib/math/check-commas.js'
 import { formatNumber } from '#toolkit/format.js'
 import { ToolError } from '#toolkit/tool-error.js'
 
@@ -34,6 +35,7 @@ export const pageCount = (size) => Math.max(1, Math.ceil(size / PAGE))
  * with 0x in front (0x1000).
  */
 export function pageOfOffset(text, size) {
+  checkCommas(text)
   const clean = text.trim().replace(/[,_\s]/g, '')
   if (!/^(0x[0-9a-f]+|\d+)$/i.test(clean)) {
     throw new ToolError('Write the offset as a number, such as 4096, or in hex as 0x1000.')

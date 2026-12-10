@@ -43,7 +43,7 @@ export const fields = [
     type: 'textarea',
     label: 'Pages that moved (one per line: the old path, a space, the new address)',
     default: '',
-    placeholder: '/old-page /new-page\n/blog/* https://blog.example.com/*',
+    placeholder: '/old-page /new-page\n/blog/* https://blog.example.com/*\n/page.php?id=5 /five',
   },
   {
     id: 'move',
@@ -58,7 +58,27 @@ export const fields = [
 // A space would end the pattern, so it gets a backslash (mod_rewrite reads no quotes inside quotes).
 const pattern = (path) => regexEscape(path, { slash: false }).replace(/ /g, '\\ ')
 
-/** One "old new" line as a RewriteRule. `site` goes before a new address that is only a path. */
+/**
+ * The conditions that hold when the request's query string has every parameter
+ * of `query`, in any order and next to any others. Apache compares the query
+ * string as it was sent, so the text is taken as written.
+ */
+function queryConditions(query, old) {
+  const parameters = query.split('&').filter(Boolean)
+  if (parameters.length === 0) {
+    throw new ToolError(`“${old}” has nothing after its ?. Leave the ? out, or name a parameter.`)
+  }
+  return parameters.map(
+    (parameter) =>
+      `RewriteCond %{QUERY_STRING} (^|&)${regexEscape(parameter, { slash: false })}(&|$)`,
+  )
+}
+
+/**
+ * One "old new" line as a RewriteRule, with a condition before it for each
+ * parameter of the old address. `site` goes before a new address that is only
+ * a path.
+ */
 function pageRule(line, code, site) {
   const parts = line.split(/\s+/)
   if (parts.length !== 2) {
@@ -66,12 +86,15 @@ function pageRule(line, code, site) {
       `“${line}” needs two parts with a space between them: the old path and the new address. Write a space inside a path as %20.`,
     )
   }
-  const [old, target] = parts
-  if (!old.startsWith('/') || /[?#]/.test(old)) {
+  const [whole, target] = parts
+  if (!whole.startsWith('/') || whole.includes('#')) {
     throw new ToolError(
-      `“${old}” is not a path. The old path starts with a slash and has no ? or # part, such as /old-page.`,
+      `“${whole}” is not a path. The old path starts with a slash and has no # part, such as /old-page or /page.php?id=5.`,
     )
   }
+  const asked = whole.indexOf('?')
+  const old = asked < 0 ? whole : whole.slice(0, asked)
+  const conditions = asked < 0 ? [] : queryConditions(whole.slice(asked + 1), whole)
   const folder = old.endsWith('*')
   let path
   try {
@@ -99,8 +122,14 @@ function pageRule(line, code, site) {
   const match = folder ? `^${pattern(path)}(.*)$` : `^${pattern(path.replace(/\/$/, ''))}/?$`
   // In the new address, % and $ would be read as references; NE keeps %20 and # as written.
   const written = (full ? '' : site) + address.replace(/[\\%$]/g, '\\$&') + (everything ? '$1' : '')
-  const flags = [`R=${code}`, 'L', ...(/[%#]/.test(address) ? ['NE'] : [])]
-  return `RewriteRule ${match} ${written} [${flags.join(',')}]`
+  const flags = [
+    `R=${code}`,
+    'L',
+    ...(/[%#]/.test(address) ? ['NE'] : []),
+    // Without QSD the old query string would travel on to an address that has none.
+    ...(conditions.length > 0 ? ['QSD'] : []),
+  ]
+  return [...conditions, `RewriteRule ${match} ${written} [${flags.join(',')}]`].join('\n')
 }
 
 export function build({ https, proxy, www, code, pages, move }) {
@@ -263,6 +292,31 @@ export const examples = [
     ].join('\n'),
   },
   {
+    values: {
+      ...OFF,
+      pages: [
+        '/page.php?id=5 /five',
+        '/list.php?cat=3&&sort=a+b /shop/three?from=old',
+        '/shop/*?ref=mail /store/*',
+        '/print?print /printed#top',
+      ].join('\n'),
+    },
+    output: [
+      'RewriteEngine On',
+      '',
+      '# Pages that moved',
+      'RewriteCond %{QUERY_STRING} (^|&)id=5(&|$)',
+      'RewriteRule ^page\\.php/?$ /five [R=301,L,QSD]',
+      'RewriteCond %{QUERY_STRING} (^|&)cat=3(&|$)',
+      'RewriteCond %{QUERY_STRING} (^|&)sort=a\\+b(&|$)',
+      'RewriteRule ^list\\.php/?$ /shop/three?from=old [R=301,L,QSD]',
+      'RewriteCond %{QUERY_STRING} (^|&)ref=mail(&|$)',
+      'RewriteRule ^shop/(.*)$ /store/$1 [R=301,L,QSD]',
+      'RewriteCond %{QUERY_STRING} (^|&)print(&|$)',
+      'RewriteRule ^print/?$ /printed#top [R=301,L,NE,QSD]',
+    ].join('\n'),
+  },
+  {
     values: { ...OFF, move: 'http://localhost:8080', code: '307' },
     output: [
       'RewriteEngine On',
@@ -279,7 +333,9 @@ export const invalid = [
   { values: { pages: '/old-page' } },
   { values: { pages: '/old page /new' } },
   { values: { pages: 'old-page /new-page' } },
-  { values: { pages: '/old?id=1 /new' } },
+  { values: { pages: '/old? /new' } },
+  { values: { pages: '/old?& /new' } },
+  { values: { pages: 'old?id=1 /new' } },
   { values: { pages: '/old#part /new' } },
   { values: { pages: '/100% /new' } },
   { values: { pages: '/a/*/b /new' } },

@@ -1,5 +1,6 @@
 // The time hidden in an identifier: UUIDs (versions 1, 6 and 7), Snowflake IDs
 // and MongoDB ObjectIds.
+import { checkCommas } from '#lib/math/check-commas.js'
 import { ToolError } from '#toolkit/tool-error.js'
 
 // 100-nanosecond steps from 15 October 1582, where UUID time starts, to 1970.
@@ -66,6 +67,7 @@ export const SNOWFLAKE_EPOCHS = {
  * that say which machine made it (two fields of 5), then a 12-bit counter.
  */
 export function readSnowflake(text, epoch) {
+  checkCommas(text)
   const clean = text.trim().replace(/[,_\s]/g, '')
   if (!/^\d{1,20}$/.test(clean) || BigInt(clean) >= 1n << 64n) {
     throw new ToolError(

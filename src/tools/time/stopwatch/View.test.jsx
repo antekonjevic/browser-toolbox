@@ -66,6 +66,10 @@ describe('Stopwatch', () => {
       '1 | 00:10.00 | 00:10.00 | ',
     ])
     expect(document.querySelector('[data-output="laps"]')).toHaveTextContent('3 laps, the newest')
+    // The last column has a heading for screen readers only.
+    const heading = document.querySelector('th:last-child > *')
+    expect(heading).toHaveTextContent('Note')
+    expect(heading.className).toContain('VisuallyHidden')
     expect(button('Copy laps')).toBeEnabled()
 
     press('Reset')

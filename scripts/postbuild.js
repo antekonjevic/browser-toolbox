@@ -7,8 +7,9 @@ import { readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { LAUNCHED, SITE_URL } from '#site/config.js'
+import { LAUNCHED, OFFLINE_MB, SITE_NAME, SITE_URL } from '#site/config.js'
 import { addPolicy } from './csp.js'
+import { collectPackages, licenceFiles, licensesText } from './licenses.js'
 import {
   cacheVersion,
   precacheFiles,
@@ -75,17 +76,41 @@ if (LAUNCHED) {
   )
 }
 
-// 5. The service worker, with the final list of files to store.
+// 5. The licence notices of everything in the bundles, which carry none themselves.
+const { dependencies } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
+const packages = collectPackages(Object.keys(dependencies), root)
+await writeFile(
+  path.join(site, 'licenses.txt'),
+  licensesText({
+    name: SITE_NAME,
+    own: await readFile(path.join(root, 'LICENSE'), 'utf8'),
+    thirdParty: await readFile(path.join(root, 'THIRD-PARTY.md'), 'utf8'),
+    packages: packages.map(({ dir, pkg }) => ({ pkg, texts: licenceFiles(dir) })),
+  }),
+)
+
+// 6. The service worker, with the final list of files to store.
 const stored = precacheFiles(await siteFiles())
 const contents = new Map()
 for (const file of stored) contents.set(file, await readFile(path.join(site, file)))
 const template = await readFile(path.join(here, 'sw-template.js'), 'utf8')
 await writeFile(
   path.join(site, 'sw.js'),
-  serviceWorkerSource(template, { version: cacheVersion(contents), files: stored }),
+  serviceWorkerSource(template, {
+    version: cacheVersion(contents),
+    files: stored.map((file) => [file, contents.get(file).length]),
+  }),
 )
 
+// The page names the size before anything is downloaded, so it is written in
+// the settings and checked here.
 const storedBytes = [...contents.values()].reduce((sum, content) => sum + content.length, 0)
+const storedMb = Math.round(storedBytes / 1024 / 1024)
+if (storedMb !== OFFLINE_MB) {
+  throw new Error(
+    `The offline store is about ${storedMb} MB; OFFLINE_MB in src/site/config.js says ${OFFLINE_MB}. Change it there.`,
+  )
+}
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`
 console.log(
   [
@@ -93,6 +118,7 @@ console.log(
     largest &&
       `postbuild: largest tool ${largest.slug}, ${kb(largest.bytes)} gzipped (limit ${TOOL_SIZE_EXCEPTIONS[largest.slug] ?? LIMITS.toolKb} KB)`,
     `postbuild: ${pages.length} pages with Content-Security-Policy`,
+    `postbuild: licenses.txt holds the notices of ${packages.length} packages`,
     `postbuild: robots.txt written, sitemap.xml ${LAUNCHED ? 'written' : 'skipped (not launched)'}`,
     `postbuild: service worker stores ${stored.length} files, ${(storedBytes / 1024).toFixed(0)} KB`,
   ]

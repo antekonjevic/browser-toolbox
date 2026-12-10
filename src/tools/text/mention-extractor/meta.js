@@ -11,5 +11,5 @@ export default {
     'handle extractor',
     'get usernames from text',
   ],
-  related: ['hashtag-extractor', 'email-extractor', 'social-character-counter'],
+  related: ['hashtag-extractor', 'email-extractor', 'thread-splitter'],
 }

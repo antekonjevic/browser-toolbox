@@ -31,7 +31,7 @@ describe('EmailSignatureGenerator', () => {
     await vi.waitFor(() => expect(html().value).toContain('<img src="https://example.com/ada.jpg"'))
     expect(preview().getAttribute('srcdoc')).not.toContain('example.com')
     expect(preview().getAttribute('srcdoc')).toContain('<img src="data:image/svg+xml,')
-    expect(screen.getByText(/The grey box stands in for your image/)).toBeInTheDocument()
+    expect(screen.getByText(/The gray box stands in for your image/)).toBeInTheDocument()
   })
 
   it('shows the example, and explains a wrong address', async () => {

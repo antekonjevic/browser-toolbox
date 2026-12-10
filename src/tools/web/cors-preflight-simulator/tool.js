@@ -62,6 +62,14 @@ export const fields = [
     placeholder: 'Access-Control-Allow-Origin: https://app.example.com',
     rows: 4,
   },
+  {
+    id: 'actual',
+    type: 'textarea',
+    label: 'Response headers of the real request, if they differ from the OPTIONS answer',
+    default: '',
+    placeholder: 'Empty: the same headers. An error page often has none: Content-Type: text/html',
+    rows: 2,
+  },
 ]
 
 const SIMPLE_METHODS = ['GET', 'HEAD', 'POST']
@@ -186,9 +194,11 @@ function originProblem(response, origin, credentials) {
   return null
 }
 
-// The standard keeps Authorization out of the *; not every browser does.
+// The standard keeps Authorization out of the *. Chromium 159, Firefox 159 and
+// WebKit 27.2 were tried with it in December 2026, and none of them does.
 const STAR_AUTHORIZATION =
-  'Access-Control-Allow-Headers does not list Authorization, and by the standard its * never stands for that header. Firefox refuses the request for it; Chrome lets it through. Name Authorization in the header and it works everywhere.'
+  'Access-Control-Allow-Headers does not list Authorization, and by the standard its * never stands for that header. Chrome, Firefox and Safari let the request through all the same. Name Authorization in the header and it holds whatever a browser does.'
+const TOLERATED = 'Allowed, against the standard'
 
 /** Why the answer to the preflight does not cover the request, or null when it does. */
 function preflightProblem(response, { method, unsafe, credentials }) {
@@ -240,6 +250,10 @@ export function build(values) {
   const url = readAddress(values.url)
   const request = readRequestHeaders(values.headers)
   const response = readHeaders(values.response, 'the response headers')
+  // The answer to the real request: often an error page that has lost the headers.
+  const real = values.actual.trim()
+    ? readHeaders(values.actual, 'the response headers of the real request')
+    : response
   const path = url.pathname + url.search
   const sent = (lines) => [...lines].join('\n')
   const own = request.map(({ shown, value }) => `${shown}: ${value}`)
@@ -278,7 +292,7 @@ export function build(values) {
         : `the ${shown} header is not one a plain form can send`,
     ),
   ]
-  const blocked = originProblem(response, origin, credentials)
+  const blocked = originProblem(real, origin, credentials)
 
   if (reasons.length === 0) {
     return {
@@ -288,7 +302,7 @@ export function build(values) {
         'No preflight: this is a “simple” request, one a plain HTML form could make too.',
         blocked
           ? `${blocked} The request still reaches the server and is carried out; the browser only keeps the answer from the script.`
-          : canRead(response),
+          : canRead(real),
       ].join(' '),
       text: sent([`${method} ${path} HTTP/1.1`, `Host: ${url.host}`, `Origin: ${origin}`, ...own]),
     }
@@ -296,14 +310,26 @@ export function build(values) {
 
   const names = [...new Set(unsafe.map(({ name }) => name))].sort()
   const asked = `The browser asks first with an OPTIONS request, because ${reasons.join(' and ')}.`
-  const refused = blocked ?? preflightProblem(response, { method, unsafe, credentials })
+  const refused =
+    originProblem(response, origin, credentials) ??
+    preflightProblem(response, { method, unsafe, credentials })
+  const tolerated = refused === STAR_AUTHORIZATION
   const [age] = listed(response, 'access-control-max-age')
+  const remembered = `for ${/^\d+$/.test(age ?? '') ? age : '5'} seconds`
+  const passed = tolerated
+    ? `${STAR_AUTHORIZATION} The browser remembers the answer ${remembered}.`
+    : `The answer covers it, as long as the server answers OPTIONS with a status from 200 to 299, and the browser remembers that ${remembered}.`
+  const stopped = refused && !tolerated
   return {
     preflight: 'Sent',
-    verdict: refused === STAR_AUTHORIZATION ? 'Blocked in some browsers' : verdict(refused),
-    why: refused
-      ? `${asked} ${refused}${refused === STAR_AUTHORIZATION ? '' : ' The real request is never sent.'}`
-      : `${asked} The answer covers it, as long as the server answers OPTIONS with a status from 200 to 299, and the browser remembers that for ${/^\d+$/.test(age ?? '') ? age : '5'} seconds. Then the real request goes out. ${canRead(response)}`,
+    verdict: stopped || blocked ? 'Blocked' : tolerated ? TOLERATED : 'Allowed',
+    why: stopped
+      ? `${asked} ${refused} The real request is never sent.`
+      : `${asked} ${passed} Then the real request goes out. ${
+          blocked
+            ? `Its answer is checked as well, and fails: ${blocked} The server has carried the request out by then; the browser only keeps the answer from the script.`
+            : canRead(real)
+        }`,
     text: sent([
       `OPTIONS ${path} HTTP/1.1`,
       `Host: ${url.host}`,
@@ -360,6 +386,63 @@ export const examples = [
         'Access-Control-Request-Method: DELETE',
         'Access-Control-Request-Headers: authorization,x-request-id',
       ].join('\n'),
+    },
+  },
+  {
+    values: {
+      headers: 'Authorization: Bearer abc',
+      response: 'Access-Control-Allow-Origin: *\nAccess-Control-Allow-Headers: *',
+    },
+    output: {
+      preflight: 'Sent',
+      verdict: 'Allowed, against the standard',
+      why: `The browser asks first with an OPTIONS request, because the Authorization header is not one a plain form can send. Access-Control-Allow-Headers does not list Authorization, and by the standard its * never stands for that header. Chrome, Firefox and Safari let the request through all the same. Name Authorization in the header and it holds whatever a browser does. The browser remembers the answer for 5 seconds. Then the real request goes out. ${READ}`,
+      text: [
+        'OPTIONS /items HTTP/1.1',
+        'Host: api.example.com',
+        'Origin: https://app.example.com',
+        'Access-Control-Request-Method: POST',
+        'Access-Control-Request-Headers: authorization',
+      ].join('\n'),
+    },
+  },
+  {
+    values: { actual: 'HTTP/1.1 500 Internal Server Error\nContent-Type: text/html' },
+    output: {
+      preflight: 'Sent',
+      verdict: 'Blocked',
+      why: 'The browser asks first with an OPTIONS request, because the Content-Type application/json is not one a plain form can send. The answer covers it, as long as the server answers OPTIONS with a status from 200 to 299, and the browser remembers that for 5 seconds. Then the real request goes out. Its answer is checked as well, and fails: The response has no Access-Control-Allow-Origin header. The server has carried the request out by then; the browser only keeps the answer from the script.',
+      text: [
+        'OPTIONS /items HTTP/1.1',
+        'Host: api.example.com',
+        'Origin: https://app.example.com',
+        'Access-Control-Request-Method: POST',
+        'Access-Control-Request-Headers: content-type',
+      ].join('\n'),
+    },
+  },
+  {
+    values: {
+      actual:
+        'Access-Control-Allow-Origin: https://app.example.com\nAccess-Control-Expose-Headers: ETag',
+    },
+    includes: {
+      verdict: 'Allowed',
+      why: 'The browser asks first with an OPTIONS request, because the Content-Type application/json is not one a plain form can send. The answer covers it, as long as the server answers OPTIONS with a status from 200 to 299, and the browser remembers that for 5 seconds. Then the real request goes out. The script can read the answer, and of its headers the basic ones and ETag.',
+    },
+  },
+  {
+    values: {
+      method: 'GET',
+      headers: '',
+      response: '',
+      actual: 'Access-Control-Allow-Origin: *',
+    },
+    output: {
+      preflight: 'Not sent',
+      verdict: 'Allowed',
+      why: `No preflight: this is a “simple” request, one a plain HTML form could make too. ${READ}`,
+      text: 'GET /items HTTP/1.1\nHost: api.example.com\nOrigin: https://app.example.com',
     },
   },
   {
@@ -421,4 +504,5 @@ export const invalid = [
   { values: { headers: 'Host: example.com' } },
   { values: { headers: 'Content Type: application/json' } },
   { values: { response: 'Access-Control-Allow-Origin https://app.example.com' } },
+  { values: { actual: 'Access-Control-Allow-Origin https://app.example.com' } },
 ]

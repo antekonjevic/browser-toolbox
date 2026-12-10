@@ -6,8 +6,11 @@ const BACK = { hxxp: 'http', hxxps: 'https', fxp: 'ftp', fxps: 'ftps' }
 const dots = (text) => text.replace(/\./g, '[.]')
 
 // An address with a scheme, an email address, an IPv4 address, or a host name.
+// The repeats are bounded by what the standards allow (63 characters to a
+// label, 127 labels to a name, 64 characters before the @), so that a long
+// run of letters and dots that is no address is given up on quickly.
 const FOUND =
-  /\b(https?|ftps?):\/\/([^\s/?#<>"']+)([^\s<>"']*)|([\w.+-]+)@((?:[\w-]+\.)+[a-z]{2,})\b|\b\d{1,3}(?:\.\d{1,3}){3}\b|\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi
+  /\b(https?|ftps?):\/\/([^\s/?#<>"']+)([^\s<>"']*)|([\w.+-]{1,64})@((?:[\w-]{1,63}\.){1,127}[a-z]{2,})\b|\b\d{1,3}(?:\.\d{1,3}){3}\b|\b(?:[a-z0-9-]{1,63}\.){1,127}[a-z]{2,}\b/gi
 
 /**
  * Defangs every address in a text: http becomes hxxp, and the dots of host

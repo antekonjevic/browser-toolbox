@@ -1,4 +1,4 @@
-import { Box, Button, Group, Table, Text } from '@mantine/core'
+import { Box, Button, Group, Table, Text, VisuallyHidden } from '@mantine/core'
 import { useState } from 'react'
 import { elapsedMs, timerText } from '#lib/time/timer.js'
 import { CopyResult, ToolFrame } from '#toolkit/parts.jsx'
@@ -56,9 +56,7 @@ export default function Stopwatch() {
                   <Table.Th scope="col">Lap time</Table.Th>
                   <Table.Th scope="col">Total</Table.Th>
                   <Table.Th scope="col">
-                    <Text span inherit visuallyHidden>
-                      Note
-                    </Text>
+                    <VisuallyHidden>Note</VisuallyHidden>
                   </Table.Th>
                 </Table.Tr>
               </Table.Thead>

@@ -1,6 +1,7 @@
 // IP addresses as numbers: reading and writing them, networks (CIDR) and
 // ranges, for IPv4 and IPv6 alike. Values are BigInts, so both versions share
 // the same arithmetic.
+import { checkCommas } from '#lib/math/check-commas.js'
 import { ToolError } from '#toolkit/tool-error.js'
 import { parseIpv4 } from './ip.js'
 import { formatV6 } from './random-ip.js'
@@ -232,6 +233,7 @@ export const formatCount = (value) => value.toString().replace(/\B(?=(\d{3})+$)/
 
 /** Reads an address written as one whole number: decimal, hex (0x…) or binary (0b…). */
 export function readNumber(text, version) {
+  checkCommas(text)
   const clean = text.replace(/[\s,_]/g, '')
   if (!/^(\d+|0x[0-9a-f]+|0b[01]+)$/i.test(clean)) {
     throw new ToolError(

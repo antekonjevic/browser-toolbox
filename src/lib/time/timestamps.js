@@ -1,4 +1,5 @@
 // Unix timestamps and written dates, in both directions.
+import { checkCommas } from '#lib/math/check-commas.js'
 import { ToolError } from '#toolkit/tool-error.js'
 
 // The latest and earliest moments a JavaScript date can hold, in milliseconds.
@@ -12,6 +13,7 @@ const SHIFT = { seconds: 3, milliseconds: 0, microseconds: -3, nanoseconds: -6 }
  * microseconds, and more are nanoseconds.
  */
 export function timestampToMs(text, unit = 'auto') {
+  checkCommas(text)
   const clean = text.replace(/[\s,_]/g, '')
   const number = /^(-?)(\d+)(?:\.(\d+))?$/.exec(clean)
   if (!number) {

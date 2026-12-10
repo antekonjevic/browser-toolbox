@@ -7,11 +7,50 @@ import {
   TextInput,
   Textarea,
 } from '@mantine/core'
-import { useId } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+
+/**
+ * A few choices in a row. Where the row is wider than its place, as on a
+ * phone, the choices stand below each other, so that the page never has to be
+ * scrolled sideways.
+ */
+function Choices({ field, value, onChange }) {
+  const labelId = useId()
+  const place = useRef(null)
+  const [stacked, setStacked] = useState(false)
+  // How wide the row is, known from the last time the choices stood in a row.
+  const row = useRef({ stacked: false, width: 0 })
+  useEffect(() => {
+    const box = place.current
+    const fit = () => {
+      if (!row.current.stacked) row.current.width = box.lastElementChild.offsetWidth
+      row.current.stacked = row.current.width > box.clientWidth
+      setStacked(row.current.stacked)
+    }
+    const observer = new ResizeObserver(fit)
+    observer.observe(box)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    // Never wider than the row it is in, so that its width is the room there is.
+    <div ref={place} style={{ minWidth: 0, maxWidth: '100%' }}>
+      <Text id={labelId} component="div" size="sm" fw={500} mb={4}>
+        {field.label}
+      </Text>
+      <SegmentedControl
+        aria-labelledby={labelId}
+        data={field.data}
+        value={value}
+        onChange={onChange}
+        orientation={stacked ? 'vertical' : 'horizontal'}
+      />
+    </div>
+  )
+}
 
 /** One option or input field, of any type in FIELD_TYPES (fields.js). */
 export function Field({ field, value, error, onChange }) {
-  const labelId = useId()
   switch (field.type) {
     case 'switch':
       return (
@@ -31,19 +70,7 @@ export function Field({ field, value, error, onChange }) {
         />
       )
     case 'segmented':
-      return (
-        <div>
-          <Text id={labelId} component="div" size="sm" fw={500} mb={4}>
-            {field.label}
-          </Text>
-          <SegmentedControl
-            aria-labelledby={labelId}
-            data={field.data}
-            value={value}
-            onChange={onChange}
-          />
-        </div>
-      )
+      return <Choices field={field} value={value} onChange={onChange} />
     // Several lines, such as a list of numbers: it takes the full width of the row.
     case 'textarea':
       return (

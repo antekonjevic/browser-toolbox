@@ -41,7 +41,13 @@ export default function CalculateTool({ tool }) {
                 {output.label}
               </Text>
               <Stack component="dd" m={0} gap={4} align="flex-start">
-                <Text size={output.wide ? 'md' : 'xl'} fw={600} data-output={output.id}>
+                {/* A number of thirty digits breaks where the screen ends. */}
+                <Text
+                  size={output.wide ? 'md' : 'xl'}
+                  fw={600}
+                  data-output={output.id}
+                  style={{ overflowWrap: 'anywhere' }}
+                >
                   {formatResult(output, value)}
                 </Text>
                 {value !== undefined && value !== null && (

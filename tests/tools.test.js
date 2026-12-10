@@ -98,6 +98,23 @@ const knownKeys = (object, fields) => {
   for (const key of Object.keys(object ?? {})) expect(ids).toContain(key)
 }
 
+describe('tools.csv', () => {
+  it('says done for every tool that has a folder, and for no other', () => {
+    const done = rows.filter((row) => row.status === 'done').map((row) => row.slug)
+    expect(done.sort()).toEqual([...bySlug.keys()].sort())
+  })
+
+  it('knows four statuses and gives a reason for what is not built', () => {
+    for (const row of rows) {
+      expect(['done', 'planned', 'parked', 'dropped'], row.slug).toContain(row.status)
+      if (row.status === 'parked' || row.status === 'dropped') {
+        expect(row.notes, row.slug).not.toBe('')
+        expect(row.notes, row.slug).not.toContain('?')
+      }
+    }
+  })
+})
+
 describe('every tool folder', () => {
   const descriptions = new Map()
   const titles = new Map()
@@ -117,12 +134,12 @@ describe('every tool folder', () => {
       for (const key of Object.keys(meta)) expect(META_KEYS).toContain(key)
     })
 
-    it('follows the slug rules and is a planned row in tools.csv', () => {
+    it('follows the slug rules and is a done row in tools.csv', () => {
       expect(meta.slug).toBe(folder)
       expect(meta.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+){0,3}$/)
       const row = csv.get(meta.slug)
       expect(row, 'row in tools.csv').toBeDefined()
-      expect(row.status).toBe('planned')
+      expect(row.status).toBe('done')
       expect(meta.title).toBe(row.title)
       expect(category, 'the category folder').toBe(row.category)
       expect(meta.kind).toBe(row.kind)
@@ -145,10 +162,9 @@ describe('every tool folder', () => {
       // A related tool may still be planned; the page shows only built ones.
       for (const slug of meta.related) {
         expect(slug).not.toBe(meta.slug)
-        expect(
-          bySlug.has(slug) || csv.get(slug)?.status === 'planned',
-          `related tool ${slug}`,
-        ).toBe(true)
+        expect(['done', 'planned'].includes(csv.get(slug)?.status), `related tool ${slug}`).toBe(
+          true,
+        )
       }
       if (meta.inverse) {
         expect(bySlug.get(meta.inverse)?.meta.inverse, 'the inverse links back').toBe(meta.slug)

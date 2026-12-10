@@ -2,7 +2,7 @@ export default {
   slug: 'meta-viewport-generator',
   title: 'Meta viewport generator',
   description:
-    'Build the viewport meta tag for a page: width, starting zoom, zoom limits, notch and keyboard behaviour, with a plain account of what each part does.',
+    'Build the viewport meta tag for a page: width, starting zoom, zoom limits, notch and keyboard behavior, with a plain account of what each part does.',
   kind: 'custom',
   keywords: [
     'viewport',

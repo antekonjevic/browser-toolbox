@@ -123,6 +123,18 @@ describe('errors', () => {
     expect(() => formatCss(text)).toThrow(ToolError)
     expect(() => formatCss(text)).toThrow(message)
   })
+
+  it('reads 200 levels of nesting and refuses more, however many', () => {
+    const nested = (levels) => 'a{'.repeat(levels) + 'b:c' + '}'.repeat(levels)
+    expect(formatCss(nested(200)).split('\n')).toHaveLength(401)
+    expect(minifyCss(nested(200))).toBe(nested(200))
+    expect(() => formatCss(nested(201))).toThrow(
+      'Line 1, column 402: this { is nested more than 200 levels deep.',
+    )
+    const hostile = () => minifyCss('{'.repeat(30000))
+    expect(hostile).toThrow(ToolError)
+    expect(hostile).toThrow('Line 1, column 201: this { is nested more than 200 levels deep.')
+  })
 })
 
 describe('tokenizeCss and parseCss', () => {

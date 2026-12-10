@@ -11,10 +11,28 @@ const CLOSERS = { '(': ')', '[': ']', '{': '}' }
 const ESCAPES = { n: '\n', t: '\t', r: '\r', b: '\b', f: '\f', v: '\v', 0: '\0' }
 const WORDS = { true: ['boolean', true], false: ['boolean', false], null: ['null', null] }
 
+// Brackets inside brackets: deeper than anyone writes. Without a limit, a
+// hostile text would use up the stack.
+const MAX_DEPTH = 200
+
 class Reader {
   constructor(text) {
     this.text = text
     this.pos = 0
+    this.depth = 0
+  }
+
+  /** What `read` returns for the bracket at the reader's place, counted as one level deeper. */
+  inside(read) {
+    if (++this.depth > MAX_DEPTH) {
+      this.fail(
+        this.pos,
+        `this ${this.text[this.pos]} is nested more than ${MAX_DEPTH} levels deep.`,
+      )
+    }
+    const result = read()
+    this.depth--
+    return result
   }
 
   fail(offset, message) {
@@ -109,7 +127,7 @@ class Reader {
     const char = this.text[this.pos]
     if (char === '"' || char === "'") this.string()
     else if (char === '`') this.template()
-    else if (char in CLOSERS) this.group()
+    else if (char in CLOSERS) this.inside(() => this.group())
     else this.pos++
   }
 
@@ -145,8 +163,8 @@ class Reader {
   literal() {
     const { text } = this
     const char = text[this.pos]
-    if (char === '{') return this.object()
-    if (char === '[') return this.array()
+    if (char === '{') return this.inside(() => this.object())
+    if (char === '[') return this.inside(() => this.array())
     if (char === '"' || char === "'") return { type: 'string', value: this.string() }
     if (char === '`') {
       const value = this.template()

@@ -1,7 +1,7 @@
 import { Button, Group, Text } from '@mantine/core'
 import { notifications } from '@mantine/notifications'
 import { useEffect } from 'react'
-import { registerServiceWorker } from './updates.js'
+import { watchInstalled } from './updates.js'
 
 function showUpdateNotice(apply) {
   notifications.show({
@@ -20,16 +20,20 @@ function showUpdateNotice(apply) {
 }
 
 /**
- * Registers the service worker (production builds only) and shows a
- * notification when a new version is ready.
+ * Where offline use is on (production builds only), looks for a new version
+ * and shows a notification when one is ready.
  */
 export function UpdateNotice() {
   useEffect(() => {
     if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
-    registerServiceWorker(navigator.serviceWorker, '/sw.js', showUpdateNotice, () =>
-      window.location.reload(),
+    watchInstalled(
+      navigator.serviceWorker,
+      '/sw.js',
+      showUpdateNotice,
+      () => window.location.reload(),
+      document,
     ).catch(() => {
-      // Without a service worker the site still works; it just isn't offline-ready.
+      // The stored version goes on working; the next page load looks again.
     })
   }, [])
   return null

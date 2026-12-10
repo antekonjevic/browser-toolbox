@@ -2,7 +2,7 @@ export default {
   slug: 'cors-header-generator',
   title: 'CORS header generator',
   description:
-    'Build the Access-Control headers that let other sites call your API, for one origin, several or any, as plain headers, Nginx, Apache or Node.js.',
+    'Build the Access-Control headers that let other sites call your API, for one origin, several or any, as plain headers or for Nginx, Apache, Caddy and Node.js.',
   kind: 'custom',
   keywords: [
     'cors',

@@ -60,6 +60,15 @@ describe('colorConverter', () => {
     )
   })
 
+  it('refuses a line that is too long to be a color, without reading it', () => {
+    const start = performance.now()
+    expect(() => run('rgb', 'hex', `0, 0, 0\n${'0'.repeat(30_000)}x`)).toThrow(
+      'Line 2: This line has 30001 characters, too many for a color. Write one color on each line.',
+    )
+    expect(performance.now() - start).toBeLessThan(500)
+    expect(run('rgb', 'hex', `rgb(${' '.repeat(180)}255, 136, 0)`)).toBe('#ff8800')
+  })
+
   it('gives the colors of an output for showing', () => {
     const tool = colorConverter('oklch', 'rgb')
     const output = run('oklch', 'rgb', 'oklch(70% 0.4 150)\n\noklch(74.42% 0.1812 56.46 / 0.5)')

@@ -11,7 +11,7 @@ export const fields = [
     type: 'items',
     label: 'Items to compare',
     description:
-      'The price of each pack and how much is in it, all in the same unit: grams, litres, sheets. Empty rows are left out.',
+      'The price of each pack and how much is in it, all in the same unit: grams, liters, sheets. Empty rows are left out.',
     columns: [
       { key: 'name', label: 'Name (optional)', name: true },
       { key: 'price', label: 'Price' },

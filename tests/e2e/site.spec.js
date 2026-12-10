@@ -80,7 +80,7 @@ test.describe('search engine tags', () => {
     }
   })
 
-  test('every internal link has a trailing slash', async ({ request }) => {
+  test('every internal link to a page has a trailing slash', async ({ request }) => {
     // Every page links to every tool, so pages are fetched together and each
     // is checked with one assertion.
     const paths = [...PAGES, '/404.html']
@@ -88,8 +88,9 @@ test.describe('search engine tags', () => {
     pages.forEach((html, i) => {
       const hrefs = [...html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)].map((m) => m[1])
       expect(hrefs.length, paths[i]).toBeGreaterThan(0)
+      // The one link to a file, the licence notices, is no page.
       expect(
-        hrefs.filter((href) => !href.endsWith('/')),
+        hrefs.filter((href) => !href.endsWith('/') && href !== '/licenses.txt'),
         paths[i],
       ).toEqual([])
     })
@@ -103,9 +104,11 @@ test.describe('search engine tags', () => {
     await page.goto('/base64-encode/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Base64 encode')
     await expect(page.getByText('Encode text to Base64')).toBeVisible()
+    // The links of the folded categories are in the page too, only hidden.
+    await expect(page.locator('#tool-list a')).toHaveCount(PAGES.length - 1)
     await expect(
       page.getByRole('navigation', { name: 'Tools', exact: true }).getByRole('link'),
-    ).toHaveCount(PAGES.length - 1)
+    ).toHaveCount(76)
     await context.close()
   })
 })
@@ -141,7 +144,7 @@ test.describe('privacy', () => {
     expect(blocked).toEqual(['connect-src', 'frame-src', 'img-src'])
   })
 
-  test('nothing but the theme choice is stored', async ({ page }) => {
+  test('nothing but the theme choice is stored, and no worker is registered', async ({ page }) => {
     await page.goto('/base64-encode/')
     await page.getByRole('textbox', { name: 'Filter tools' }).fill('base64')
     const dark = page.getByRole('radio', { name: 'Dark theme' })
@@ -153,7 +156,38 @@ test.describe('privacy', () => {
       ...document.cookie.split(';').filter(Boolean),
     ])
     expect(keys).toEqual(['mantine-color-scheme-value'])
+    const held = await page.evaluate(async () => ({
+      worker: (await navigator.serviceWorker.getRegistration()) !== undefined,
+      stores: await caches.keys(),
+      databases: (await indexedDB.databases()).length,
+    }))
+    expect(held).toEqual({ worker: false, stores: [], databases: 0 })
   })
+})
+
+test('the licence notices of the bundled packages and data are served', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/base64-encode/')
+  const link = page.getByRole('link', { name: 'Third-party licenses' })
+  await expect(link).toHaveAttribute('href', '/licenses.txt')
+  const text = await (await request.get('/licenses.txt')).text()
+  for (const part of [
+    'Toolbox: licenses',
+    'Copyright (c) 2026 Ante Konjevic',
+    'react-dom ',
+    'License: MIT',
+    'License: Apache-2.0',
+    'License: BSD-3-Clause',
+    'License: ISC',
+    'Glenn Chappell and Ian Chai',
+    'UNICODE LICENSE V3',
+    'creativecommons.org/licenses/by/3.0/us/',
+    'This BIP falls under the MIT License.',
+  ]) {
+    expect(text, part).toContain(part)
+  }
 })
 
 test('the theme is set before the page is drawn', async ({ request }) => {

@@ -107,6 +107,9 @@ describe('readSnowflake', () => {
   it('reads separators between the digits, and the ends of the range', () => {
     expect(readSnowflake(' 175,928,847,299,117,063 ', 0).sequence).toBe(7)
     expect(readSnowflake('175_928_847_299_117_063', 0).sequence).toBe(7)
+    expect(() => readSnowflake('17592884729911,7063', 0)).toThrow(
+      'A comma can only separate thousands',
+    )
     expect(readSnowflake('0', 1000)).toEqual({ ms: 1000, high: 0, low: 0, sequence: 0 })
     expect(readSnowflake('18446744073709551615', 0)).toEqual({
       ms: 2 ** 42 - 1,

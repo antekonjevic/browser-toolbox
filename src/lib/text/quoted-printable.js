@@ -31,7 +31,14 @@ export const encodeQuotedPrintable = (text) => text.split(/\r?\n/).map(encodeLin
 
 /** Reads =XX bytes and soft line breaks. A stray "=" is kept, as RFC 2045 suggests. */
 export function decodeQuotedPrintable(text) {
-  const joined = text.replace(/[ \t]+(?=\r?\n|$)/g, '').replace(/=\r?\n/g, '')
+  // Spaces and tabs at the end of a line were added on the way. Each run is
+  // looked at once: a pattern that asks for the line end would try every
+  // start of a long run again.
+  const kept = text.replace(/[ \t]+/g, (run, at) => {
+    const after = text.slice(at + run.length, at + run.length + 2)
+    return after === '' || after.startsWith('\n') || after === '\r\n' ? '' : run
+  })
+  const joined = kept.replace(/=\r?\n/g, '')
   const bytes = []
   for (let i = 0; i < joined.length; i++) {
     const pair = joined.slice(i + 1, i + 3)

@@ -6,8 +6,12 @@ import { ToolArea } from '#toolkit/ToolArea.jsx'
 /** The frame of every tool page: heading, description, the tool, and links. */
 export function ToolPage({ tool }) {
   const inverse = tool.inverse ? bySlug.get(tool.inverse) : null
-  // Related tools that are still planned are left out until they exist.
-  const related = tool.related.map((slug) => bySlug.get(slug)).filter(Boolean)
+  // Related tools that are still planned are left out until they exist, and
+  // the inverse too: it has its own link above.
+  const related = tool.related
+    .filter((slug) => slug !== tool.inverse)
+    .map((slug) => bySlug.get(slug))
+    .filter(Boolean)
 
   return (
     <Stack component="article" gap="md">

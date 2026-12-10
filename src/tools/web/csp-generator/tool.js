@@ -25,7 +25,13 @@ const DIRECTIVES = [
   ['frame-ancestors', 'who may frame this page', 'self'],
 ]
 // A meta tag cannot carry these (the header can).
-const HEADER_ONLY = ['frame-ancestors']
+const HEADER_ONLY = ['frame-ancestors', 'sandbox']
+// Written by a field of their own, so not taken from "Other directives".
+const OWN_FIELD = {
+  'upgrade-insecure-requests': 'the switch below',
+  'report-uri': 'the field for reports',
+  'report-to': 'the field for reports',
+}
 
 const META = 'meta'
 
@@ -37,6 +43,14 @@ export const fields = [
     default: start,
     placeholder: id === 'default-src' ? 'self https://cdn.example.com' : '',
   })),
+  {
+    id: 'other',
+    type: 'text',
+    label: 'Other directives (written as you give them, with ; between them)',
+    default: '',
+    placeholder: "sandbox allow-scripts; require-trusted-types-for 'script'",
+    wide: true,
+  },
   {
     id: 'upgrade',
     type: 'switch',
@@ -115,6 +129,45 @@ function readSources(text, directive) {
   return sources
 }
 
+const DIRECTIVE_NAME = /^[a-z][a-z0-9-]*$/
+// A value is passed on as written: visible ASCII, with no , or ; (they end a policy or a directive).
+const DIRECTIVE_VALUE = /^[!-+\--:<-~]+$/
+
+/**
+ * The directives of the free field as [name, values]. Only their shape is
+ * checked: what the values mean is left to the browser.
+ */
+function readOthers(text, taken) {
+  const others = []
+  for (const part of text.split(/[;\n]/)) {
+    const [first, ...values] = part.split(/\s+/).filter(Boolean)
+    if (first === undefined) continue
+    const name = first.toLowerCase()
+    if (!DIRECTIVE_NAME.test(name)) {
+      throw new ToolError(
+        `“${first}” in the other directives is not the name of a directive. Write a name, then its values, with ; between directives: sandbox allow-scripts; script-src-elem 'self'.`,
+      )
+    }
+    if (taken.includes(name) || name in OWN_FIELD) {
+      throw new ToolError(
+        `${name} has a place of its own: fill in ${OWN_FIELD[name] ?? 'its field above'} and leave it out of the other directives.`,
+      )
+    }
+    if (others.some(([seen]) => seen === name)) {
+      throw new ToolError(`${name} is in the other directives twice. Browsers read only the first.`)
+    }
+    for (const value of values) {
+      if (!DIRECTIVE_VALUE.test(value)) {
+        throw new ToolError(
+          `“${value}” cannot be a value of ${name}: a policy has no place for it.`,
+        )
+      }
+    }
+    others.push([name, values])
+  }
+  return others
+}
+
 const WIDE_OPEN = ['*', 'http:', 'https:', 'data:']
 
 /** What a reviewer would say about the policy, as sentences. */
@@ -171,6 +224,11 @@ export function build(values) {
     const sources = readSources(values[directive], directive)
     if (sources.length > 0) policy.set(directive, sources)
   }
+  const others = readOthers(
+    values.other,
+    DIRECTIVES.map(([directive]) => directive),
+  )
+  for (const [directive, sources] of others) policy.set(directive, sources)
   const report = values.report.trim() && readWebUrl(values.report, 'The address for reports').href
   if (policy.size === 0 && !upgrade) throw new ToolError('Fill in at least one directive.')
   if (reportOnly && !report) {
@@ -181,7 +239,7 @@ export function build(values) {
   const notes = review(policy)
   const said = () => notes.join(' ') || 'Nothing stands out: no common weakness in this policy.'
   const directives = (entries) => [
-    ...entries.map(([directive, sources]) => `${directive} ${sources.join(' ')}`),
+    ...entries.map(([directive, sources]) => [directive, ...sources].join(' ')),
     ...(upgrade ? ['upgrade-insecure-requests'] : []),
   ]
 
@@ -353,6 +411,37 @@ export const examples = [
     },
   },
   {
+    values: {
+      other:
+        " Sandbox allow-scripts allow-forms ;; script-src-elem 'self' https://cdn.example.com\nrequire-trusted-types-for 'script'; block-all-mixed-content",
+    },
+    output: {
+      text: "Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; sandbox allow-scripts allow-forms; script-src-elem 'self' https://cdn.example.com; require-trusted-types-for 'script'; block-all-mixed-content",
+      notes: 'Nothing stands out: no common weakness in this policy.',
+    },
+  },
+  {
+    values: { ...EMPTY, other: 'sandbox' },
+    output: {
+      text: 'Content-Security-Policy: sandbox',
+      notes: `Without default-src, every kind of content that has no directive of its own may load from anywhere. Add object-src 'none' to keep plugins out. ${BASE_NOTE}`,
+    },
+  },
+  {
+    values: {
+      ...EMPTY,
+      'default-src': 'self',
+      'base-uri': 'self',
+      other: "sandbox allow-scripts; trusted-types default 'allow-duplicates'",
+      format: 'meta',
+    },
+    output: {
+      text: `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; trusted-types default 'allow-duplicates'">`,
+      notes:
+        'sandbox does not work in a meta tag and is left out: send the policy as a header to have it.',
+    },
+  },
+  {
     values: { ...EMPTY, upgrade: true, format: 'meta' },
     output: {
       text: '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">',
@@ -374,4 +463,12 @@ export const invalid = [
   { values: { report: 'csp-reports' } },
   { values: { report: 'https://example.com/csp', reportOnly: true, format: 'meta' } },
   { values: { ...EMPTY, 'frame-ancestors': 'none', format: 'meta' } },
+  { values: { other: "'self' https:" } },
+  { values: { other: 'script-src https://cdn.example.com' } },
+  { values: { other: 'upgrade-insecure-requests' } },
+  { values: { other: 'report-uri https://example.com/csp' } },
+  { values: { other: 'sandbox; sandbox allow-scripts' } },
+  { values: { other: 'sandbox allow-scripts, allow-forms' } },
+  { values: { other: 'trusted-types caf\u{e9}' } },
+  { values: { ...EMPTY, other: 'sandbox allow-scripts', format: 'meta' } },
 ]

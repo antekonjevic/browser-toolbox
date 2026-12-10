@@ -248,6 +248,22 @@ for (const { slug, meta, module, e2e } of tools) {
       }
       await context.close()
     })
+
+    // 320 px is the width at which a page must not need sideways scrolling (WCAG 1.4.10).
+    test.describe('on a narrow phone', () => {
+      test.use({ viewport: { width: 320, height: 800 } })
+
+      test('fits the screen, with its example loaded', async ({ page }) => {
+        await openTool(page, slug)
+        const example = page.getByRole('button', { name: 'Try this example' })
+        if ((await example.count()) > 0) await example.first().click()
+        // Time for the result to be drawn and for rows of choices to arrange themselves.
+        await page.waitForTimeout(250)
+        await expect
+          .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+          .toBeLessThanOrEqual(320)
+      })
+    })
   })
 }
 
@@ -285,6 +301,8 @@ test.describe('tool code that fails to load', () => {
     await page.goto('/')
     await blockToolCode(page)
     const sidebar = page.getByRole('navigation', { name: 'Tools', exact: true })
+    // On the home page every category is folded.
+    await sidebar.getByRole('button', { name: /^Encoding and decoding/ }).click()
     await sidebar.getByRole('link', { name: 'Base64 encode' }).click()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page could not load')
 

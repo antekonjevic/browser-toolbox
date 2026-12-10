@@ -250,6 +250,8 @@ describe('addresses as one number', () => {
     expect(readNumber('0xC0000201', 4)).toBe(3221225985n)
     expect(readNumber('0b11000000 00000000 00000010 00000001', 4)).toBe(3221225985n)
     expect(readNumber('0', 6)).toBe(0n)
+    expect(() => readNumber('3221225,985.5', 4)).toThrow(toolError)
+    expect(() => readNumber('32212,25985', 4)).toThrow('A comma can only separate thousands')
     expect(readNumber('340282366920938463463374607431768211455', 6)).toBe(2n ** 128n - 1n)
   })
 

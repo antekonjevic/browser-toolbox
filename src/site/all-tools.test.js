@@ -9,6 +9,16 @@ describe('all tools', () => {
     expect(groups.flatMap((group) => group.tools)).toHaveLength(tools.length)
   })
 
+  it('has three example tools for every category, each a tool of that category', () => {
+    for (const group of groups) {
+      expect(group.examples, group.id).toHaveLength(3)
+      expect(new Set(group.examples).size, group.id).toBe(3)
+      for (const slug of group.examples) {
+        expect(bySlug.get(slug)?.category, slug).toBe(group.id)
+      }
+    }
+  })
+
   it('finds a tool from a route value', () => {
     expect(findTool('base64-encode/').slug).toBe('base64-encode')
     expect(findTool('base64-encode').title).toBe('Base64 encode')

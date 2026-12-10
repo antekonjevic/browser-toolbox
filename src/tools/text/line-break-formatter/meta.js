@@ -12,5 +12,5 @@ export default {
     'blank line generator',
     'caption formatter',
   ],
-  related: ['thread-splitter', 'social-character-counter', 'invisible-character-generator'],
+  related: ['thread-splitter', 'character-counter', 'invisible-character-generator'],
 }

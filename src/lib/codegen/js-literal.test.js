@@ -118,6 +118,30 @@ describe('readJsValue', () => {
   })
 })
 
+describe('nesting', () => {
+  const nested = (open, close, levels) => open.repeat(levels) + '1' + close.repeat(levels)
+
+  it('reads 200 levels of brackets and refuses more, however many', () => {
+    expect(readJsValue(nested('[', ']', 200)).type).toBe('array')
+    expect(readJsValue(nested('{a:', '}', 200)).type).toBe('object')
+    expect(readJsValue(`fn${nested('(', ')', 200)}`).type).toBe('raw')
+    expect(() => readJsValue(nested('[', ']', 201))).toThrow(
+      'Line 1, column 201: this [ is nested more than 200 levels deep.',
+    )
+    expect(() => readJsValue(`fn${nested('(', ')', 201)}`)).toThrow(
+      'Line 1, column 203: this ( is nested more than 200 levels deep.',
+    )
+    for (const hostile of ['{'.repeat(30000), '{a:'.repeat(30000), '['.repeat(30000)]) {
+      expect(() => readJsValue(hostile)).toThrow(ToolError)
+      expect(() => readJsValue(hostile)).toThrow(/nested more than 200 levels deep/)
+    }
+  })
+
+  it('counts levels, not brackets: many side by side are fine', () => {
+    expect(readJsValue(`[${'[1],'.repeat(1000)}]`).items).toHaveLength(1000)
+  })
+})
+
 describe('readConfigObject', () => {
   const expected = object({ a: number('1') })
 

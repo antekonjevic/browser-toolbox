@@ -4,27 +4,32 @@ import { Spotlight, spotlight } from '@mantine/spotlight'
 import { IconSearch } from '@tabler/icons-react'
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router'
-import { matchesQuery, toolPath } from './registry.js'
+import { rankTools, toolPath } from './registry.js'
 
 /** The Ctrl+K / ⌘K search dialog. Nothing is rendered until it opens. */
 export function Search({ tools }) {
   const navigate = useNavigate()
-  const bySlug = useMemo(() => new Map(tools.map((tool) => [tool.slug, tool])), [tools])
   const actions = useMemo(
     () =>
-      tools.map((tool) => ({
-        id: tool.slug,
-        label: tool.title,
-        description: tool.description,
-        onClick: () => navigate(toolPath(tool.slug)),
-      })),
+      new Map(
+        tools.map((tool) => [
+          tool,
+          {
+            id: tool.slug,
+            label: tool.title,
+            description: tool.description,
+            onClick: () => navigate(toolPath(tool.slug)),
+          },
+        ]),
+      ),
     [tools, navigate],
   )
 
   return (
     <Spotlight
-      actions={actions}
-      filter={(query, items) => items.filter((item) => matchesQuery(bySlug.get(item.id), query))}
+      actions={[...actions.values()]}
+      // The best fits first; the dialog shows the first eight.
+      filter={(query) => rankTools(tools, query).map((tool) => actions.get(tool))}
       limit={8}
       shortcut={['mod + K']}
       nothingFound="No tools match"

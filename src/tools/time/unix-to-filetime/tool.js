@@ -74,6 +74,7 @@ export const examples = [
 
 export const invalid = [
   'last Tuesday',
+  '1767283200,5',
   '1e9',
   '-11644473601',
   '9999999999999999',

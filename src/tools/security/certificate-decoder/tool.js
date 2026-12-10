@@ -8,6 +8,9 @@ export const outputLabel = 'What it says'
 export const inputHint =
   'One certificate or a whole chain, as PEM (-----BEGIN CERTIFICATE-----), Base64 or hex. A signature is checked when the certificate of its issuer is pasted too.'
 
+// A chain has a handful; every signature is checked against all the others.
+const MOST = 50
+
 export async function run(input, options, random, now) {
   const blocks = readAsn1Input(input)
   // Other blocks of a bundle, such as the key, are passed over.
@@ -18,6 +21,11 @@ export async function run(input, options, random, now) {
     const [{ label }] = blocks
     const hint = label.endsWith('CERTIFICATE REQUEST') ? ' Use the CSR decoder for it.' : ''
     throw new ToolError(`This is a block of the kind “${label}”, not a certificate.${hint}`)
+  }
+  if (certificates.length > MOST) {
+    throw new ToolError(
+      `There are ${certificates.length} certificates here. Up to ${MOST} are decoded at a time.`,
+    )
   }
   return certificatesText(
     certificates.map(({ bytes }) => decodeCertificate(bytes)),
@@ -329,4 +337,5 @@ export const invalid = [
   '-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----',
   REQUEST.split('\n').slice(1, -1).join(''),
   SELF_SIGNED.slice(0, 300),
+  `${SELF_SIGNED}\n`.repeat(51),
 ]

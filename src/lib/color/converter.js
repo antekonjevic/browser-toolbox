@@ -1,6 +1,7 @@
 // What the twelve color converters share: each is one way of reading a line
 // and one way of writing it.
 import { eachLine } from '#lib/text/lines.js'
+import { ToolError } from '#toolkit/tool-error.js'
 import {
   readHex,
   readHsl,
@@ -68,6 +69,8 @@ const MARK_FIELD = {
   default: true,
 }
 const OUTSIDE = ' /* outside sRGB: the nearest color */'
+// No way of writing a color comes near this many characters.
+const LONGEST = 200
 // A line of a list of colors, without the semicolon or comma that may end it.
 const bare = (line) => line.replace(/[;,]$/, '').trim()
 
@@ -86,6 +89,11 @@ export function colorConverter(from, to) {
     options: from === 'oklch' ? [...target.options, MARK_FIELD] : target.options,
     run: (input, options) =>
       eachLine(input, (line) => {
+        if (line.length > LONGEST) {
+          throw new ToolError(
+            `This line has ${line.length} characters, too many for a color. Write one color on each line.`,
+          )
+        }
         const color = source.read(bare(line))
         return target.write(color, options) + (color.outside && options.mark ? OUTSIDE : '')
       }),

@@ -31,14 +31,15 @@ export function sitemapXml({ siteUrl, paths }) {
 
 /**
  * The files the service worker stores on the first visit: all code and
- * styles, the shell page and the icon. Per-page HTML, the 404 page and
- * crawler files are left out. Paths are site-relative, sorted, with a leading slash.
+ * styles, the shell page, the icon and the licence notices. Per-page HTML,
+ * the 404 page and crawler files are left out. Paths are site-relative, sorted, with a leading slash.
  */
 export function precacheFiles(files) {
   return files
     .filter(
       (file) =>
-        file.startsWith('assets/') || file === '__spa-fallback.html' || file === 'favicon.svg',
+        file.startsWith('assets/') ||
+        ['__spa-fallback.html', 'favicon.svg', 'licenses.txt'].includes(file),
     )
     .map((file) => `/${file}`)
     .sort()
@@ -56,7 +57,10 @@ export function cacheVersion(contents) {
   return hash.digest('hex').slice(0, 16)
 }
 
-/** Fills the service worker template with the version and file list. */
+/**
+ * Fills the service worker template with the version and the files to store,
+ * each as [address, bytes].
+ */
 export function serviceWorkerSource(template, { version, files }) {
   const VERSION = "'dev' /* VERSION */"
   const FILES = '[] /* FILES */'

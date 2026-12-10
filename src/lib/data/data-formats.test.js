@@ -38,6 +38,12 @@ describe('YAML', () => {
     expect(() => readYaml(text)).toThrow(message)
   })
 
+  it('says so in plain words when the nesting is too deep to read', () => {
+    const read = () => readYaml('['.repeat(30000))
+    expect(read).toThrow(ToolError)
+    expect(read).toThrow(/^The YAML is nested too deeply to read\.$/)
+  })
+
   it('stops alias bombs', () => {
     const bomb = [
       'a: &a [x, x]',

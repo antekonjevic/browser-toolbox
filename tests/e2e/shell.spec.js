@@ -4,6 +4,7 @@ import { axeViolations, expect, expectAccessible, expectNoProblems, test } from 
 
 const heading = (page) => page.getByRole('heading', { level: 1 })
 const sidebar = (page) => page.getByRole('navigation', { name: 'Tools', exact: true })
+const category = (page, name) => sidebar(page).getByRole('button', { name: new RegExp(`^${name}`) })
 
 // Mantine keeps the real radio inputs out of view; people click their labels.
 async function chooseTheme(page, name) {
@@ -15,6 +16,7 @@ async function chooseTheme(page, name) {
 test.describe('sidebar', () => {
   test('links to tools, marks the current one, and filters', async ({ page, problems }) => {
     await page.goto('/')
+    await category(page, 'Encoding and decoding').click()
     await sidebar(page).getByRole('link', { name: 'Base64 decode' }).click()
     await expect(page).toHaveURL('/base64-decode/')
     await expect(heading(page)).toHaveText('Base64 decode')
@@ -30,20 +32,22 @@ test.describe('sidebar', () => {
     expectNoProblems(problems)
   })
 
-  test('folds a category, and opens it again for a tool found by search', async ({
+  test('starts folded, unfolds a category, and opens one for a tool found by search', async ({
     page,
     problems,
   }) => {
     await page.goto('/')
-    const toggle = sidebar(page).getByRole('button', { name: /^Encoding and decoding/ })
+    const toggle = category(page, 'Encoding and decoding')
     const link = sidebar(page).getByRole('link', { name: 'Base64 encode', exact: true })
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    await expect(link).toBeVisible()
+    await expect(sidebar(page).getByRole('button', { expanded: true })).toHaveCount(0)
+    await expect(sidebar(page).getByRole('link')).toHaveCount(0)
 
     await toggle.click()
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    await expect(link).toBeHidden()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(link).toBeVisible()
     await expectAccessible(page)
+    await toggle.click()
+    await expect(link).toBeHidden()
 
     // The filter looks inside folded categories too.
     await page.getByRole('textbox', { name: 'Filter tools' }).fill('btoa')
@@ -58,6 +62,33 @@ test.describe('sidebar', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
     await expect(link).toHaveAttribute('aria-current', 'page')
     expectNoProblems(problems)
+  })
+
+  test('a tool page arrives with only its own category open and its link in view', async ({
+    page,
+    request,
+  }) => {
+    // In the page as the server sends it, before any script runs.
+    const html = await (await request.get('/webcam-test/')).text()
+    expect(html.match(/aria-expanded="true"/g)).toHaveLength(1)
+    expect(html).toMatch(/aria-expanded="true" aria-controls="category-device-tools"/)
+
+    await page.goto('/webcam-test/')
+    await expect(sidebar(page).getByRole('button', { expanded: true })).toHaveText(
+      /^Device and screen tests/,
+    )
+    await expect(sidebar(page).getByRole('link', { name: 'Webcam test' })).toBeInViewport({
+      ratio: 1,
+    })
+
+    // A tool further down, opened from the search: its link is brought into view.
+    await page.keyboard.press('Control+K')
+    await page.getByRole('textbox', { name: 'Search tools' }).fill('zlib decompress')
+    await page.getByRole('button', { name: /^Zlib decompress/ }).click()
+    await expect(page).toHaveURL('/zlib-decompress/')
+    await expect(sidebar(page).getByRole('link', { name: 'Zlib decompress' })).toBeInViewport({
+      ratio: 1,
+    })
   })
 
   test('links a tool to its inverse', async ({ page }) => {
@@ -83,6 +114,17 @@ test.describe('search', () => {
     expectNoProblems(problems)
   })
 
+  test('puts the tools whose title starts with the query first', async ({ page }) => {
+    await page.goto('/')
+    await page.keyboard.press('Control+K')
+    await page.getByRole('textbox', { name: 'Search tools' }).fill('sha')
+    const results = page.locator('[data-spotlight-action] , .mantine-Spotlight-action')
+    await expect(results.first()).toContainText('SHA-1 hash generator')
+    await expect(results.nth(3)).toContainText('SHA-512 hash generator')
+    await page.getByRole('textbox', { name: 'Search tools' }).fill('tax')
+    await expect(results.first()).toContainText('Reverse sales tax calculator')
+  })
+
   test('opens from the header button and the home page button', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('button', { name: 'Search' }).click()
@@ -90,6 +132,29 @@ test.describe('search', () => {
     await page.keyboard.press('Escape')
     await page.getByRole('button', { name: 'Find a tool' }).click()
     await expect(page.getByRole('textbox', { name: 'Search tools' })).toBeVisible()
+  })
+})
+
+test.describe('home page', () => {
+  test('a category card opens that category in the tool list', async ({ page, problems }) => {
+    await page.goto('/')
+    const card = page.getByRole('region', { name: 'Hashes and checksums' }).last()
+    await expect(card.getByRole('link')).toHaveText([
+      'SHA-256 hash generator',
+      'MD5 hash generator',
+      'File hash generator',
+    ])
+    await card.getByRole('button', { name: /^All \d+ tools/ }).click()
+    const toggle = category(page, 'Hashes and checksums')
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(toggle).toBeFocused()
+    await expect(toggle).toBeInViewport({ ratio: 0.9 })
+    await expect(sidebar(page).getByRole('link', { name: 'CRC32 calculator' })).toBeVisible()
+    await expectAccessible(page)
+
+    await card.getByRole('link', { name: 'MD5 hash generator' }).click()
+    await expect(heading(page)).toHaveText('MD5 hash generator')
+    expectNoProblems(problems)
   })
 })
 
@@ -121,16 +186,39 @@ test.describe('small screens', () => {
     const nav = page.locator('#tool-list')
     // Closed: out of view, and out of the keyboard order.
     await expect(nav).toHaveAttribute('inert', '')
-    await expect(sidebar(page).getByRole('link', { name: 'Base64 encode' })).not.toBeInViewport()
+    await expect(page.getByRole('textbox', { name: 'Filter tools' })).not.toBeInViewport()
 
     await page.getByRole('button', { name: 'Open tool list' }).click()
     await expect(nav).not.toHaveAttribute('inert')
     expect(await axeViolations(page)).toEqual([])
 
+    await category(page, 'Encoding and decoding').click()
     await sidebar(page).getByRole('link', { name: 'Base64 encode' }).click()
     await expect(heading(page)).toHaveText('Base64 encode')
     await expect(nav).toHaveAttribute('inert', '')
     expectNoProblems(problems)
+  })
+
+  test('a category card opens the tool list at that category', async ({ page }) => {
+    await page.goto('/')
+    const nav = page.locator('#tool-list')
+    await page
+      .getByRole('region', { name: 'Fun and games' })
+      .getByRole('button', { name: /^All \d+ tools/ })
+      .click()
+    await expect(nav).not.toHaveAttribute('inert')
+    await expect(category(page, 'Fun and games')).toBeFocused()
+    await expect(sidebar(page).getByRole('link', { name: 'Chess clock' })).toBeInViewport()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  })
+
+  test('the home page and the 404 page fit a screen of 320 px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 })
+    for (const path of ['/', '/no-such-tool/']) {
+      await page.goto(path)
+      await expect(heading(page)).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(320)
+    }
   })
 
   test('the header fits and search opens from its icon button', async ({ page }) => {
@@ -192,6 +280,7 @@ test.describe('failed loads', () => {
   test('a page whose code cannot be downloaded reloads instead of breaking', async ({ page }) => {
     await page.goto('/')
     await page.route('**/assets/page-*.js', (route) => route.abort())
+    await category(page, 'Encoding and decoding').click()
     const reloaded = page.waitForEvent('load')
     await sidebar(page).getByRole('link', { name: 'Base64 encode' }).click()
     await reloaded
@@ -199,6 +288,7 @@ test.describe('failed loads', () => {
     await expect(heading(page)).toHaveText('Toolbox')
 
     await page.unroute('**/assets/page-*.js')
+    await category(page, 'Encoding and decoding').click()
     await sidebar(page).getByRole('link', { name: 'Base64 encode' }).click()
     await expect(heading(page)).toHaveText('Base64 encode')
   })

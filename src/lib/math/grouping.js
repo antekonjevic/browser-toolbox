@@ -2,8 +2,11 @@
 
 // Thousands in threes (1,234,567), or the Indian way (12,34,567).
 const GROUPS = /^(\d{1,3}(,\d{3})+|\d{1,2}(,\d{2})+,\d{3})$/
-// A run of digits, points and commas with a comma in it, and a digit and a gap before it if there is one.
-const RUNS = /(\d[\s_'\u{2019}]+)?([\d.,]*,[\d.,]*)/gu
+// A run of digits, points and commas. Each is read once, however long: a
+// pattern that asks for a comma inside the run would try every start again.
+const RUNS = /[\d.,]+/g
+const GAP = /[\s_'\u{2019}]/u
+const DIGIT = /\d/
 
 /**
  * Whether every comma stands between thousands, so that the commas can be
@@ -11,11 +14,20 @@ const RUNS = /(\d[\s_'\u{2019}]+)?([\d.,]*,[\d.,]*)/gu
  * much of the world writes it, and reading it as 1250 would be a silent error.
  */
 export function commasFit(text) {
-  for (const [, gap, run] of text.matchAll(RUNS)) {
+  // Where the last run with a comma ended: its digits are spoken for.
+  let checked = 0
+  for (const { 0: run, index } of text.matchAll(RUNS)) {
+    if (!run.includes(',')) continue
+    // A digit and a gap before the run ("1 234,5") make it part of a number
+    // grouped another way.
+    let before = index - 1
+    while (before >= checked && GAP.test(text[before])) before--
+    const gap = before < index - 1 && before >= checked && DIGIT.test(text[before])
     const [whole, ...decimals] = run.split('.')
     if (gap || decimals.length > 1 || decimals.join('').includes(',') || !GROUPS.test(whole)) {
       return false
     }
+    checked = index + run.length
   }
   return true
 }

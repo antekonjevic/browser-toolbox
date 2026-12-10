@@ -5,5 +5,5 @@ export default {
     'Find the percentage increase or decrease between two numbers, plus the difference between them.',
   kind: 'calculate',
   keywords: ['percentage increase', 'percentage decrease', 'percent difference', 'growth rate'],
-  related: ['percentage-calculator'],
+  related: ['percentage-calculator', 'cagr-calculator', 'markup-calculator', 'average-calculator'],
 }

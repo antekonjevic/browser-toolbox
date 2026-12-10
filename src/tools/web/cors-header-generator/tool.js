@@ -1,5 +1,5 @@
 // The response headers of cross-origin resource sharing (the Fetch standard).
-import { readOrigin, words } from '#lib/net/header-formats.js'
+import { HEADER_FORMAT_FIELD, formatHeaders, readOrigin, words } from '#lib/net/header-formats.js'
 import { regexEscape } from '#lib/text/escapes.js'
 import { listItems } from '#lib/text/lists.js'
 import { ToolError } from '#toolkit/tool-error.js'
@@ -8,6 +8,9 @@ export const outputs = [{ id: 'notes', label: 'Worth knowing', wide: true }]
 export const outputLabel = 'Headers'
 
 const METHODS = ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE']
+// Written here with the logic that compares a request's origin with a list, and
+// with an answer to the OPTIONS request. The other formats hold fixed headers.
+const COMPARING = ['nginx', 'apache', 'express']
 // Chrome forgets a preflight answer after 2 hours whatever the header says; Firefox after 24.
 const CHROME_LIMIT = 7200
 
@@ -57,28 +60,21 @@ export const fields = [
     integer: true,
     optional: true,
   },
-  {
-    id: 'format',
-    type: 'select',
-    label: 'Write for',
-    data: [
-      { value: 'plain', label: 'Plain headers' },
-      { value: 'nginx', label: 'Nginx' },
-      { value: 'apache', label: 'Apache (.htaccess)' },
-      { value: 'express', label: 'Node.js (Express)' },
-    ],
-    default: 'plain',
-  },
+  HEADER_FORMAT_FIELD,
   {
     id: 'answer',
     type: 'switch',
     label: 'Answer the browser’s check (the OPTIONS request) here',
     default: true,
-    show: ({ format }) => format !== 'plain',
+    show: ({ format }) => COMPARING.includes(format),
   },
 ]
 
 const ANY = '*'
+const ONLY_BROWSERS =
+  'Only browsers enforce these headers: they do not keep curl or another server away from the API.'
+const CHECK_NOTE =
+  'Before a request that is not a simple one, the browser sends a check (an OPTIONS request). It needs an answer with a 2xx status that carries these headers: this configuration adds the headers, the answer itself has to come from the server or the application.'
 const HEADER_NAME = /^[!#$%&'*+.^_`|~0-9a-z-]+$/i
 
 function readOrigins(text) {
@@ -199,8 +195,20 @@ const WRITERS = {
   },
 }
 
+/** The headers as they are, or with the server's logic where this tool writes it. */
+function write({ origins, rest, format, answer }) {
+  if (format in WRITERS) return WRITERS[format]({ origins, rest, answer })
+  return formatHeaders([['Access-Control-Allow-Origin', origins[0]], ...rest], format)
+}
+
 export function build({ methods, credentials, maxAge, format, answer, ...values }) {
   const origins = readOrigins(values.origins)
+  const fixed = format !== 'plain' && !COMPARING.includes(format)
+  if (fixed && origins.length > 1) {
+    throw new ToolError(
+      'With several origins the server has to compare the origin of each request with the list. This tool writes that for Nginx, Apache and Node.js only: choose one of them, or give a single origin or *.',
+    )
+  }
   const headers = readNames(values.headers, 'the request headers')
   const expose = readNames(values.expose, 'the response headers')
   if (credentials && origins[0] === ANY) {
@@ -246,17 +254,13 @@ export function build({ methods, credentials, maxAge, format, answer, ...values 
       `Chrome remembers the answer for 2 hours at most (${CHROME_LIMIT} seconds), Firefox for 24.`,
     )
   }
-  notes.push(
-    'Only browsers enforce these headers: they do not keep curl or another server away from the API.',
-  )
+  if (fixed) notes.push(CHECK_NOTE)
+  notes.push(ONLY_BROWSERS)
   return {
-    text: WRITERS[format]({ origins, rest, answer }),
+    text: write({ origins, rest, format, answer }),
     notes: notes.join(' '),
   }
 }
-
-const ONLY_BROWSERS =
-  'Only browsers enforce these headers: they do not keep curl or another server away from the API.'
 const ANY_NOTE =
   'Any website can read these responses in a visitor’s browser. That suits public data; it is wrong for anything a login or a private network protects.'
 const COOKIE_NOTE =
@@ -395,6 +399,43 @@ export const examples = [
     },
   },
   {
+    values: { ...BARE, origins: 'https://app.example.com', credentials: true, format: 'caddy' },
+    output: {
+      text: [
+        'header {',
+        '\tAccess-Control-Allow-Origin "https://app.example.com"',
+        '\tAccess-Control-Allow-Credentials "true"',
+        '}',
+      ].join('\n'),
+      notes: `${COOKIE_NOTE} ${CHECK_NOTE} ${ONLY_BROWSERS}`,
+    },
+  },
+  {
+    values: { ...BARE, methods: ['GET'], format: 'netlify' },
+    output: {
+      text: '/*\n  Access-Control-Allow-Origin: *\n  Access-Control-Allow-Methods: GET',
+      notes: `${ANY_NOTE} ${CHECK_NOTE} ${ONLY_BROWSERS}`,
+    },
+  },
+  {
+    values: { ...BARE, origins: 'https://app.example.com', format: 'vercel' },
+    output: {
+      text: JSON.stringify(
+        {
+          headers: [
+            {
+              source: '/(.*)',
+              headers: [{ key: 'Access-Control-Allow-Origin', value: 'https://app.example.com' }],
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+      notes: `${CHECK_NOTE} ${ONLY_BROWSERS}`,
+    },
+  },
+  {
     values: { ...BARE, maxAge: 0, format: 'express', answer: false },
     output: {
       text: [
@@ -419,4 +460,7 @@ export const invalid = [
   { values: { origins: 'https://app.example.com', credentials: true, expose: '*' } },
   { values: { headers: 'Content Type: json' } },
   { values: { expose: 'X-Total(Count)' } },
+  { values: { origins: TWO, format: 'caddy' } },
+  { values: { origins: TWO, format: 'netlify' } },
+  { values: { origins: TWO, format: 'vercel' } },
 ]

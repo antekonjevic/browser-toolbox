@@ -74,11 +74,18 @@ export function tokenizeCss(text) {
  * { type: 'declaration', tokens } (also used for @import …;) and
  * { type: 'comment', value }.
  */
+const MAX_DEPTH = 200
+
 export function parseCss(text) {
   if (text.trim() === '') throw new ToolError('There is no CSS to read.')
   const tokens = tokenizeCss(text)
   let pos = 0
-  const block = (opener) => {
+  const block = (opener, depth) => {
+    // Deeper than anyone writes; without a limit, the nesting of a hostile
+    // text would use up the stack here and in everything that walks the result.
+    if (depth > MAX_DEPTH) {
+      fail(text, opener.start, `this { is nested more than ${MAX_DEPTH} levels deep.`)
+    }
     const items = []
     let current = []
     const flush = () => {
@@ -95,7 +102,12 @@ export function parseCss(text) {
         items.push({ type: 'comment', value: token.value })
         current = []
       } else if (token.value === '{' && token.type === 'char') {
-        items.push({ type: 'rule', prelude: current, children: block(token), start: token.start })
+        items.push({
+          type: 'rule',
+          prelude: current,
+          children: block(token, depth + 1),
+          start: token.start,
+        })
         current = []
       } else if (token.value === '}' && token.type === 'char') {
         if (!opener) fail(text, token.start, 'this } closes nothing.')
@@ -108,7 +120,7 @@ export function parseCss(text) {
     flush()
     return items
   }
-  return block(null)
+  return block(null, 0)
 }
 
 // Characters that need no space before them, and after them. A space before (

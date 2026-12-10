@@ -4,6 +4,7 @@ import { build, fields } from './tool.js'
 
 const run = (values) => build({ ...defaultValues(fields), ...values })
 const ORIGIN = 'Access-Control-Allow-Origin: https://app.example.com'
+const RESPONSE = fields.find((field) => field.id === 'response').default
 
 describe('CORS preflight simulator', () => {
   it.each([
@@ -109,16 +110,26 @@ describe('CORS preflight simulator', () => {
       'does not list X-Api-Key. The * there does not count for a request with cookies.',
     )
     const star = send('Authorization: Bearer x\nX-Api-Key: 1', '*')
-    expect(star.verdict).toBe('Blocked in some browsers')
-    expect(star.why).toMatch(
-      /by the standard its \* never stands for that header\. Firefox refuses the request for it; Chrome lets it through\. Name Authorization in the header and it works everywhere\.$/,
+    // Tried in Chromium, Firefox and WebKit: all three let it through.
+    expect(star.verdict).toBe('Allowed, against the standard')
+    expect(star.why).toContain(
+      'by the standard its * never stands for that header. Chrome, Firefox and Safari let the request through all the same. Name Authorization in the header and it holds whatever a browser does. The browser remembers the answer for 5 seconds. Then the real request goes out. The script can read the answer',
+    )
+    const lost = run({
+      headers: 'Authorization: Bearer x',
+      response: 'Access-Control-Allow-Origin: *\nAccess-Control-Allow-Headers: *',
+      actual: 'Content-Type: text/html',
+    })
+    expect(lost.verdict).toBe('Blocked')
+    expect(lost.why).toMatch(
+      /Then the real request goes out\. Its answer is checked as well, and fails: The response has no Access-Control-Allow-Origin header\. The server has carried the request out by then; the browser only keeps the answer from the script\.$/,
     )
     expect(send('Authorization: Bearer x', '*', true).verdict).toBe('Blocked')
     expect(send('Authorization: Bearer x', '*, Authorization').verdict).toBe('Allowed')
   })
 
   it('says how long the preflight answer is remembered', () => {
-    const age = (line) => run({ response: `${fields.at(-1).default}\n${line}` }).why
+    const age = (line) => run({ response: `${RESPONSE}\n${line}` }).why
     expect(age('Access-Control-Max-Age: 600')).toContain('remembers that for 600 seconds')
     expect(age('Access-Control-Max-Age: soon')).toContain('remembers that for 5 seconds')
   })

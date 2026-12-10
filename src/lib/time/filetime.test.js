@@ -29,4 +29,8 @@ describe('FILETIME', () => {
     expect(readFixedDecimal('', 7)).toBeNull()
     expect(readFixedDecimal('0x1F', 7)).toBeNull()
   })
+
+  it('does not read a decimal comma as thousands', () => {
+    expect(() => readFixedDecimal('1767225600,5', 7)).toThrow('A comma can only separate thousands')
+  })
 })

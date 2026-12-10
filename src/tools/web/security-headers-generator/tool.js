@@ -2,6 +2,7 @@
 import { HEADER_FORMAT_FIELD, formatHeaders } from '#lib/net/header-formats.js'
 import { ToolError } from '#toolkit/tool-error.js'
 
+export const outputs = [{ id: 'notes', label: 'Worth knowing', wide: true }]
 export const outputLabel = 'Headers'
 
 const YEAR = 31_536_000
@@ -159,6 +160,39 @@ function transportSecurity({ hstsAge, hstsSubdomains, hstsPreload }) {
     .join('; ')
 }
 
+const TRY_OUT = '300'
+const EASY = 'Each of these headers is easy to take back: a change counts from the next response.'
+const HSTS_NOTE =
+  'A browser that has seen Strict-Transport-Security refuses plain http for the site until the time is up, and the header cannot be taken back sooner. Try it with 5 minutes first.'
+const SUBDOMAINS_NOTE =
+  'With includeSubDomains that holds for every subdomain: one that still runs on http is locked out for as long.'
+const PRELOAD_NOTE =
+  'The preload list is built into the browsers: leaving it takes months, until new versions have reached everyone.'
+const COOP_NOTE =
+  'Cross-Origin-Opener-Policy: same-origin cuts the link to windows of other sites, which breaks sign-in and payment popups that report back to the page that opened them.'
+const CORP_NOTE =
+  'Cross-Origin-Resource-Policy: same-origin keeps every other site, your own subdomains included, from loading your pictures, scripts and fonts.'
+const COEP_NOTES = {
+  'require-corp':
+    'Cross-Origin-Embedder-Policy: require-corp blocks every file from another site (pictures, scripts, fonts, frames) that does not allow it with Cross-Origin-Resource-Policy or CORS headers.',
+  credentialless:
+    'Cross-Origin-Embedder-Policy: credentialless loads files from other sites without cookies, so a file that needs a login fails.',
+}
+
+/** What is hard to take back or breaks something, as sentences. */
+function review({ hsts, hstsAge, hstsSubdomains, hstsPreload, coop, corp, coep }) {
+  const notes = []
+  if (hsts && hstsAge !== TRY_OUT) {
+    notes.push(HSTS_NOTE)
+    if (hstsSubdomains) notes.push(SUBDOMAINS_NOTE)
+  }
+  if (hsts && hstsPreload) notes.push(PRELOAD_NOTE)
+  if (coop === 'same-origin') notes.push(COOP_NOTE)
+  if (corp === 'same-origin') notes.push(CORP_NOTE)
+  if (coep) notes.push(COEP_NOTES[coep])
+  return notes.join(' ') || EASY
+}
+
 export function build(values) {
   const { nosniff, frame, referrer, features, coop, corp, coep, format } = values
   const headers = [
@@ -177,7 +211,7 @@ export function build(values) {
     corp && ['Cross-Origin-Resource-Policy', corp],
     coep && ['Cross-Origin-Embedder-Policy', coep],
   ]
-  return formatHeaders(headers.filter(Boolean), format)
+  return { text: formatHeaders(headers.filter(Boolean), format), notes: review(values) }
 }
 
 const NOTHING = {
@@ -191,13 +225,16 @@ const NOTHING = {
 export const examples = [
   {
     values: {},
-    output: [
-      'Strict-Transport-Security: max-age=31536000; includeSubDomains',
-      'X-Content-Type-Options: nosniff',
-      'X-Frame-Options: SAMEORIGIN',
-      'Referrer-Policy: strict-origin-when-cross-origin',
-      'Permissions-Policy: camera=(), microphone=(), geolocation=()',
-    ].join('\n'),
+    output: {
+      text: [
+        'Strict-Transport-Security: max-age=31536000; includeSubDomains',
+        'X-Content-Type-Options: nosniff',
+        'X-Frame-Options: SAMEORIGIN',
+        'Referrer-Policy: strict-origin-when-cross-origin',
+        'Permissions-Policy: camera=(), microphone=(), geolocation=()',
+      ].join('\n'),
+      notes: `${HSTS_NOTE} ${SUBDOMAINS_NOTE}`,
+    },
   },
   {
     values: {
@@ -211,28 +248,54 @@ export const examples = [
       coep: 'require-corp',
       format: 'nginx',
     },
-    output: [
-      'add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;',
-      'add_header X-Content-Type-Options "nosniff" always;',
-      'add_header X-Frame-Options "DENY" always;',
-      'add_header Referrer-Policy "no-referrer" always;',
-      'add_header Permissions-Policy "camera=(), payment=()" always;',
-      'add_header Cross-Origin-Opener-Policy "same-origin" always;',
-      'add_header Cross-Origin-Resource-Policy "same-site" always;',
-      'add_header Cross-Origin-Embedder-Policy "require-corp" always;',
-    ].join('\n'),
+    output: {
+      text: [
+        'add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;',
+        'add_header X-Content-Type-Options "nosniff" always;',
+        'add_header X-Frame-Options "DENY" always;',
+        'add_header Referrer-Policy "no-referrer" always;',
+        'add_header Permissions-Policy "camera=(), payment=()" always;',
+        'add_header Cross-Origin-Opener-Policy "same-origin" always;',
+        'add_header Cross-Origin-Resource-Policy "same-site" always;',
+        'add_header Cross-Origin-Embedder-Policy "require-corp" always;',
+      ].join('\n'),
+      notes: `${HSTS_NOTE} ${SUBDOMAINS_NOTE} ${PRELOAD_NOTE} ${COOP_NOTE} ${COEP_NOTES['require-corp']}`,
+    },
   },
   {
     values: { ...NOTHING, hsts: true, hstsAge: '300', hstsSubdomains: false, format: 'apache' },
-    output: [
-      '<IfModule mod_headers.c>',
-      '  Header always set Strict-Transport-Security "max-age=300"',
-      '</IfModule>',
-    ].join('\n'),
+    output: {
+      text: [
+        '<IfModule mod_headers.c>',
+        '  Header always set Strict-Transport-Security "max-age=300"',
+        '</IfModule>',
+      ].join('\n'),
+      notes: EASY,
+    },
+  },
+  {
+    values: { ...NOTHING, hsts: true, hstsAge: '86400', hstsSubdomains: false },
+    output: { text: 'Strict-Transport-Security: max-age=86400', notes: HSTS_NOTE },
   },
   {
     values: { ...NOTHING, nosniff: true, format: 'netlify' },
-    output: '/*\n  X-Content-Type-Options: nosniff',
+    output: { text: '/*\n  X-Content-Type-Options: nosniff', notes: EASY },
+  },
+  {
+    values: {
+      ...NOTHING,
+      coop: 'same-origin-allow-popups',
+      corp: 'same-origin',
+      coep: 'credentialless',
+    },
+    output: {
+      text: [
+        'Cross-Origin-Opener-Policy: same-origin-allow-popups',
+        'Cross-Origin-Resource-Policy: same-origin',
+        'Cross-Origin-Embedder-Policy: credentialless',
+      ].join('\n'),
+      notes: `${CORP_NOTE} ${COEP_NOTES.credentialless}`,
+    },
   },
 ]
 

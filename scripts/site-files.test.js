@@ -38,7 +38,7 @@ describe('sitemapXml', () => {
 })
 
 describe('precacheFiles', () => {
-  it('keeps code, styles, the shell page and the icon, and nothing else', () => {
+  it('keeps code, styles, the shell page, the icon and the licence notices, and nothing else', () => {
     expect(
       precacheFiles([
         'index.html',
@@ -50,8 +50,15 @@ describe('precacheFiles', () => {
         '__spa-fallback.html',
         'assets/entry-2.js',
         'favicon.svg',
+        'licenses.txt',
       ]),
-    ).toEqual(['/__spa-fallback.html', '/assets/entry-2.js', '/assets/root-1.css', '/favicon.svg'])
+    ).toEqual([
+      '/__spa-fallback.html',
+      '/assets/entry-2.js',
+      '/assets/root-1.css',
+      '/favicon.svg',
+      '/licenses.txt',
+    ])
   })
 })
 
@@ -74,9 +81,9 @@ describe('cacheVersion', () => {
 describe('serviceWorkerSource', () => {
   it('fills the real template with the version and file list', async () => {
     const template = await readFile(new URL('./sw-template.js', import.meta.url), 'utf8')
-    const source = serviceWorkerSource(template, { version: 'abc', files: ['/x.js'] })
+    const source = serviceWorkerSource(template, { version: 'abc', files: [['/x.js', 120]] })
     expect(source).toContain('const VERSION = "abc"')
-    expect(source).toContain('const FILES = ["/x.js"]')
+    expect(source).toContain('const FILES = [["/x.js",120]]')
   })
 
   it('fails loudly if the placeholders are missing', () => {

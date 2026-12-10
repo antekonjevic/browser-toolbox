@@ -1,14 +1,14 @@
 import { Anchor, AppShell, Burger, Container, Group } from '@mantine/core'
 import { useDisclosure, useMediaQuery } from '@mantine/hooks'
 import { Notifications } from '@mantine/notifications'
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { SITE_NAME } from './config.js'
 import { withTrailingSlash } from './registry.js'
 import { groups, tools } from './all-tools.js'
 import { Footer } from './Footer.jsx'
 import { Search, SearchButton } from './Search.jsx'
-import { Sidebar } from './Sidebar.jsx'
+import { ShowCategory, Sidebar } from './Sidebar.jsx'
 import { ThemeSwitcher } from './ThemeSwitcher.jsx'
 import { UpdateNotice } from './UpdateNotice.jsx'
 
@@ -24,11 +24,22 @@ function useTrailingSlash() {
 
 /** Header, sidebar, main area and footer around every page. */
 export function Shell({ children }) {
-  const [navOpen, { toggle: toggleNav, close: closeNav }] = useDisclosure(false)
+  const [navOpen, { toggle: toggleNav, open: openNav, close: closeNav }] = useDisclosure(false)
   // On small screens the closed sidebar slides out of view; `inert` keeps its
   // links out of the keyboard and screen reader order while it is hidden.
   const isSmallScreen = useMediaQuery('(max-width: 47.99em)')
   useTrailingSlash()
+
+  // A page can send its visitor to a category of the tool list. On a small
+  // screen the list is opened for it.
+  const [shown, setShown] = useState(null)
+  const showCategory = useCallback(
+    (id) => {
+      setShown({ id })
+      openNav()
+    },
+    [openNav],
+  )
 
   return (
     <AppShell
@@ -60,12 +71,12 @@ export function Shell({ children }) {
       </AppShell.Header>
 
       <AppShell.Navbar id="tool-list" aria-label="Tools" inert={isSmallScreen && !navOpen}>
-        <Sidebar groups={groups} onNavigate={closeNav} />
+        <Sidebar groups={groups} onNavigate={closeNav} shown={shown} />
       </AppShell.Navbar>
 
       <AppShell.Main>
         <Container size={960} px={{ base: 0, sm: 'md' }}>
-          {children}
+          <ShowCategory value={showCategory}>{children}</ShowCategory>
           <Footer />
         </Container>
       </AppShell.Main>

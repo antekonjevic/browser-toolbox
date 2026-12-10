@@ -32,6 +32,20 @@ describe('defang', () => {
     defang(long)
     expect(performance.now() - start).toBeLessThan(1000)
   })
+
+  it('stays fast on a very long run of letters and dots that is no address', () => {
+    const start = performance.now()
+    expect(defang('a.'.repeat(50_000))).toBe('a.'.repeat(50_000))
+    expect(defang(`${'a.b+'.repeat(25_000)}`)).toBe('a.b+'.repeat(25_000))
+    expect(performance.now() - start).toBeLessThan(1000)
+  })
+
+  it('still defangs the longest names the standards allow', () => {
+    const label = 'a'.repeat(63)
+    expect(defang(`${label}.${label}.example.com`)).toBe(`${label}[.]${label}[.]example[.]com`)
+    const user = 'u'.repeat(64)
+    expect(defang(`${user}@example.com`)).toBe(`${user}[@]example[.]com`)
+  })
 })
 
 describe('refang', () => {

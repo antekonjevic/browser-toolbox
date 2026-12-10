@@ -1,0 +1,71 @@
+/* Sizes are for paper: 16 first-round matches and five rounds fit on a landscape A4 page. */
+.title {
+  margin: 0 0 4mm;
+  font-size: 16pt;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.bracket {
+  --match: min(15mm, calc(128mm / var(--rows)));
+
+  display: flex;
+  gap: 4mm;
+  min-width: 640px;
+}
+
+.round {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  margin-bottom: 2mm;
+  font-size: 9pt;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.matches {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-around;
+  /* A fifth of a match between one match and the next: with a title, 16 matches still fit. */
+  height: calc(var(--match) * var(--rows) * 1.2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match {
+  display: flex;
+  flex-direction: column;
+  height: var(--match);
+  border: 0.3mm solid #111;
+  border-radius: 1mm;
+}
+
+.match span {
+  display: block;
+  flex: 1;
+  overflow: hidden;
+  padding: 0 1.5mm;
+  font-size: calc(var(--match) * 0.3);
+  line-height: calc(var(--match) / 2 - 0.3mm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.match span + span {
+  border-top: 0.2mm solid #777;
+}
+
+.match .bye {
+  color: #555;
+  font-style: italic;
+}

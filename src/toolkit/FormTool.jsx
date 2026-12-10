@@ -31,7 +31,9 @@ export function formStatus(fields, state) {
 /**
  * A form in, a result out: the interface most `custom` tools share. The tool
  * exports `fields`, `build(values, random, now)` and `examples`; with `again`
- * (a button label) it uses randomness and can be run again.
+ * (a button label) it uses randomness and can be run again. `again` may be a
+ * function of the values, for a form that uses randomness only with some of
+ * its settings: it returns the label, or nothing for no button.
  *
  * The result is shown as text, or by `children(value, values)` when a tool has
  * its own way of showing it (`value` is undefined until there is a result).
@@ -68,9 +70,10 @@ export function FormTool({ tool, children, fieldTypes }) {
     setDraw({ round: draw.round + 1, seed: example.seed ?? null, now: example.now ?? null })
   }
 
-  const again = tool.again && (
+  const againLabel = typeof tool.again === 'function' ? tool.again(values) : tool.again
+  const again = againLabel && (
     <Button leftSection={<IconRefresh size={16} />} onClick={fresh} disabled={!ready}>
-      {tool.again}
+      {againLabel}
     </Button>
   )
 

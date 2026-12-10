@@ -15,7 +15,7 @@ export const examples = [
       date: '2026-05-11',
       secondDate: '2026-06-10',
       items: [
-        { description: 'Oak worktop, per metre', quantity: '3.5', price: '240' },
+        { description: 'Oak worktop, per meter', quantity: '3.5', price: '240' },
         { description: 'Cabinet doors', quantity: '8', price: '95' },
         { description: 'Fitting', quantity: '1', price: '600' },
       ],

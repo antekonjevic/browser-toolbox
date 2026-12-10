@@ -29,6 +29,21 @@ describe('decodeQuotedPrintable', () => {
     expect(decodeQuotedPrintable('1 =Z 2   \nx')).toBe('1 =Z 2\nx')
   })
 
+  it('drops spaces and tabs before every kind of line end, and keeps the others', () => {
+    expect(decodeQuotedPrintable('a \t\r\nb  c\t \nd \t')).toBe('a\r\nb  c\nd')
+    // A carriage return alone is no line end.
+    expect(decodeQuotedPrintable('a \rb')).toBe('a \rb')
+    // Before a soft line break the spaces belong to the text.
+    expect(decodeQuotedPrintable('a  =\nb')).toBe('a  b')
+  })
+
+  it('stays fast on a very long run of spaces', () => {
+    const start = performance.now()
+    expect(decodeQuotedPrintable(`${' '.repeat(100_000)}x`)).toHaveLength(100_001)
+    expect(decodeQuotedPrintable(`${' \t'.repeat(50_000)}=`)).toBe(`${' \t'.repeat(50_000)}=`)
+    expect(performance.now() - start).toBeLessThan(1000)
+  })
+
   it('rejects bytes that are not UTF-8', () => {
     expect(() => decodeQuotedPrintable('=FF')).toThrow(ToolError)
   })

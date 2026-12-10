@@ -1,0 +1,63 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+  min-height: 52px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+}
+
+/* A row an item is being dragged over. */
+.over {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 1px;
+}
+
+/* The tier's letter is also the button that puts the selected item there. */
+.place {
+  display: grid;
+  flex: 0 0 56px;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--mantine-radius-sm) 0 0 var(--mantine-radius-sm);
+  color: #111;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.place:disabled {
+  cursor: default;
+}
+
+.place:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
+.pool {
+  flex-basis: 88px;
+  background: var(--mantine-color-default-hover);
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+}
+
+.items {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+}

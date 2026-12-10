@@ -1,3 +1,4 @@
+import { commasFit } from '#lib/math/grouping.js'
 import { splitLines } from '#lib/text/lines.js'
 
 export const inputLabel = 'Lines'
@@ -22,10 +23,19 @@ export const options = [
   { id: 'removeEmpty', type: 'switch', label: 'Remove empty lines', default: true },
 ]
 
-/** The first number in a line ("12 apples", "$3.50", "-4"), or nothing. */
+/**
+ * The first number in a line ("12 apples", "$3.50", "-4"), or nothing. Commas
+ * that separate thousands are left out ("1,250"); a single other comma is a
+ * decimal comma ("12,50" is twelve and a half); of a list ("1,2,3") the first
+ * number counts.
+ */
 function numberIn(line) {
   const match = /-?\d[\d,]*(\.\d+)?/.exec(line)
-  return match ? Number(match[0].replace(/,/g, '')) : undefined
+  if (!match) return undefined
+  const [text] = match
+  if (commasFit(text)) return Number(text.replace(/,/g, ''))
+  const parts = text.split(',')
+  return Number(parts.length === 2 && !text.includes('.') ? parts.join('.') : parts[0])
 }
 
 export function run(input, { order, ignoreCase, removeEmpty }) {
@@ -66,6 +76,12 @@ export const examples = [
     input: '12 apples\n3.5 pears\nno number\n1,200 plums\nalso none\n-4 debts',
     options: { order: 'small' },
     output: '-4 debts\n3.5 pears\n12 apples\n1,200 plums\nalso none\nno number',
+  },
+  {
+    // A decimal comma, thousands, a list (its first number counts) and a comma after a number.
+    input: '12,50 euros\n1,250 euros\n2,3,4 are a list\n13, then more\n12,5.5 is odd\n12,49',
+    options: { order: 'small' },
+    output: '2,3,4 are a list\n12,5.5 is odd\n12,49\n12,50 euros\n13, then more\n1,250 euros',
   },
   {
     input: '$5 tea\n$12 lunch\nfree water\n$5 coffee',

@@ -11,5 +11,5 @@ export default {
     'get hashtags from text',
     'hashtag finder',
   ],
-  related: ['mention-extractor', 'social-character-counter', 'url-extractor'],
+  related: ['mention-extractor', 'url-extractor', 'thread-splitter'],
 }

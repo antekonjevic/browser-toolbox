@@ -173,6 +173,22 @@ describe('FormTool', () => {
       expect(screen.getByRole('button', { name: 'Draw again' })).toBeDisabled()
       expect(box('Output')).toHaveValue('')
     })
+
+    it('offers the button only with the settings that use randomness', async () => {
+      const draw = {
+        again: ({ shuffled }) => shuffled && 'Shuffle again',
+        fields: [{ id: 'shuffled', type: 'switch', label: 'Shuffled', default: false }],
+        build: ({ shuffled }, random) => (shuffled ? `drew ${random.int(1000000)}` : 'in order'),
+      }
+      renderWithTheme(<FormTool tool={draw} />)
+      await vi.waitFor(() => expect(box('Output')).toHaveValue('in order'))
+      expect(screen.queryByRole('button', { name: 'Shuffle again' })).toBeNull()
+      await userEvent.click(screen.getByRole('switch', { name: 'Shuffled' }))
+      await vi.waitFor(() => expect(box('Output').value).toMatch(/^drew \d+$/))
+      const first = box('Output').value
+      await userEvent.click(screen.getByRole('button', { name: 'Shuffle again' }))
+      await vi.waitFor(() => expect(box('Output')).not.toHaveValue(first))
+    })
   })
 
   describe('with its own way of showing a result', () => {

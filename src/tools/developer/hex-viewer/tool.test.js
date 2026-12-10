@@ -37,6 +37,10 @@ describe('hex viewer', () => {
     expect(() => pageOfOffset(offset, 100)).toThrow('Write the offset as a number')
   })
 
+  it('does not read a decimal comma as thousands', () => {
+    expect(() => pageOfOffset('40,96', 10_000)).toThrow('A comma can only separate thousands')
+  })
+
   it('refuses an offset past the end', () => {
     expect(() => pageOfOffset('10000', 10_000)).toThrow(
       'The file has 10,000 bytes, so its last offset is 9,999 (0x270f).',

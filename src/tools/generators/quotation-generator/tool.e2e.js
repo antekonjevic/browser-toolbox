@@ -6,7 +6,7 @@ export default async function quotationGenerator({ page, expect, expectAccessibl
   await expect(sheet.getByText('Prepared for')).toBeVisible()
   await expect(sheet.getByText('June 10, 2026')).toBeVisible()
   await expect(
-    sheet.getByRole('row', { name: 'Oak worktop, per metre 3.5 $240.00 $840.00' }),
+    sheet.getByRole('row', { name: 'Oak worktop, per meter 3.5 $240.00 $840.00' }),
   ).toBeVisible()
   await expect(sheet.getByRole('row', { name: 'Discount (5%) -$110.00' })).toBeVisible()
   await expect(sheet.getByRole('row', { name: 'Sales tax (8.25%) $172.43' })).toBeVisible()

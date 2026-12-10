@@ -1,3 +1,4 @@
+import { checkCommas } from '#lib/math/check-commas.js'
 import { eachLine } from '#lib/text/lines.js'
 import { FILETIME_EPOCH, FILETIME_MAX, fixedDecimal } from '#lib/time/filetime.js'
 import { formatMoment } from '#lib/time/timestamps.js'
@@ -22,6 +23,7 @@ export const options = [
 
 /** A FILETIME as people paste it: decimal, hex, or the two hex halves with a colon. */
 function readFiletime(line) {
+  checkCommas(line)
   const clean = line.replace(/[\s,_]/g, '')
   if (/^\d+$/.test(clean)) return BigInt(clean)
   const hex =
@@ -76,6 +78,7 @@ export const examples = [
 
 export const invalid = [
   'last Tuesday',
+  '134117568000000,5',
   '-5',
   '13411756800.5',
   '9223372036854775808',

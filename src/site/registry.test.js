@@ -3,6 +3,9 @@ import {
   buildRegistry,
   filterGroups,
   matchesQuery,
+  rankTools,
+  scoreTool,
+  scrollToShow,
   slugFromSplat,
   suggestTools,
   toolPath,
@@ -69,6 +72,7 @@ describe('matchesQuery', () => {
   it('matches everything for an empty or blank query', () => {
     expect(matchesQuery(base64, '')).toBe(true)
     expect(matchesQuery(base64, '   ')).toBe(true)
+    expect(matchesQuery(base64, ' - ')).toBe(true)
   })
 
   it('needs every word to appear in the title, slug, keywords or aliases', () => {
@@ -81,6 +85,83 @@ describe('matchesQuery', () => {
   it('ignores accents on both sides', () => {
     expect(matchesQuery(metas[4], 'creme brulee')).toBe(true)
     expect(matchesQuery(metas[4], 'crème')).toBe(true)
+  })
+
+  it('finds one or two letters only at the start of a word', () => {
+    const salary = tool('salary-to-hourly', 'Annual salary to hourly', 'text', {
+      keywords: ['email domain'],
+    })
+    expect(matchesQuery(salary, 'ai')).toBe(false)
+    expect(matchesQuery(salary, 'ur')).toBe(false)
+    expect(matchesQuery(salary, 'url')).toBe(true)
+    expect(matchesQuery(salary, 'ho')).toBe(true)
+    expect(matchesQuery(salary, 'do')).toBe(true)
+  })
+
+  it('finds the number at the end of a word', () => {
+    expect(matchesQuery(base64, '64')).toBe(true)
+    expect(matchesQuery(base64, 'base 64')).toBe(true)
+    expect(matchesQuery(base64, '6')).toBe(true)
+    expect(matchesQuery(base64, '4')).toBe(false)
+  })
+})
+
+describe('scoreTool', () => {
+  const sha = tool('sha256-hash-generator', 'SHA-256 hash generator', 'text', {
+    keywords: ['checksum', 'sha2'],
+  })
+
+  it('rates the whole title highest, then its start, then its words', () => {
+    expect(scoreTool(sha, 'sha-256 hash generator')).toBe(5)
+    expect(scoreTool(sha, 'SHA 256')).toBe(4)
+    expect(scoreTool(sha, 'sha')).toBe(4)
+    expect(scoreTool(sha, 'hash')).toBe(3)
+    expect(scoreTool(sha, 'gen sha')).toBe(3)
+  })
+
+  it('rates keywords and the slug below the title, and letters inside a word lowest', () => {
+    expect(scoreTool(sha, 'check')).toBe(2)
+    expect(scoreTool(sha, 'sha256')).toBe(2)
+    expect(scoreTool(sha, 'hash check')).toBe(2)
+    expect(scoreTool(sha, 'rat')).toBe(1)
+    expect(scoreTool(sha, 'sum')).toBe(1)
+    expect(scoreTool(sha, 'hash sum')).toBe(1)
+    expect(scoreTool(sha, 'hash md5')).toBe(0)
+  })
+
+  it('reads a tool without keywords', () => {
+    expect(scoreTool(metas[0], 'url')).toBe(4)
+    expect(scoreTool(metas[0], 'btoa')).toBe(0)
+  })
+})
+
+describe('rankTools', () => {
+  const { tools } = buildRegistry(
+    [
+      tool('env-validator', '.env validator', 'text', { keywords: ['syntax'] }),
+      tool('sales-tax-calculator', 'Sales tax calculator', 'text'),
+      tool('tax', 'Tax', 'text'),
+      tool('tax-return', 'Tax return', 'text'),
+      tool('vat-calculator', 'VAT calculator', 'text', { keywords: ['tax on sales'] }),
+    ],
+    categories,
+  )
+  const slugs = (query) => rankTools(tools, query).map((one) => one.slug)
+
+  it('puts the best fit first and leaves out what does not fit', () => {
+    expect(slugs('tax')).toEqual([
+      'tax',
+      'tax-return',
+      'sales-tax-calculator',
+      'vat-calculator',
+      'env-validator',
+    ])
+    expect(slugs('sales')).toEqual(['sales-tax-calculator', 'vat-calculator'])
+  })
+
+  it('keeps the order of the titles for equal fits and for an empty query', () => {
+    expect(slugs('calc')).toEqual(['sales-tax-calculator', 'vat-calculator'])
+    expect(slugs('')).toEqual(tools.map((one) => one.slug))
   })
 })
 
@@ -154,5 +235,20 @@ describe('suggestTools', () => {
   it('returns at most `limit` tools', () => {
     expect(suggestTools('/e', tools, 1)).toEqual([])
     expect(suggestTools('/encode/', tools, 1).map((t) => t.slug)).toEqual(['base64-encode'])
+  })
+})
+
+describe('scrollToShow', () => {
+  const box = { top: 100, bottom: 500 }
+
+  it('stays where it is when the part is in view', () => {
+    expect(scrollToShow(box, { top: 100, bottom: 130 })).toBe(0)
+    expect(scrollToShow(box, { top: 470, bottom: 500 })).toBe(0)
+  })
+
+  it('moves a part above or below the box to its middle', () => {
+    expect(scrollToShow(box, { top: 1285, bottom: 1315 })).toBe(1000)
+    expect(scrollToShow(box, { top: 485, bottom: 515 })).toBe(200)
+    expect(scrollToShow(box, { top: 85, bottom: 115 })).toBe(-200)
   })
 })

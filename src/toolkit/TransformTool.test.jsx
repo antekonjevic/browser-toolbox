@@ -4,10 +4,10 @@ import { describe, expect, it, vi } from 'vitest'
 import { renderWithTheme } from '../../tests/render.jsx'
 import * as base64Decode from '../tools/encoding/base64-decode/tool.js'
 import * as hexToRgb from '../tools/color/hex-to-rgb/tool.js'
-import * as calculator from '../tools/calculators/math-expression-calculator/tool.js'
+import * as calculator from '../tools/math/math-expression-calculator/tool.js'
 import * as base64Encode from '../tools/encoding/base64-encode/tool.js'
 import * as shuffler from '../tools/generators/list-shuffler/tool.js'
-import * as sha256 from '../tools/generators/sha256-hash-generator/tool.js'
+import * as sha256 from '../tools/hashes/sha256-hash-generator/tool.js'
 import TransformTool from './TransformTool.jsx'
 
 const box = (name) => screen.getByRole('textbox', { name })

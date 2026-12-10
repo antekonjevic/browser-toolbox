@@ -11,6 +11,11 @@ afterEach(() => {
 })
 
 describe('timestampToMs', () => {
+  it('takes commas between thousands and refuses a decimal comma', () => {
+    expect(timestampToMs('1,767,225,600')).toEqual({ ms: NEW_YEAR, unit: 'seconds' })
+    expect(() => timestampToMs('1767225600,5')).toThrow('A comma can only separate thousands')
+  })
+
   it('tells the unit from the number of digits', () => {
     expect(timestampToMs('1767225600')).toEqual({ ms: NEW_YEAR, unit: 'seconds' })
     expect(timestampToMs('1767225600000')).toEqual({ ms: NEW_YEAR, unit: 'milliseconds' })

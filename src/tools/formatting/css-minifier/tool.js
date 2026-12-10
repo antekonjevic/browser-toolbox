@@ -13,8 +13,8 @@ export const examples = [
       '.button,.link>a{color:#fff;margin:0 auto!important}@media (min-width:600px){.button{padding:4px 8px}}',
   },
   {
-    input: '/*! MIT licence */\nbody { font: 16px/1.5 "Helvetica Neue", sans-serif; }',
-    output: '/*! MIT licence */body{font:16px/1.5 "Helvetica Neue",sans-serif}',
+    input: '/*! MIT license */\nbody { font: 16px/1.5 "Helvetica Neue", sans-serif; }',
+    output: '/*! MIT license */body{font:16px/1.5 "Helvetica Neue",sans-serif}',
   },
 ]
 

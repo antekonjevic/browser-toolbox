@@ -1,6 +1,6 @@
-import { FormTool } from '#toolkit/FormTool.jsx'
+import { StatsTool } from '#toolkit/StatsTool.jsx'
 import * as tool from './tool.js'
 
 export default function SecurityHeadersGenerator() {
-  return <FormTool tool={tool} />
+  return <StatsTool tool={tool} />
 }

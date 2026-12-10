@@ -1,591 +1,591 @@
 slug,title,category,kind,status,source,notes
-base64-encode,Base64 encode,encoding,transform,planned,"Base64 encode/decode (text, plus URL-safe variant)",URL-safe variant as an option
-base64-decode,Base64 decode,encoding,transform,planned,"Base64 encode/decode (text, plus URL-safe variant)",Accepts both standard and URL-safe input
-url-encode,URL encode,encoding,transform,planned,URL encode/decode (percent-encoding),
-url-decode,URL decode,encoding,transform,planned,URL encode/decode (percent-encoding),
-html-entity-encode,HTML entity encode,encoding,transform,planned,HTML entity encode/decode,
-html-entity-decode,HTML entity decode,encoding,transform,planned,HTML entity encode/decode,
-text-to-hex,Text to hex,encoding,transform,planned,Hex ↔ text ↔ binary ↔ decimal,
-hex-to-text,Hex to text,encoding,transform,planned,Hex ↔ text ↔ binary ↔ decimal,
-text-to-binary,Text to binary,encoding,transform,planned,Hex ↔ text ↔ binary ↔ decimal,
-binary-to-text,Binary to text,encoding,transform,planned,Hex ↔ text ↔ binary ↔ decimal,
-text-to-decimal,Text to decimal,encoding,transform,parked,Hex ↔ text ↔ binary ↔ decimal,Same output as text-to-ascii; keep both for search or drop one?
-decimal-to-text,Decimal to text,encoding,transform,parked,Hex ↔ text ↔ binary ↔ decimal,Same output as ascii-to-text; keep both for search or drop one?
-hex-to-decimal,Hex to decimal,encoding,transform,planned,Hex ↔ text ↔ binary ↔ decimal,Number conversion
-decimal-to-hex,Decimal to hex,encoding,transform,planned,Hex ↔ text ↔ binary ↔ decimal,Number conversion
-hex-to-binary,Hex to binary,encoding,transform,planned,Hex ↔ text ↔ binary ↔ decimal,Number conversion
-binary-to-hex,Binary to hex,encoding,transform,planned,Hex ↔ text ↔ binary ↔ decimal,Number conversion
-binary-to-decimal,Binary to decimal,encoding,transform,planned,Hex ↔ text ↔ binary ↔ decimal,Number conversion
-decimal-to-binary,Decimal to binary,encoding,transform,planned,Hex ↔ text ↔ binary ↔ decimal,Number conversion
-octal-to-decimal,Octal to decimal,encoding,transform,planned,"Number base converter (bin/oct/dec/hex, arbitrary radix)",Octal pairs follow the every-direction rule
-decimal-to-octal,Decimal to octal,encoding,transform,planned,"Number base converter (bin/oct/dec/hex, arbitrary radix)",
-octal-to-binary,Octal to binary,encoding,transform,planned,"Number base converter (bin/oct/dec/hex, arbitrary radix)",
-binary-to-octal,Binary to octal,encoding,transform,planned,"Number base converter (bin/oct/dec/hex, arbitrary radix)",
-octal-to-hex,Octal to hex,encoding,transform,planned,"Number base converter (bin/oct/dec/hex, arbitrary radix)",
-hex-to-octal,Hex to octal,encoding,transform,planned,"Number base converter (bin/oct/dec/hex, arbitrary radix)",
-number-base-converter,Number base converter,encoding,transform,planned,"Number base converter (bin/oct/dec/hex, arbitrary radix)",Any radix 2–36 as options
-text-to-octal,Text to octal,encoding,transform,planned,Text ↔ octal,
-octal-to-text,Octal to text,encoding,transform,planned,Text ↔ octal,
-text-to-ascii,Text to ASCII codes,encoding,transform,planned,Text ↔ ASCII codes,
-ascii-to-text,ASCII codes to text,encoding,transform,planned,Text ↔ ASCII codes,
-ascii-table,ASCII table,encoding,custom,planned,ASCII table reference,Reference page
-unicode-escape,Unicode escape,encoding,transform,planned,"Unicode escape/unescape (`é`, punycode for domains)",
-unicode-unescape,Unicode unescape,encoding,transform,planned,"Unicode escape/unescape (`é`, punycode for domains)",
-punycode-encode,Punycode encode,encoding,transform,planned,"Unicode escape/unescape (`é`, punycode for domains)",For internationalised domain names
-punycode-decode,Punycode decode,encoding,transform,planned,"Unicode escape/unescape (`é`, punycode for domains)",
-jwt-decoder,JWT decoder,encoding,custom,planned,"JWT decoder (header, payload, expiry in human time)",
-rot13,ROT13,encoding,transform,planned,ROT13 / Caesar / Morse / NATO phonetic alphabet,Self-inverse: one page does both directions
-caesar-cipher-encode,Caesar cipher encode,encoding,transform,planned,ROT13 / Caesar / Morse / NATO phonetic alphabet,
-caesar-cipher-decode,Caesar cipher decode,encoding,transform,planned,ROT13 / Caesar / Morse / NATO phonetic alphabet,Known shift or brute-force all shifts
-text-to-morse,Text to Morse code,encoding,transform,planned,ROT13 / Caesar / Morse / NATO phonetic alphabet,Link to browser-morse-coder
-morse-to-text,Morse code to text,encoding,transform,planned,ROT13 / Caesar / Morse / NATO phonetic alphabet,Link to browser-morse-coder
-text-to-nato-alphabet,Text to NATO alphabet,encoding,transform,planned,ROT13 / Caesar / Morse / NATO phonetic alphabet,
-nato-alphabet-to-text,NATO alphabet to text,encoding,transform,planned,ROT13 / Caesar / Morse / NATO phonetic alphabet,
-base32-encode,Base32 encode,encoding,transform,planned,Base32 encode/decode,
-base32-decode,Base32 decode,encoding,transform,planned,Base32 encode/decode,
-image-to-base64,Image to Base64,encoding,custom,planned,Image to Base64 (data URI),File drop
-auto-decoder,Auto-detect decoder,encoding,transform,planned,"Auto-detect decoder (guesses Base64, hex, URL encoding or gzip)",
-base45-encode,Base45 encode,encoding,transform,planned,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
-base45-decode,Base45 decode,encoding,transform,planned,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
-base58-encode,Base58 encode,encoding,transform,planned,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
-base58-decode,Base58 decode,encoding,transform,planned,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
-base62-encode,Base62 encode,encoding,transform,planned,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
-base62-decode,Base62 decode,encoding,transform,planned,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
-base85-encode,Base85 encode,encoding,transform,planned,"Base45, Base58, Base62, Base85 and Base92 encode/decode",Ascii85 and Z85 as options
-base85-decode,Base85 decode,encoding,transform,planned,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
-base92-encode,Base92 encode,encoding,transform,planned,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
-base92-decode,Base92 decode,encoding,transform,planned,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
-quoted-printable-encode,Quoted-printable encode,encoding,transform,planned,Quoted-printable encode/decode,
-quoted-printable-decode,Quoted-printable decode,encoding,transform,planned,Quoted-printable encode/decode,
-gzip-compress,Gzip compress,encoding,transform,planned,Gzip / Deflate / Zlib compress and decompress (Base64 text),Native CompressionStream
-gzip-decompress,Gzip decompress,encoding,transform,planned,Gzip / Deflate / Zlib compress and decompress (Base64 text),Native DecompressionStream
-deflate-compress,Deflate compress,encoding,transform,planned,Gzip / Deflate / Zlib compress and decompress (Base64 text),Raw deflate (deflate-raw)
-deflate-decompress,Deflate decompress,encoding,transform,planned,Gzip / Deflate / Zlib compress and decompress (Base64 text),
-zlib-compress,Zlib compress,encoding,transform,planned,Gzip / Deflate / Zlib compress and decompress (Base64 text),CompressionStream 'deflate' is the zlib format
-zlib-decompress,Zlib decompress,encoding,transform,planned,Gzip / Deflate / Zlib compress and decompress (Base64 text),
-messagepack-decoder,MessagePack decoder,encoding,transform,planned,"MessagePack, CBOR, BSON and Protobuf decoders",
-cbor-decoder,CBOR decoder,encoding,transform,planned,"MessagePack, CBOR, BSON and Protobuf decoders",
-bson-decoder,BSON decoder,encoding,transform,planned,"MessagePack, CBOR, BSON and Protobuf decoders",
-protobuf-decoder,Protobuf decoder,encoding,transform,planned,"MessagePack, CBOR, BSON and Protobuf decoders",Raw wire format without a schema
-asn1-parser,ASN.1 / DER parser,encoding,custom,planned,ASN.1 / DER parser and PEM ↔ JWK converter,Tree view
-pem-to-jwk,PEM to JWK,encoding,transform,planned,ASN.1 / DER parser and PEM ↔ JWK converter,Web Crypto import/export
-jwk-to-pem,JWK to PEM,encoding,transform,planned,ASN.1 / DER parser and PEM ↔ JWK converter,
-php-serialize,PHP serialize,encoding,transform,planned,PHP serialize / unserialize,Input is JSON
-php-unserialize,PHP unserialize,encoding,transform,planned,PHP serialize / unserialize,Output is JSON
-unicode-normalizer,Unicode normalizer,encoding,transform,planned,Unicode normalise (NFC/NFD) and remove diacritics,NFC/NFD/NFKC/NFKD as options
-remove-accents,Remove accents (diacritics),encoding,transform,planned,Unicode normalise (NFC/NFD) and remove diacritics,
-utf8-validator,UTF-8 validator,encoding,transform,planned,UTF-8 validator and UTF-8 ↔ bytes,Input as hex bytes
-text-to-utf8-bytes,Text to UTF-8 bytes,encoding,transform,planned,UTF-8 validator and UTF-8 ↔ bytes,
-utf8-bytes-to-text,UTF-8 bytes to text,encoding,transform,planned,UTF-8 validator and UTF-8 ↔ bytes,
-json-formatter,JSON formatter,formatting,transform,planned,"JSON formatter, minifier and validator",
-json-minifier,JSON minifier,formatting,transform,planned,"JSON formatter, minifier and validator",
-json-validator,JSON validator,formatting,transform,planned,"JSON formatter, minifier and validator",Error with line and column
-json-to-yaml,JSON to YAML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-yaml-to-json,YAML to JSON,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-json-to-toml,JSON to TOML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-toml-to-json,TOML to JSON,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-json-to-xml,JSON to XML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-xml-to-json,XML to JSON,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-json-to-csv,JSON to CSV,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,Tabular data only
-csv-to-json,CSV to JSON,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-yaml-to-toml,YAML to TOML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-toml-to-yaml,TOML to YAML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-yaml-to-xml,YAML to XML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-xml-to-yaml,XML to YAML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-yaml-to-csv,YAML to CSV,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,Tabular data only
-csv-to-yaml,CSV to YAML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-toml-to-xml,TOML to XML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-xml-to-toml,XML to TOML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-toml-to-csv,TOML to CSV,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,Tabular data only
-csv-to-toml,CSV to TOML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,Rows as an array of tables
-xml-to-csv,XML to CSV,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,Repeated elements only
-csv-to-xml,CSV to XML,formatting,transform,planned,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
-sql-formatter,SQL formatter,formatting,transform,parked,SQL formatter,Needs a formatter library; measure size or park
-xml-formatter,XML formatter,formatting,transform,planned,XML/HTML prettifier,
-html-formatter,HTML formatter,formatting,transform,planned,XML/HTML prettifier,
-css-minifier,CSS minifier,formatting,transform,planned,CSS/JS minifier and beautifier,
-css-formatter,CSS formatter,formatting,transform,planned,CSS/JS minifier and beautifier,Keyword: beautifier
-js-minifier,JavaScript minifier,formatting,transform,parked,CSS/JS minifier and beautifier,Needs Terser (heavy); park?
-js-formatter,JavaScript formatter,formatting,transform,parked,CSS/JS minifier and beautifier,Needs js-beautify or Prettier (heavy); park?
-markdown-preview,Markdown preview,formatting,custom,planned,"Markdown preview, Markdown ↔ HTML",
-markdown-to-html,Markdown to HTML,formatting,transform,planned,"Markdown preview, Markdown ↔ HTML",
-html-to-markdown,HTML to Markdown,formatting,transform,planned,"Markdown preview, Markdown ↔ HTML",
-jsonpath-tester,JSONPath tester,formatting,custom,planned,JSON path / jq-style query tester,
-json-to-typescript,JSON to TypeScript,formatting,transform,planned,JSON to TypeScript/Go/Python types,Own generator; quicktype is too heavy
-json-to-go,JSON to Go,formatting,transform,planned,"JSON to TypeScript/Go/Python types | JSON to Go, Rust (Serde), Kotlin, Zod and Pydantic types",Listed twice in the source
-json-to-python,JSON to Python,formatting,transform,planned,JSON to TypeScript/Go/Python types,Dataclasses
-json-to-rust,JSON to Rust (Serde),formatting,transform,planned,"JSON to Go, Rust (Serde), Kotlin, Zod and Pydantic types",
-json-to-kotlin,JSON to Kotlin,formatting,transform,planned,"JSON to Go, Rust (Serde), Kotlin, Zod and Pydantic types",
-json-to-zod,JSON to Zod,formatting,transform,planned,"JSON to Go, Rust (Serde), Kotlin, Zod and Pydantic types",
-json-to-pydantic,JSON to Pydantic,formatting,transform,planned,"JSON to Go, Rust (Serde), Kotlin, Zod and Pydantic types",
-json-schema-generator,JSON Schema generator,formatting,transform,planned,JSON Schema generator,From sample JSON
-json-diff,JSON diff,formatting,custom,planned,JSON diff,
-sort-json-keys,Sort JSON keys,formatting,transform,planned,JSON sort keys,
-flatten-json,Flatten JSON,formatting,transform,planned,JSON flatten / unflatten,
-unflatten-json,Unflatten JSON,formatting,transform,planned,JSON flatten / unflatten,
-graphql-formatter,GraphQL formatter,formatting,transform,planned,GraphQL formatter and minifier,
-graphql-minifier,GraphQL minifier,formatting,transform,planned,GraphQL formatter and minifier,
-csv-delimiter-converter,CSV delimiter converter,formatting,transform,planned,CSV delimiter converter,
-csv-validator,CSV validator,formatting,transform,planned,CSV validator,
-csv-duplicate-finder,CSV duplicate row finder,formatting,transform,planned,CSV duplicate row finder,
-csv-column-splitter,CSV column splitter,formatting,transform,planned,CSV column splitter and merger,
-csv-column-merger,CSV column merger,formatting,transform,planned,CSV column splitter and merger,
-env-validator,.env validator,formatting,transform,planned,`.env` file validator and diff,
-env-diff,.env diff,formatting,custom,planned,`.env` file validator and diff,
+base64-encode,Base64 encode,encoding,transform,done,"Base64 encode/decode (text, plus URL-safe variant)",URL-safe variant as an option
+base64-decode,Base64 decode,encoding,transform,done,"Base64 encode/decode (text, plus URL-safe variant)",Accepts both standard and URL-safe input
+url-encode,URL encode,encoding,transform,done,URL encode/decode (percent-encoding),
+url-decode,URL decode,encoding,transform,done,URL encode/decode (percent-encoding),
+html-entity-encode,HTML entity encode,encoding,transform,done,HTML entity encode/decode,
+html-entity-decode,HTML entity decode,encoding,transform,done,HTML entity encode/decode,
+text-to-hex,Text to hex,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,
+hex-to-text,Hex to text,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,
+text-to-binary,Text to binary,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,
+binary-to-text,Binary to text,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,
+text-to-decimal,Text to decimal,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,
+decimal-to-text,Decimal to text,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,
+hex-to-decimal,Hex to decimal,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,Number conversion
+decimal-to-hex,Decimal to hex,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,Number conversion
+hex-to-binary,Hex to binary,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,Number conversion
+binary-to-hex,Binary to hex,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,Number conversion
+binary-to-decimal,Binary to decimal,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,Number conversion
+decimal-to-binary,Decimal to binary,encoding,transform,done,Hex ↔ text ↔ binary ↔ decimal,Number conversion
+octal-to-decimal,Octal to decimal,encoding,transform,done,"Number base converter (bin/oct/dec/hex, arbitrary radix)",Octal pairs follow the every-direction rule
+decimal-to-octal,Decimal to octal,encoding,transform,done,"Number base converter (bin/oct/dec/hex, arbitrary radix)",
+octal-to-binary,Octal to binary,encoding,transform,done,"Number base converter (bin/oct/dec/hex, arbitrary radix)",
+binary-to-octal,Binary to octal,encoding,transform,done,"Number base converter (bin/oct/dec/hex, arbitrary radix)",
+octal-to-hex,Octal to hex,encoding,transform,done,"Number base converter (bin/oct/dec/hex, arbitrary radix)",
+hex-to-octal,Hex to octal,encoding,transform,done,"Number base converter (bin/oct/dec/hex, arbitrary radix)",
+number-base-converter,Number base converter,encoding,transform,done,"Number base converter (bin/oct/dec/hex, arbitrary radix)",Any radix 2–36 as options
+text-to-octal,Text to octal,encoding,transform,done,Text ↔ octal,
+octal-to-text,Octal to text,encoding,transform,done,Text ↔ octal,
+text-to-ascii,Text to ASCII codes,encoding,transform,done,Text ↔ ASCII codes,
+ascii-to-text,ASCII codes to text,encoding,transform,done,Text ↔ ASCII codes,
+ascii-table,ASCII code chart,encoding,custom,done,ASCII table reference,Reference page
+unicode-escape,Unicode escape,encoding,transform,done,"Unicode escape/unescape (`é`, punycode for domains)",
+unicode-unescape,Unicode unescape,encoding,transform,done,"Unicode escape/unescape (`é`, punycode for domains)",
+punycode-encode,Punycode encode,encoding,transform,done,"Unicode escape/unescape (`é`, punycode for domains)",For internationalised domain names
+punycode-decode,Punycode decode,encoding,transform,done,"Unicode escape/unescape (`é`, punycode for domains)",
+jwt-decoder,JWT decoder,developer,custom,done,"JWT decoder (header, payload, expiry in human time)",
+rot13,ROT13,encoding,transform,done,ROT13 / Caesar / Morse / NATO phonetic alphabet,Self-inverse: one page does both directions
+caesar-cipher-encode,Caesar cipher encode,encoding,transform,done,ROT13 / Caesar / Morse / NATO phonetic alphabet,
+caesar-cipher-decode,Caesar cipher decode,encoding,transform,done,ROT13 / Caesar / Morse / NATO phonetic alphabet,Known shift or brute-force all shifts
+text-to-morse,Text to Morse code,encoding,transform,done,ROT13 / Caesar / Morse / NATO phonetic alphabet,Link to browser-morse-coder
+morse-to-text,Morse code to text,encoding,transform,done,ROT13 / Caesar / Morse / NATO phonetic alphabet,Link to browser-morse-coder
+text-to-nato-alphabet,Text to NATO alphabet,encoding,transform,done,ROT13 / Caesar / Morse / NATO phonetic alphabet,
+nato-alphabet-to-text,NATO alphabet to text,encoding,transform,done,ROT13 / Caesar / Morse / NATO phonetic alphabet,
+base32-encode,Base32 encode,encoding,transform,done,Base32 encode/decode,
+base32-decode,Base32 decode,encoding,transform,done,Base32 encode/decode,
+image-to-base64,Image to Base64,encoding,custom,done,Image to Base64 (data URI),File drop
+auto-decoder,Auto-detect decoder,encoding,transform,done,"Auto-detect decoder (guesses Base64, hex, URL encoding or gzip)",
+base45-encode,Base45 encode,encoding,transform,done,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
+base45-decode,Base45 decode,encoding,transform,done,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
+base58-encode,Base58 encode,encoding,transform,done,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
+base58-decode,Base58 decode,encoding,transform,done,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
+base62-encode,Base62 encode,encoding,transform,done,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
+base62-decode,Base62 decode,encoding,transform,done,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
+base85-encode,Base85 encode,encoding,transform,done,"Base45, Base58, Base62, Base85 and Base92 encode/decode",Ascii85 and Z85 as options
+base85-decode,Base85 decode,encoding,transform,done,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
+base92-encode,Base92 encode,encoding,transform,done,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
+base92-decode,Base92 decode,encoding,transform,done,"Base45, Base58, Base62, Base85 and Base92 encode/decode",
+quoted-printable-encode,Quoted-printable encode,encoding,transform,done,Quoted-printable encode/decode,
+quoted-printable-decode,Quoted-printable decode,encoding,transform,done,Quoted-printable encode/decode,
+gzip-compress,Gzip compress,encoding,transform,done,Gzip / Deflate / Zlib compress and decompress (Base64 text),Native CompressionStream
+gzip-decompress,Gzip decompress,encoding,transform,done,Gzip / Deflate / Zlib compress and decompress (Base64 text),Native DecompressionStream
+deflate-compress,Deflate compress,encoding,transform,done,Gzip / Deflate / Zlib compress and decompress (Base64 text),Raw deflate (deflate-raw)
+deflate-decompress,Deflate decompress,encoding,transform,done,Gzip / Deflate / Zlib compress and decompress (Base64 text),
+zlib-compress,Zlib compress,encoding,transform,done,Gzip / Deflate / Zlib compress and decompress (Base64 text),CompressionStream 'deflate' is the zlib format
+zlib-decompress,Zlib decompress,encoding,transform,done,Gzip / Deflate / Zlib compress and decompress (Base64 text),
+messagepack-decoder,MessagePack decoder,encoding,transform,done,"MessagePack, CBOR, BSON and Protobuf decoders",
+cbor-decoder,CBOR decoder,encoding,transform,done,"MessagePack, CBOR, BSON and Protobuf decoders",
+bson-decoder,BSON decoder,encoding,transform,done,"MessagePack, CBOR, BSON and Protobuf decoders",
+protobuf-decoder,Protobuf decoder,encoding,transform,done,"MessagePack, CBOR, BSON and Protobuf decoders",Raw wire format without a schema
+asn1-parser,ASN.1 / DER parser,security,custom,done,ASN.1 / DER parser and PEM ↔ JWK converter,Tree view
+pem-to-jwk,PEM to JWK,security,transform,done,ASN.1 / DER parser and PEM ↔ JWK converter,Web Crypto import/export
+jwk-to-pem,JWK to PEM,security,transform,done,ASN.1 / DER parser and PEM ↔ JWK converter,
+php-serialize,PHP serialize,encoding,transform,done,PHP serialize / unserialize,Input is JSON
+php-unserialize,PHP unserialize,encoding,transform,done,PHP serialize / unserialize,Output is JSON
+unicode-normalizer,Unicode normalizer,encoding,transform,done,Unicode normalise (NFC/NFD) and remove diacritics,NFC/NFD/NFKC/NFKD as options
+remove-accents,Remove accents (diacritics),encoding,transform,done,Unicode normalise (NFC/NFD) and remove diacritics,
+utf8-validator,UTF-8 validator,encoding,transform,done,UTF-8 validator and UTF-8 ↔ bytes,Input as hex bytes
+text-to-utf8-bytes,Text to UTF-8 bytes,encoding,transform,done,UTF-8 validator and UTF-8 ↔ bytes,
+utf8-bytes-to-text,UTF-8 bytes to text,encoding,transform,done,UTF-8 validator and UTF-8 ↔ bytes,
+json-formatter,JSON formatter,formatting,transform,done,"JSON formatter, minifier and validator",
+json-minifier,JSON minifier,formatting,transform,done,"JSON formatter, minifier and validator",
+json-validator,JSON validator,formatting,transform,done,"JSON formatter, minifier and validator",Error with line and column
+json-to-yaml,JSON to YAML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+yaml-to-json,YAML to JSON,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+json-to-toml,JSON to TOML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+toml-to-json,TOML to JSON,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+json-to-xml,JSON to XML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+xml-to-json,XML to JSON,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+json-to-csv,JSON to CSV,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,Tabular data only
+csv-to-json,CSV to JSON,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+yaml-to-toml,YAML to TOML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+toml-to-yaml,TOML to YAML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+yaml-to-xml,YAML to XML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+xml-to-yaml,XML to YAML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+yaml-to-csv,YAML to CSV,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,Tabular data only
+csv-to-yaml,CSV to YAML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+toml-to-xml,TOML to XML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+xml-to-toml,XML to TOML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+toml-to-csv,TOML to CSV,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,Tabular data only
+csv-to-toml,CSV to TOML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,Rows as an array of tables
+xml-to-csv,XML to CSV,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,Repeated elements only
+csv-to-xml,CSV to XML,formatting,transform,done,JSON ↔ YAML ↔ TOML ↔ XML ↔ CSV converters,
+sql-formatter,SQL formatter,formatting,transform,parked,SQL formatter,"Needs a formatter library, not yet measured against the size limit"
+xml-formatter,XML formatter,formatting,transform,done,XML/HTML prettifier,
+html-formatter,HTML formatter,formatting,transform,done,XML/HTML prettifier,
+css-minifier,CSS minifier,formatting,transform,done,CSS/JS minifier and beautifier,
+css-formatter,CSS formatter,formatting,transform,done,CSS/JS minifier and beautifier,Keyword: beautifier
+js-minifier,JavaScript minifier,formatting,transform,parked,CSS/JS minifier and beautifier,"Needs Terser, which is too heavy for one tool page"
+js-formatter,JavaScript formatter,formatting,transform,parked,CSS/JS minifier and beautifier,"Needs js-beautify or Prettier, which are too heavy for one tool page"
+markdown-preview,Markdown preview,formatting,custom,done,"Markdown preview, Markdown ↔ HTML",
+markdown-to-html,Markdown to HTML,formatting,transform,done,"Markdown preview, Markdown ↔ HTML",
+html-to-markdown,HTML to Markdown,formatting,transform,done,"Markdown preview, Markdown ↔ HTML",
+jsonpath-tester,JSONPath tester,formatting,custom,done,JSON path / jq-style query tester,
+json-to-typescript,JSON to TypeScript,code,transform,done,JSON to TypeScript/Go/Python types,Own generator; quicktype is too heavy
+json-to-go,JSON to Go,code,transform,done,"JSON to TypeScript/Go/Python types | JSON to Go, Rust (Serde), Kotlin, Zod and Pydantic types",Listed twice in the source
+json-to-python,JSON to Python,code,transform,done,JSON to TypeScript/Go/Python types,Dataclasses
+json-to-rust,JSON to Rust (Serde),code,transform,done,"JSON to Go, Rust (Serde), Kotlin, Zod and Pydantic types",
+json-to-kotlin,JSON to Kotlin,code,transform,done,"JSON to Go, Rust (Serde), Kotlin, Zod and Pydantic types",
+json-to-zod,JSON to Zod,code,transform,done,"JSON to Go, Rust (Serde), Kotlin, Zod and Pydantic types",
+json-to-pydantic,JSON to Pydantic,code,transform,done,"JSON to Go, Rust (Serde), Kotlin, Zod and Pydantic types",
+json-schema-generator,JSON Schema generator,formatting,transform,done,JSON Schema generator,From sample JSON
+json-diff,JSON diff,formatting,custom,done,JSON diff,
+sort-json-keys,Sort JSON keys,formatting,transform,done,JSON sort keys,
+flatten-json,Flatten JSON,formatting,transform,done,JSON flatten / unflatten,
+unflatten-json,Unflatten JSON,formatting,transform,done,JSON flatten / unflatten,
+graphql-formatter,GraphQL formatter,formatting,transform,done,GraphQL formatter and minifier,
+graphql-minifier,GraphQL minifier,formatting,transform,done,GraphQL formatter and minifier,
+csv-delimiter-converter,CSV delimiter converter,formatting,transform,done,CSV delimiter converter,
+csv-validator,CSV validator,formatting,transform,done,CSV validator,
+csv-duplicate-finder,CSV duplicate row finder,formatting,transform,done,CSV duplicate row finder,
+csv-column-splitter,CSV column splitter,formatting,transform,done,CSV column splitter and merger,
+csv-column-merger,CSV column merger,formatting,transform,done,CSV column splitter and merger,
+env-validator,.env validator,formatting,transform,done,`.env` file validator and diff,
+env-diff,.env diff,formatting,custom,done,`.env` file validator and diff,
 jq-playground,jq playground,formatting,custom,parked,jq playground,Needs jq WebAssembly (heavy)
-html-table-to-json,HTML table to JSON,formatting,transform,planned,"HTML table to JSON / CSV, and HTML to plain text",
-html-table-to-csv,HTML table to CSV,formatting,transform,planned,"HTML table to JSON / CSV, and HTML to plain text",
-html-to-text,HTML to plain text,formatting,transform,planned,"HTML table to JSON / CSV, and HTML to plain text",Keeps structure; strip-html only removes tags
-html-to-jsx,HTML to JSX,code,transform,planned,HTML to JSX,
-css-to-js,CSS to JS object,code,transform,planned,"CSS to JS object, CSS to Tailwind and CSS to SCSS",
-css-to-tailwind,CSS to Tailwind,code,transform,planned,"CSS to JS object, CSS to Tailwind and CSS to SCSS",
-css-to-scss,CSS to SCSS,code,transform,planned,"CSS to JS object, CSS to Tailwind and CSS to SCSS",Nests selectors
-typescript-to-javascript,TypeScript to JavaScript,code,transform,parked,TypeScript to JavaScript (strip types),TypeScript compiler is MBs; Sucrase is about 200 KB; park?
-json-schema-to-typescript,JSON Schema to TypeScript,code,transform,planned,"JSON Schema to TypeScript, Zod or OpenAPI",Own implementation; the npm package pulls in Prettier
-json-schema-to-zod,JSON Schema to Zod,code,transform,planned,"JSON Schema to TypeScript, Zod or OpenAPI",
-json-schema-to-openapi,JSON Schema to OpenAPI,code,transform,planned,"JSON Schema to TypeScript, Zod or OpenAPI",
-graphql-to-typescript,GraphQL schema to TypeScript,code,transform,planned,GraphQL schema to TypeScript,
-sql-to-prisma,SQL to Prisma schema,code,transform,planned,SQL `CREATE TABLE` to Prisma / Drizzle schema,Own DDL parser
-sql-to-drizzle,SQL to Drizzle schema,code,transform,planned,SQL `CREATE TABLE` to Prisma / Drizzle schema,
-json-to-mongoose-schema,JSON to Mongoose schema,code,transform,planned,JSON to Mongoose / MySQL schema,
-json-to-mysql-schema,JSON to MySQL schema,code,transform,planned,JSON to Mongoose / MySQL schema,
-tailwind-v3-to-v4,Tailwind v3 to v4 theme,code,transform,planned,Tailwind v3 ↔ v4 theme converter,
-tailwind-v4-to-v3,Tailwind v4 to v3 theme,code,transform,planned,Tailwind v3 ↔ v4 theme converter,
-docker-run-to-compose,Docker run to Compose,code,transform,planned,Docker run ↔ Docker Compose,
-compose-to-docker-run,Compose to docker run,code,transform,planned,Docker run ↔ Docker Compose,
-uuid-generator,UUID generator,generators,generate,planned,UUID / ULID / NanoID generator,v4 and v7 as options
-ulid-generator,ULID generator,generators,generate,planned,UUID / ULID / NanoID generator,
-nanoid-generator,NanoID generator,generators,generate,planned,UUID / ULID / NanoID generator,
-password-generator,Password generator,generators,generate,planned,Password and passphrase generator,
-passphrase-generator,Passphrase generator,generators,generate,planned,Password and passphrase generator,Needs a word list (EFF list is about 60 KB)
-md5-hash-generator,MD5 hash generator,generators,transform,planned,"Hash generator (MD5, SHA-1, SHA-256, SHA-512, CRC32)",
-sha1-hash-generator,SHA-1 hash generator,generators,transform,planned,"Hash generator (MD5, SHA-1, SHA-256, SHA-512, CRC32)",
-sha256-hash-generator,SHA-256 hash generator,generators,transform,planned,"Hash generator (MD5, SHA-1, SHA-256, SHA-512, CRC32)",
-sha512-hash-generator,SHA-512 hash generator,generators,transform,planned,"Hash generator (MD5, SHA-1, SHA-256, SHA-512, CRC32)",
-crc32-calculator,CRC32 calculator,generators,transform,planned,"Hash generator (MD5, SHA-1, SHA-256, SHA-512, CRC32) | SHA-3, BLAKE3, CRC32 and Adler-32 hashes",Listed twice in the source
-hmac-generator,HMAC generator,generators,transform,planned,HMAC generator,
-bcrypt-generator,Bcrypt hash generator,generators,transform,planned,Bcrypt hash and verify,
-bcrypt-checker,Bcrypt checker,generators,custom,planned,Bcrypt hash and verify,
-lorem-ipsum-generator,Lorem ipsum generator,generators,generate,planned,Lorem ipsum / placeholder text,
-random-number-generator,Random number generator,generators,generate,planned,"Random number, dice, coin flip, list shuffler, random picker",
-dice-roller,Dice roller,generators,custom,planned,"Random number, dice, coin flip, list shuffler, random picker",
-coin-flip,Coin flip,generators,custom,planned,"Random number, dice, coin flip, list shuffler, random picker",
-list-shuffler,List shuffler,generators,transform,planned,"Random number, dice, coin flip, list shuffler, random picker",
-random-picker,Random picker,generators,transform,planned,"Random number, dice, coin flip, list shuffler, random picker",
+html-table-to-json,HTML table to JSON,formatting,transform,done,"HTML table to JSON / CSV, and HTML to plain text",
+html-table-to-csv,HTML table to CSV,formatting,transform,done,"HTML table to JSON / CSV, and HTML to plain text",
+html-to-text,HTML to plain text,formatting,transform,done,"HTML table to JSON / CSV, and HTML to plain text",Keeps structure; strip-html only removes tags
+html-to-jsx,HTML to JSX,code,transform,done,HTML to JSX,
+css-to-js,CSS to JS object,code,transform,done,"CSS to JS object, CSS to Tailwind and CSS to SCSS",
+css-to-tailwind,CSS to Tailwind,code,transform,done,"CSS to JS object, CSS to Tailwind and CSS to SCSS",
+css-to-scss,CSS to SCSS,code,transform,done,"CSS to JS object, CSS to Tailwind and CSS to SCSS",Nests selectors
+typescript-to-javascript,TypeScript to JavaScript,code,transform,parked,TypeScript to JavaScript (strip types),"Needs a compiler: TypeScript itself is several MB, Sucrase about 200 KB"
+json-schema-to-typescript,JSON Schema to TypeScript,code,transform,done,"JSON Schema to TypeScript, Zod or OpenAPI",Own implementation; the npm package pulls in Prettier
+json-schema-to-zod,JSON Schema to Zod,code,transform,done,"JSON Schema to TypeScript, Zod or OpenAPI",
+json-schema-to-openapi,JSON Schema to OpenAPI,code,transform,done,"JSON Schema to TypeScript, Zod or OpenAPI",
+graphql-to-typescript,GraphQL schema to TypeScript,code,transform,done,GraphQL schema to TypeScript,
+sql-to-prisma,SQL to Prisma schema,code,transform,done,SQL `CREATE TABLE` to Prisma / Drizzle schema,Own DDL parser
+sql-to-drizzle,SQL to Drizzle schema,code,transform,done,SQL `CREATE TABLE` to Prisma / Drizzle schema,
+json-to-mongoose-schema,JSON to Mongoose schema,code,transform,done,JSON to Mongoose / MySQL schema,
+json-to-mysql-schema,JSON to MySQL schema,code,transform,done,JSON to Mongoose / MySQL schema,
+tailwind-v3-to-v4,Tailwind v3 to v4 theme,code,transform,done,Tailwind v3 ↔ v4 theme converter,
+tailwind-v4-to-v3,Tailwind v4 to v3 theme,code,transform,done,Tailwind v3 ↔ v4 theme converter,
+docker-run-to-compose,Docker run to Compose,code,transform,done,Docker run ↔ Docker Compose,
+compose-to-docker-run,Compose to docker run,code,transform,done,Docker run ↔ Docker Compose,
+uuid-generator,UUID generator,generators,generate,done,UUID / ULID / NanoID generator,v4 and v7 as options
+ulid-generator,ULID generator,generators,generate,done,UUID / ULID / NanoID generator,
+nanoid-generator,NanoID generator,generators,generate,done,UUID / ULID / NanoID generator,
+password-generator,Password generator,security,generate,done,Password and passphrase generator,
+passphrase-generator,Passphrase generator,security,generate,done,Password and passphrase generator,Needs a word list (EFF list is about 60 KB)
+md5-hash-generator,MD5 hash generator,hashes,transform,done,"Hash generator (MD5, SHA-1, SHA-256, SHA-512, CRC32)",
+sha1-hash-generator,SHA-1 hash generator,hashes,transform,done,"Hash generator (MD5, SHA-1, SHA-256, SHA-512, CRC32)",
+sha256-hash-generator,SHA-256 hash generator,hashes,transform,done,"Hash generator (MD5, SHA-1, SHA-256, SHA-512, CRC32)",
+sha512-hash-generator,SHA-512 hash generator,hashes,transform,done,"Hash generator (MD5, SHA-1, SHA-256, SHA-512, CRC32)",
+crc32-calculator,CRC32 calculator,hashes,transform,done,"Hash generator (MD5, SHA-1, SHA-256, SHA-512, CRC32) | SHA-3, BLAKE3, CRC32 and Adler-32 hashes",Listed twice in the source
+hmac-generator,HMAC generator,hashes,transform,done,HMAC generator,
+bcrypt-generator,Bcrypt hash generator,hashes,transform,done,Bcrypt hash and verify,
+bcrypt-checker,Bcrypt checker,hashes,custom,done,Bcrypt hash and verify,
+lorem-ipsum-generator,Lorem ipsum generator,generators,generate,done,Lorem ipsum / placeholder text,
+random-number-generator,Random number generator,generators,generate,done,"Random number, dice, coin flip, list shuffler, random picker",
+dice-roller,Dice roller,fun,custom,done,"Random number, dice, coin flip, list shuffler, random picker",
+coin-flip,Coin flip,fun,custom,done,"Random number, dice, coin flip, list shuffler, random picker",
+list-shuffler,List shuffler,generators,transform,done,"Random number, dice, coin flip, list shuffler, random picker",
+random-picker,Random picker,fun,transform,done,"Random number, dice, coin flip, list shuffler, random picker",
 qr-code-generator,QR code generator,generators,custom,dropped,QR code generator (and reader from pasted image),Covered by browser-qr-code-generator
-qr-code-reader,QR code reader,generators,custom,planned,QR code generator (and reader from pasted image),"Pasted or dropped image; needs a decoding library, so check it against the size limit"
-barcode-generator,Barcode generator,generators,custom,planned,Barcode generator,Code 128 and Code 39
-mock-data-generator,Mock data generator,generators,custom,planned,"Mock data generator (names, emails, addresses as JSON/CSV)",
-gitignore-generator,.gitignore generator,generators,custom,planned,"`.gitignore`, `robots.txt`, meta tag, Open Graph snippet generators",
-robots-txt-generator,robots.txt generator,generators,custom,planned,"`.gitignore`, `robots.txt`, meta tag, Open Graph snippet generators",
-meta-tag-generator,Meta tag generator,generators,custom,planned,"`.gitignore`, `robots.txt`, meta tag, Open Graph snippet generators",
-open-graph-generator,Open Graph tag generator,generators,custom,planned,"`.gitignore`, `robots.txt`, meta tag, Open Graph snippet generators",
-random-string-generator,Random string generator,generators,generate,planned,Random string generator,
-secret-key-generator,Secret key generator,generators,generate,planned,Secret key generator,
-random-hex-generator,Random hex generator,generators,generate,planned,Random hex generator,
-pin-generator,PIN generator,generators,generate,planned,PIN generator,
+qr-code-reader,QR code reader,encoding,custom,done,QR code generator (and reader from pasted image),"Pasted or dropped image; needs a decoding library, so check it against the size limit"
+barcode-generator,Barcode generator,generators,custom,done,Barcode generator,Code 128 and Code 39
+mock-data-generator,Mock data generator,generators,custom,done,"Mock data generator (names, emails, addresses as JSON/CSV)",
+gitignore-generator,.gitignore generator,generators,custom,done,"`.gitignore`, `robots.txt`, meta tag, Open Graph snippet generators",
+robots-txt-generator,robots.txt generator,web,custom,done,"`.gitignore`, `robots.txt`, meta tag, Open Graph snippet generators",
+meta-tag-generator,Meta tag generator,web,custom,done,"`.gitignore`, `robots.txt`, meta tag, Open Graph snippet generators",
+open-graph-generator,Open Graph tag generator,web,custom,done,"`.gitignore`, `robots.txt`, meta tag, Open Graph snippet generators",
+random-string-generator,Random string generator,generators,generate,done,Random string generator,
+secret-key-generator,Secret key generator,security,generate,done,Secret key generator,
+random-hex-generator,Random hex generator,generators,generate,done,Random hex generator,
+pin-generator,PIN generator,security,generate,done,PIN generator,
 wifi-qr-code-generator,Wi-Fi QR code generator,generators,custom,dropped,Wi-Fi QR code,Covered by browser-qr-code-generator
 vcard-qr-code-generator,vCard QR code generator,generators,custom,dropped,Contact QR code (vCard),Covered by browser-qr-code-generator
-ean13-barcode-generator,EAN-13 barcode generator,generators,custom,planned,EAN-13 and UPC-A barcodes,
-upc-barcode-generator,UPC-A barcode generator,generators,custom,planned,EAN-13 and UPC-A barcodes,
-schema-markup-generator,Schema.org JSON-LD generator,generators,custom,planned,Schema.org JSON-LD generator,Keyword: json-ld
-utm-builder,UTM link builder,generators,custom,planned,UTM link builder,
-conventional-commit-builder,Conventional commit builder,generators,custom,planned,Conventional commit builder,
-git-branch-name-generator,Git branch name generator,generators,transform,planned,Git branch name generator,
-letter-favicon-generator,Letter favicon generator,generators,custom,planned,Letter / emoji favicon generator,
-emoji-favicon-generator,Emoji favicon generator,generators,custom,planned,Letter / emoji favicon generator,
-placeholder-image-generator,Placeholder image generator,generators,custom,planned,Placeholder image generator,
-invoice-generator,Invoice generator,generators,custom,planned,"Invoice, quote and purchase order generators (print to PDF from an HTML form)",Print to PDF
-quotation-generator,Quotation generator,generators,custom,planned,"Invoice, quote and purchase order generators (print to PDF from an HTML form)","Not quote-generator, which people search for sayings"
-purchase-order-generator,Purchase order generator,generators,custom,planned,"Invoice, quote and purchase order generators (print to PDF from an HTML form)",
-spf-record-generator,SPF record generator,generators,custom,planned,"SPF / DKIM / DMARC record builder (generates records, no lookups)",
-dkim-record-generator,DKIM record generator,generators,custom,planned,"SPF / DKIM / DMARC record builder (generates records, no lookups)",Generates the key pair with Web Crypto
-dmarc-record-generator,DMARC record generator,generators,custom,planned,"SPF / DKIM / DMARC record builder (generates records, no lookups)",
-basic-auth-generator,Basic Auth header generator,generators,custom,planned,Basic Auth header generator,
-pkce-generator,OAuth PKCE generator,generators,generate,planned,OAuth PKCE verifier and challenge generator,
-whatsapp-link-generator,WhatsApp link generator,generators,custom,planned,WhatsApp click-to-chat link generator,
-email-signature-generator,Email signature generator,generators,custom,planned,HTML email signature generator,
-apa-citation-generator,APA citation generator,generators,custom,planned,"Citation generator (APA, MLA, Chicago)",Manual fields; no lookups
-mla-citation-generator,MLA citation generator,generators,custom,planned,"Citation generator (APA, MLA, Chicago)",
-chicago-citation-generator,Chicago citation generator,generators,custom,planned,"Citation generator (APA, MLA, Chicago)",
-graph-paper-generator,Graph paper generator,generators,custom,planned,Graph paper and printable calendar generator,Print
-printable-calendar,Printable calendar,generators,custom,planned,Graph paper and printable calendar generator,Print
-arithmetic-sequence-generator,Arithmetic sequence generator,generators,generate,planned,Number sequence generator (arithmetic and geometric),
-geometric-sequence-generator,Geometric sequence generator,generators,generate,planned,Number sequence generator (arithmetic and geometric),
-random-ip-generator,Random IP address generator,generators,generate,planned,"Random IP, MAC and team generators",
-team-generator,Random team generator,generators,transform,planned,"Random IP, MAC and team generators",Random MAC is mac-address-generator
-discord-timestamp-generator,Discord timestamp generator,generators,custom,planned,Discord timestamp generator,
+ean13-barcode-generator,EAN-13 barcode generator,generators,custom,done,EAN-13 and UPC-A barcodes,
+upc-barcode-generator,UPC-A barcode generator,generators,custom,done,EAN-13 and UPC-A barcodes,
+schema-markup-generator,Schema.org JSON-LD generator,web,custom,done,Schema.org JSON-LD generator,Keyword: json-ld
+utm-builder,UTM link builder,web,custom,done,UTM link builder,
+conventional-commit-builder,Conventional commit builder,generators,custom,done,Conventional commit builder,
+git-branch-name-generator,Git branch name generator,generators,transform,done,Git branch name generator,
+letter-favicon-generator,Letter favicon generator,generators,custom,done,Letter / emoji favicon generator,
+emoji-favicon-generator,Emoji favicon generator,generators,custom,done,Letter / emoji favicon generator,
+placeholder-image-generator,Placeholder image generator,generators,custom,done,Placeholder image generator,
+invoice-generator,Invoice generator,generators,custom,done,"Invoice, quote and purchase order generators (print to PDF from an HTML form)",Print to PDF
+quotation-generator,Quotation generator,generators,custom,done,"Invoice, quote and purchase order generators (print to PDF from an HTML form)","Not quote-generator, which people search for sayings"
+purchase-order-generator,Purchase order generator,generators,custom,done,"Invoice, quote and purchase order generators (print to PDF from an HTML form)",
+spf-record-generator,SPF record generator,generators,custom,done,"SPF / DKIM / DMARC record builder (generates records, no lookups)",
+dkim-record-generator,DKIM record generator,generators,custom,done,"SPF / DKIM / DMARC record builder (generates records, no lookups)",Generates the key pair with Web Crypto
+dmarc-record-generator,DMARC record generator,generators,custom,done,"SPF / DKIM / DMARC record builder (generates records, no lookups)",
+basic-auth-generator,Basic Auth header generator,generators,custom,done,Basic Auth header generator,
+pkce-generator,OAuth PKCE generator,security,generate,done,OAuth PKCE verifier and challenge generator,
+whatsapp-link-generator,WhatsApp link generator,generators,custom,done,WhatsApp click-to-chat link generator,
+email-signature-generator,Email signature generator,generators,custom,done,HTML email signature generator,
+apa-citation-generator,APA citation generator,generators,custom,done,"Citation generator (APA, MLA, Chicago)",Manual fields; no lookups
+mla-citation-generator,MLA citation generator,generators,custom,done,"Citation generator (APA, MLA, Chicago)",
+chicago-citation-generator,Chicago citation generator,generators,custom,done,"Citation generator (APA, MLA, Chicago)",
+graph-paper-generator,Graph paper generator,generators,custom,done,Graph paper and printable calendar generator,Print
+printable-calendar,Printable calendar,generators,custom,done,Graph paper and printable calendar generator,Print
+arithmetic-sequence-generator,Arithmetic sequence generator,generators,generate,done,Number sequence generator (arithmetic and geometric),
+geometric-sequence-generator,Geometric sequence generator,generators,generate,done,Number sequence generator (arithmetic and geometric),
+random-ip-generator,Random IP address generator,generators,generate,done,"Random IP, MAC and team generators",
+team-generator,Random team generator,fun,transform,done,"Random IP, MAC and team generators",Random MAC is mac-address-generator
+discord-timestamp-generator,Discord timestamp generator,time,custom,done,Discord timestamp generator,
 code-to-image,Code to image,generators,custom,parked,Code to image (code screenshots),Heavy (syntax highlighting plus rendering)
-word-counter,Word counter,text,custom,planned,"Word, character, line and reading-time counter",Live stats
-character-counter,Character counter,text,custom,planned,"Word, character, line and reading-time counter",
-line-counter,Line counter,text,custom,planned,"Word, character, line and reading-time counter",
-reading-time-calculator,Reading time calculator,text,custom,planned,"Word, character, line and reading-time counter",
-camel-case-converter,camelCase converter,text,transform,planned,"Case converter (camel, snake, kebab, title, sentence)",
-snake-case-converter,snake_case converter,text,transform,planned,"Case converter (camel, snake, kebab, title, sentence)",
-kebab-case-converter,kebab-case converter,text,transform,planned,"Case converter (camel, snake, kebab, title, sentence)",
-title-case-converter,Title case converter,text,transform,planned,"Case converter (camel, snake, kebab, title, sentence)",
-sentence-case-converter,Sentence case converter,text,transform,planned,"Case converter (camel, snake, kebab, title, sentence)",
-diff-checker,Diff checker,text,custom,planned,Diff checker (two text blocks side by side),Shared two-pane diff component
-sort-lines,Sort lines,text,transform,planned,"Sort lines, dedupe lines, reverse, trim whitespace",
-remove-duplicate-lines,Remove duplicate lines,text,transform,planned,"Sort lines, dedupe lines, reverse, trim whitespace",
-reverse-lines,Reverse lines,text,transform,planned,"Sort lines, dedupe lines, reverse, trim whitespace",
-reverse-text,Reverse text,text,transform,planned,"Sort lines, dedupe lines, reverse, trim whitespace",Characters instead of lines; frequent search
-trim-whitespace,Trim whitespace,text,transform,planned,"Sort lines, dedupe lines, reverse, trim whitespace",
-find-and-replace,Find and replace,text,custom,planned,Find and replace with regex,
-slug-generator,Slug generator,text,transform,planned,Slug generator,
-remove-line-breaks,Remove line breaks,text,transform,planned,Remove line breaks / add line numbers / wrap text at N columns,
-add-line-numbers,Add line numbers,text,transform,planned,Remove line breaks / add line numbers / wrap text at N columns,
-wrap-text,Wrap text,text,transform,planned,Remove line breaks / add line numbers / wrap text at N columns,Column width as option
-email-extractor,Email extractor,text,transform,planned,"Extract emails, URLs or numbers from a text blob",
-url-extractor,URL extractor,text,transform,planned,"Extract emails, URLs or numbers from a text blob",
-number-extractor,Number extractor,text,transform,planned,"Extract emails, URLs or numbers from a text blob",
-invisible-character-remover,Invisible character remover,text,transform,planned,Invisible character and smart-quote cleaner,
-smart-quote-cleaner,Smart quote cleaner,text,transform,planned,Invisible character and smart-quote cleaner,
-comma-separated-to-list,Comma-separated to list,text,transform,planned,Text to list / list to comma-separated (and back),Delimiter as option (covers text to list)
-list-to-comma-separated,List to comma-separated,text,transform,planned,Text to list / list to comma-separated (and back),
-whitespace-visualizer,Whitespace visualizer,text,custom,planned,Whitespace visualizer,
-markdown-toc-generator,Markdown table of contents generator,text,transform,planned,Markdown table-of-contents generator,
-markdown-link-extractor,Markdown link extractor,text,transform,planned,Markdown link extractor,
-duplicate-word-finder,Duplicate word finder,text,transform,planned,Duplicate word finder,
-repeated-phrase-finder,Repeated phrase finder,text,transform,planned,Repeated phrase finder,
-strip-html,Strip HTML tags,text,transform,planned,Strip HTML tags,Overlaps html-to-text; this one only removes tags
-phone-number-extractor,Phone number extractor,text,transform,planned,Extract phone numbers,
-hashtag-extractor,Hashtag extractor,text,transform,planned,Extract hashtags and mentions,
-mention-extractor,Mention extractor,text,transform,planned,Extract hashtags and mentions,
-social-character-counter,Social media character counter,text,custom,planned,Social character counter (per-platform limits),
-thread-splitter,Thread splitter,text,transform,planned,Thread splitter,
-line-break-formatter,Line break formatter for social posts,text,transform,planned,Line break formatter for social posts,
-list-union,List union,text,custom,planned,"List set operations (union, intersection, difference, unique across two lists)",Two inputs
-list-intersection,List intersection,text,custom,planned,"List set operations (union, intersection, difference, unique across two lists)",
-list-difference,List difference,text,custom,planned,"List set operations (union, intersection, difference, unique across two lists)",
-list-symmetric-difference,Unique across two lists,text,custom,planned,"List set operations (union, intersection, difference, unique across two lists)",
-levenshtein-distance-calculator,Levenshtein distance calculator,text,custom,planned,Text similarity (Levenshtein and Hamming distance),
-hamming-distance-calculator,Hamming distance calculator,text,custom,planned,Text similarity (Levenshtein and Hamming distance),
-readability-checker,Readability checker,text,custom,planned,"Readability score (Flesch-Kincaid, reading grade)",Both scores on one page
-word-cloud-generator,Word cloud generator,text,custom,planned,Word cloud generator,
-passive-voice-checker,Passive voice checker,text,custom,planned,Passive voice and filler-word detector,English only
-filler-word-checker,Filler word checker,text,custom,planned,Passive voice and filler-word detector,English only
-word-frequency-counter,Word frequency counter,text,transform,planned,Word and character frequency table,
-character-frequency-counter,Character frequency counter,text,transform,planned,Word and character frequency table,
-anagram-checker,Anagram checker,text,custom,planned,"Anagram and palindrome checker, word unscrambler",
-palindrome-checker,Palindrome checker,text,transform,planned,"Anagram and palindrome checker, word unscrambler",
+word-counter,Word counter,text,custom,done,"Word, character, line and reading-time counter",Live stats
+character-counter,Character counter,text,custom,done,"Word, character, line and reading-time counter",
+line-counter,Line counter,text,custom,done,"Word, character, line and reading-time counter",
+reading-time-calculator,Reading time calculator,text,custom,done,"Word, character, line and reading-time counter",
+camel-case-converter,camelCase converter,text,transform,done,"Case converter (camel, snake, kebab, title, sentence)",
+snake-case-converter,snake_case converter,text,transform,done,"Case converter (camel, snake, kebab, title, sentence)",
+kebab-case-converter,kebab-case converter,text,transform,done,"Case converter (camel, snake, kebab, title, sentence)",
+title-case-converter,Title case converter,text,transform,done,"Case converter (camel, snake, kebab, title, sentence)",
+sentence-case-converter,Sentence case converter,text,transform,done,"Case converter (camel, snake, kebab, title, sentence)",
+diff-checker,Diff checker,text,custom,done,Diff checker (two text blocks side by side),Shared two-pane diff component
+sort-lines,Sort lines,text,transform,done,"Sort lines, dedupe lines, reverse, trim whitespace",
+remove-duplicate-lines,Remove duplicate lines,text,transform,done,"Sort lines, dedupe lines, reverse, trim whitespace",
+reverse-lines,Reverse lines,text,transform,done,"Sort lines, dedupe lines, reverse, trim whitespace",
+reverse-text,Reverse text,text,transform,done,"Sort lines, dedupe lines, reverse, trim whitespace",Characters instead of lines; frequent search
+trim-whitespace,Trim whitespace,text,transform,done,"Sort lines, dedupe lines, reverse, trim whitespace",
+find-and-replace,Find and replace,text,custom,done,Find and replace with regex,
+slug-generator,Slug generator,text,transform,done,Slug generator,
+remove-line-breaks,Remove line breaks,text,transform,done,Remove line breaks / add line numbers / wrap text at N columns,
+add-line-numbers,Add line numbers,text,transform,done,Remove line breaks / add line numbers / wrap text at N columns,
+wrap-text,Wrap text,text,transform,done,Remove line breaks / add line numbers / wrap text at N columns,Column width as option
+email-extractor,Email extractor,text,transform,done,"Extract emails, URLs or numbers from a text blob",
+url-extractor,URL extractor,text,transform,done,"Extract emails, URLs or numbers from a text blob",
+number-extractor,Number extractor,text,transform,done,"Extract emails, URLs or numbers from a text blob",
+invisible-character-remover,Invisible character remover,text,transform,done,Invisible character and smart-quote cleaner,
+smart-quote-cleaner,Smart quote cleaner,text,transform,done,Invisible character and smart-quote cleaner,
+comma-separated-to-list,Comma-separated to list,text,transform,done,Text to list / list to comma-separated (and back),Delimiter as option (covers text to list)
+list-to-comma-separated,List to comma-separated,text,transform,done,Text to list / list to comma-separated (and back),
+whitespace-visualizer,Whitespace visualizer,text,custom,done,Whitespace visualizer,
+markdown-toc-generator,Markdown table of contents generator,text,transform,done,Markdown table-of-contents generator,
+markdown-link-extractor,Markdown link extractor,text,transform,done,Markdown link extractor,
+duplicate-word-finder,Duplicate word finder,text,transform,done,Duplicate word finder,
+repeated-phrase-finder,Repeated phrase finder,text,transform,done,Repeated phrase finder,
+strip-html,Strip HTML tags,text,transform,done,Strip HTML tags,Overlaps html-to-text; this one only removes tags
+phone-number-extractor,Phone number extractor,text,transform,done,Extract phone numbers,
+hashtag-extractor,Hashtag extractor,text,transform,done,Extract hashtags and mentions,
+mention-extractor,Mention extractor,text,transform,done,Extract hashtags and mentions,
+social-character-counter,Social media character counter,text,custom,dropped,Social character counter (per-platform limits),"Removed: holds each network's limits, which change"
+thread-splitter,Thread splitter,text,transform,done,Thread splitter,
+line-break-formatter,Line break formatter for social posts,text,transform,done,Line break formatter for social posts,
+list-union,List union,text,custom,done,"List set operations (union, intersection, difference, unique across two lists)",Two inputs
+list-intersection,List intersection,text,custom,done,"List set operations (union, intersection, difference, unique across two lists)",
+list-difference,List difference,text,custom,done,"List set operations (union, intersection, difference, unique across two lists)",
+list-symmetric-difference,Unique across two lists,text,custom,done,"List set operations (union, intersection, difference, unique across two lists)",
+levenshtein-distance-calculator,Levenshtein distance calculator,text,custom,done,Text similarity (Levenshtein and Hamming distance),
+hamming-distance-calculator,Hamming distance calculator,text,custom,done,Text similarity (Levenshtein and Hamming distance),
+readability-checker,Readability checker,text,custom,done,"Readability score (Flesch-Kincaid, reading grade)",Both scores on one page
+word-cloud-generator,Word cloud generator,text,custom,done,Word cloud generator,
+passive-voice-checker,Passive voice checker,text,custom,done,Passive voice and filler-word detector,English only
+filler-word-checker,Filler word checker,text,custom,done,Passive voice and filler-word detector,English only
+word-frequency-counter,Word frequency counter,text,transform,done,Word and character frequency table,
+character-frequency-counter,Character frequency counter,text,transform,done,Word and character frequency table,
+anagram-checker,Anagram checker,text,custom,done,"Anagram and palindrome checker, word unscrambler",
+palindrome-checker,Palindrome checker,text,transform,done,"Anagram and palindrome checker, word unscrambler",
 word-unscrambler,Word unscrambler,text,transform,parked,"Anagram and palindrome checker, word unscrambler",Needs an English dictionary (hundreds of KB)
-add-prefix-to-lines,Add prefix to lines,text,transform,planned,Add prefix / suffix to every line,
-add-suffix-to-lines,Add suffix to lines,text,transform,planned,Add prefix / suffix to every line,
-text-repeater,Text repeater,text,transform,planned,Text repeater,
-zalgo-text-generator,Zalgo text generator,text,transform,planned,Zalgo text and leet speak,
-leet-speak-converter,Leet speak converter,text,transform,planned,Zalgo text and leet speak,
-numeronym-generator,Numeronym generator,text,transform,planned,Numeronym generator (i18n-style),
-bold-first-letters,Bold first letters,text,custom,planned,Bionic reading converter,
-invisible-character-generator,Invisible character generator,text,generate,planned,Invisible character generator,
-string-obfuscator,String obfuscator,text,transform,planned,String obfuscator (mask secrets for screenshots),
-homoglyph-detector,Homoglyph detector,text,custom,planned,Homoglyph detector (spoofed look-alike characters),
-regex-tester,Regex tester,developer,custom,planned,Regex tester with match highlighting and explanation,
-timestamp-to-date,Unix timestamp to date,developer,transform,planned,Unix timestamp ↔ human date converter,
-date-to-timestamp,Date to Unix timestamp,developer,transform,planned,Unix timestamp ↔ human date converter,
-cron-explainer,Cron expression explainer,developer,transform,planned,Cron expression explainer and builder,
-cron-generator,Cron expression generator,developer,custom,planned,Cron expression explainer and builder,
-url-parser,URL parser,developer,custom,planned,"URL parser (split into host, path, query params; strip tracking params)",Tracking params: tracking-parameter-remover
-query-string-to-json,Query string to JSON,developer,transform,planned,Query string ↔ JSON,
-json-to-query-string,JSON to query string,developer,transform,planned,Query string ↔ JSON,
-curl-to-fetch,curl to fetch,developer,transform,planned,curl to fetch/Python/Go code converter,Own curl parser
-curl-to-python,curl to Python,developer,transform,planned,curl to fetch/Python/Go code converter,
-curl-to-go,curl to Go,developer,transform,planned,curl to fetch/Python/Go code converter,
-http-status-codes,HTTP status codes,developer,custom,planned,HTTP status code and MIME type lookup,Searchable reference
-mime-type-lookup,MIME type lookup,developer,custom,planned,HTTP status code and MIME type lookup,
-user-agent-parser,User agent parser,developer,transform,planned,User agent parser,
-chmod-calculator,chmod calculator,developer,custom,planned,chmod calculator (rwx ↔ 755),
-subnet-calculator,Subnet calculator,developer,custom,planned,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",Keyword: cidr
-ipv4-to-ipv6,IPv4 to IPv6,developer,transform,planned,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",
-ipv6-to-ipv4,IPv6 to IPv4,developer,transform,planned,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",Mapped addresses only
-ipv4-to-integer,IPv4 to integer,developer,transform,planned,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",
-integer-to-ipv4,Integer to IPv4,developer,transform,planned,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",
-ipv6-to-integer,IPv6 to integer,developer,transform,planned,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",BigInt
-integer-to-ipv6,Integer to IPv6,developer,transform,planned,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",
-keycode-viewer,Keycode viewer,developer,custom,planned,"Keycode viewer (press a key, see the event codes)",
-llm-token-counter,LLM token counter,developer,custom,parked,LLM token counter,Exact tokenizers are MBs of data; estimate or park?
-json-escape,JSON escape,developer,transform,planned,"String escape/unescape for JSON, SQL, shell, regex",
-json-unescape,JSON unescape,developer,transform,planned,"String escape/unescape for JSON, SQL, shell, regex",
-sql-escape,SQL escape,developer,transform,planned,"String escape/unescape for JSON, SQL, shell, regex",
-sql-unescape,SQL unescape,developer,transform,planned,"String escape/unescape for JSON, SQL, shell, regex",
-shell-escape,Shell escape,developer,transform,planned,"String escape/unescape for JSON, SQL, shell, regex",
-shell-unescape,Shell unescape,developer,transform,planned,"String escape/unescape for JSON, SQL, shell, regex",
-regex-escape,Regex escape,developer,transform,planned,"String escape/unescape for JSON, SQL, shell, regex",
-regex-unescape,Regex unescape,developer,transform,planned,"String escape/unescape for JSON, SQL, shell, regex",
-csv-to-sql,CSV to SQL INSERT,developer,transform,planned,CSV to SQL INSERT,
-json-to-sql,JSON to SQL INSERT,developer,transform,planned,JSON to SQL INSERT,
-sql-in-clause-generator,SQL IN clause generator,developer,transform,planned,SQL IN clause generator (paste a column of IDs),
-subnet-splitter,Subnet splitter,developer,custom,planned,Subnet splitter,
-ip-range-to-cidr,IP range to CIDR,developer,transform,planned,IP range to CIDR,
-jwt-generator,JWT generator,developer,custom,planned,JWT generator / signer,HS and RS/ES via Web Crypto
-har-analyzer,HAR analyzer,developer,custom,planned,HAR network file analyzer,File drop
-http-client,HTTP client,developer,custom,parked,"HTTP client (send a request, inspect the response)",CORS blocks most targets; keep with a warning or drop?
-git-cheat-sheet,Git command reference,developer,custom,planned,Git command reference,Searchable reference
-serp-preview,SERP preview,developer,custom,planned,SERP / Open Graph previewer,
-open-graph-preview,Open Graph preview,developer,custom,planned,SERP / Open Graph previewer,From pasted tags; no fetching
-hex-viewer,Hex viewer,developer,custom,planned,Hex viewer,File drop
-file-type-detector,File type detector,developer,custom,planned,File type detector (magic bytes),File drop
-uuidv7-decoder,UUIDv7 timestamp decoder,developer,transform,planned,UUIDv7 / Snowflake / MongoDB ObjectID timestamp decoder,
-snowflake-id-decoder,Snowflake ID decoder,developer,transform,planned,UUIDv7 / Snowflake / MongoDB ObjectID timestamp decoder,Twitter and Discord epochs
-objectid-decoder,MongoDB ObjectId decoder,developer,transform,planned,UUIDv7 / Snowflake / MongoDB ObjectID timestamp decoder,
-stripe-webhook-verifier,Stripe webhook signature verifier,developer,custom,planned,"Webhook signature verifier (Stripe, GitHub, Slack-style HMAC)",
-github-webhook-verifier,GitHub webhook signature verifier,developer,custom,planned,"Webhook signature verifier (Stripe, GitHub, Slack-style HMAC)",
-slack-webhook-verifier,Slack request signature verifier,developer,custom,planned,"Webhook signature verifier (Stripe, GitHub, Slack-style HMAC)",
-defang-urls,Defang URLs and IPs,developer,transform,planned,Defang / fang URLs and IP addresses,
-refang-urls,Refang URLs and IPs,developer,transform,planned,Defang / fang URLs and IP addresses,
-iam-policy-visualizer,AWS IAM policy visualizer,developer,custom,planned,AWS IAM policy visualizer,
-ldap-filter-builder,LDAP filter builder,developer,custom,planned,LDAP filter builder,
-data-uri-generator,Data URI generator,developer,custom,planned,Data URI generator,Any file; image-to-base64 is images only
-hash-identifier,Hash identifier,developer,transform,planned,Hash identifier (guess the algorithm from a hash),
-email-normalizer,Email address normalizer,developer,transform,planned,Email address normalizer (strip dots and plus-tags),
-safelinks-decoder,Outlook SafeLinks decoder,developer,transform,planned,Outlook SafeLinks decoder,
-ip-range-expander,IPv4 range expander,developer,transform,planned,IPv4 range expander,
-ipv6-ula-generator,IPv6 ULA generator,developer,generate,planned,IPv6 ULA generator,
-mac-address-formatter,MAC address formatter,developer,transform,planned,MAC address formatter and generator,
-mac-address-generator,MAC address generator,developer,generate,planned,"MAC address formatter and generator | Random IP, MAC and team generators",Listed twice in the source
-random-port-generator,Random port generator,developer,generate,planned,Random free port picker,Picks from the unregistered range; cannot check what is free
-security-headers-generator,Security headers generator,web,custom,planned,HTTP security headers generator,
-csp-generator,Content Security Policy generator,web,custom,planned,Content Security Policy (CSP) builder,
-sri-hash-generator,SRI hash generator,web,custom,planned,Subresource Integrity (SRI) hash generator,Pasted content or file; no fetching
-cors-header-generator,CORS header generator,web,custom,planned,CORS header generator and preflight simulator,
-cors-preflight-simulator,CORS preflight simulator,web,custom,planned,CORS header generator and preflight simulator,
-cache-control-generator,Cache-Control header generator,web,custom,planned,Cache-Control header builder,
-htaccess-redirect-generator,.htaccess redirect generator,web,custom,planned,`.htaccess` redirect and meta viewport generators,
-meta-viewport-generator,Meta viewport generator,web,custom,planned,`.htaccess` redirect and meta viewport generators,
-hreflang-generator,hreflang tag generator,web,custom,planned,hreflang and canonical tag generators,
-canonical-tag-generator,Canonical tag generator,web,custom,planned,hreflang and canonical tag generators,
-time-zone-converter,Time zone converter,time,custom,planned,Time zone converter and meeting time finder,Native Intl time zone data
-meeting-planner,Meeting time finder,time,custom,planned,Time zone converter and meeting time finder,
-date-difference-calculator,Date difference calculator,time,calculate,planned,"Date difference calculator (days between, add N working days)",
-add-working-days,Add working days to a date,time,calculate,planned,"Date difference calculator (days between, add N working days)",No public holidays (would need data)
-iso8601-formatter,ISO 8601 date formatter,time,transform,planned,ISO 8601 / RFC 2822 formatter,
-rfc2822-formatter,RFC 2822 date formatter,time,transform,planned,ISO 8601 / RFC 2822 formatter,
-week-number-calculator,Week number calculator,time,calculate,planned,Week number and day-of-year lookup,ISO weeks
-day-of-year-calculator,Day of year calculator,time,calculate,planned,Week number and day-of-year lookup,
-countdown-timer,Countdown timer,time,custom,planned,"Countdown, stopwatch, Pomodoro timer",
-stopwatch,Stopwatch,time,custom,planned,"Countdown, stopwatch, Pomodoro timer",
-pomodoro-timer,Pomodoro timer,time,custom,planned,"Countdown, stopwatch, Pomodoro timer",
-age-calculator,Age calculator,time,calculate,planned,Age calculator,
-relative-time-to-date,Relative time to date,time,transform,planned,"Relative time (""3 days ago"" ↔ date)",
-date-to-relative-time,Date to relative time,time,transform,planned,"Relative time (""3 days ago"" ↔ date)",
-duration-calculator,Duration calculator,time,calculate,planned,Duration calculator,
-world-clock,World clock,time,custom,planned,World clock,
-filetime-to-unix,Windows FILETIME to Unix timestamp,time,transform,planned,Windows FILETIME ↔ Unix timestamp,
-unix-to-filetime,Unix timestamp to Windows FILETIME,time,transform,planned,Windows FILETIME ↔ Unix timestamp,
-date-to-julian,Date to Julian date,time,transform,planned,Julian date and military / Zulu time converters,
-julian-to-date,Julian date to date,time,transform,planned,Julian date and military / Zulu time converters,
-standard-to-military-time,Standard to military time,time,transform,planned,Julian date and military / Zulu time converters,
-military-to-standard-time,Military to standard time,time,transform,planned,Julian date and military / Zulu time converters,
-local-to-zulu-time,Local time to Zulu time,time,transform,planned,Julian date and military / Zulu time converters,
-zulu-to-local-time,Zulu time to local time,time,transform,planned,Julian date and military / Zulu time converters,
-hex-to-rgb,HEX to RGB,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),Shows a swatch
-rgb-to-hex,RGB to HEX,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
-hex-to-hsl,HEX to HSL,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
-hsl-to-hex,HSL to HEX,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
-hex-to-oklch,HEX to OKLCH,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
-oklch-to-hex,OKLCH to HEX,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),Gamut clipping noted in output
-rgb-to-hsl,RGB to HSL,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
-hsl-to-rgb,HSL to RGB,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
-rgb-to-oklch,RGB to OKLCH,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
-oklch-to-rgb,OKLCH to RGB,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
-hsl-to-oklch,HSL to OKLCH,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
-oklch-to-hsl,OKLCH to HSL,color,transform,planned,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
-contrast-checker,Contrast checker,color,custom,planned,Contrast checker (WCAG ratio),
-color-palette-generator,Color palette generator,color,custom,planned,Palette and shade/tint generator,
-color-shade-generator,Color shade generator,color,custom,planned,Palette and shade/tint generator,
-color-tint-generator,Color tint generator,color,custom,planned,Palette and shade/tint generator,
-css-gradient-generator,CSS gradient generator,color,custom,planned,Gradient generator,
-box-shadow-generator,Box-shadow generator,color,custom,planned,"Box-shadow, border-radius, clip-path builders",
-border-radius-generator,Border-radius generator,color,custom,planned,"Box-shadow, border-radius, clip-path builders",
-clip-path-generator,Clip-path generator,color,custom,planned,"Box-shadow, border-radius, clip-path builders",
-px-to-rem,px to rem,color,calculate,planned,px ↔ rem ↔ em converter,Base font size as input
-rem-to-px,rem to px,color,calculate,planned,px ↔ rem ↔ em converter,
-px-to-em,px to em,color,calculate,planned,px ↔ rem ↔ em converter,
-em-to-px,em to px,color,calculate,planned,px ↔ rem ↔ em converter,
-rem-to-em,rem to em,color,calculate,planned,px ↔ rem ↔ em converter,
-em-to-rem,em to rem,color,calculate,planned,px ↔ rem ↔ em converter,
-type-scale-calculator,Type scale calculator,color,custom,planned,Type scale calculator,
-flexbox-playground,Flexbox playground,color,custom,planned,Flexbox / grid playground,
-css-grid-playground,CSS grid playground,color,custom,planned,Flexbox / grid playground,
-cubic-bezier-editor,Cubic-bezier easing editor,color,custom,planned,Cubic-bezier easing editor,
-css-clamp-generator,CSS clamp() generator,color,calculate,planned,CSS clamp() generator (fluid type),
-color-blindness-simulator,Color blindness simulator,color,custom,planned,Colour blindness simulator,Colours or palette; small image optional
-glassmorphism-generator,Glassmorphism generator,color,custom,planned,Glassmorphism generator,
-neumorphism-generator,Neumorphism generator,color,custom,planned,Neumorphism generator,
-css-blob-generator,CSS blob generator,color,custom,planned,CSS blob generator,Border-radius blob; svg-blob-generator draws paths
-css-pattern-generator,CSS pattern generator,color,custom,planned,CSS pattern generator,
-tailwind-color-generator,Tailwind color scale generator,color,custom,planned,Tailwind colour scale generator,
-contrast-matrix,WCAG contrast matrix,color,custom,planned,WCAG contrast matrix,
-golden-ratio-calculator,Golden ratio calculator,color,calculate,planned,Golden ratio calculator,
-8px-grid-calculator,8px grid calculator,color,calculate,planned,8px grid calculator,
-svg-optimizer,SVG optimizer,color,transform,parked,SVG optimizer,SVGO is heavy; measure or park
-svg-viewer,SVG viewer,color,custom,planned,SVG viewer,
-svg-to-jsx,SVG to JSX,color,transform,planned,SVG to React / JSX converter,
-svg-wave-generator,SVG wave generator,color,custom,planned,SVG wave / blob section-divider generator,
-svg-blob-generator,SVG blob generator,color,custom,planned,SVG wave / blob section-divider generator,
-css-loader-generator,CSS loader generator,color,custom,planned,"CSS loader, toggle switch, checkbox and triangle generators",
-css-toggle-switch-generator,CSS toggle switch generator,color,custom,planned,"CSS loader, toggle switch, checkbox and triangle generators",
-css-checkbox-generator,CSS checkbox generator,color,custom,planned,"CSS loader, toggle switch, checkbox and triangle generators",
-css-triangle-generator,CSS triangle generator,color,custom,planned,"CSS loader, toggle switch, checkbox and triangle generators",
-css-glitch-text-generator,CSS glitch text generator,color,custom,planned,CSS text-glitch and keyframe animation generators,
-css-animation-generator,CSS keyframe animation generator,color,custom,planned,CSS text-glitch and keyframe animation generators,
-length-converter,Length converter,calculators,calculate,planned,"Unit converter (length, weight, temperature, data sizes)",
-weight-converter,Weight converter,calculators,calculate,planned,"Unit converter (length, weight, temperature, data sizes)",
-temperature-converter,Temperature converter,calculators,calculate,planned,"Unit converter (length, weight, temperature, data sizes)",
-data-size-converter,Data size converter,calculators,calculate,planned,"Unit converter (length, weight, temperature, data sizes) | Byte/bit and transfer-time calculator",Covers bits and bytes
-transfer-time-calculator,Transfer time calculator,calculators,calculate,planned,Byte/bit and transfer-time calculator,
-percentage-calculator,Percentage calculator,calculators,calculate,planned,"Percentage calculator (X% of Y, percent change)",
-percent-change-calculator,Percent change calculator,calculators,calculate,planned,"Percentage calculator (X% of Y, percent change)",
-aspect-ratio-calculator,Aspect ratio calculator,calculators,calculate,planned,Aspect ratio calculator,
-number-to-roman-numerals,Number to Roman numerals,calculators,transform,planned,Roman numeral converter,
-roman-numerals-to-number,Roman numerals to number,calculators,transform,planned,Roman numeral converter,
-loan-calculator,Loan calculator,calculators,calculate,planned,Loan / compound interest calculator,
-compound-interest-calculator,Compound interest calculator,calculators,calculate,planned,Loan / compound interest calculator,
-tip-calculator,Tip calculator,calculators,calculate,planned,Tip and bill splitter,
-bill-splitter,Bill splitter,calculators,calculate,planned,Tip and bill splitter,
-add-vat-calculator,VAT calculator,calculators,calculate,planned,VAT / sales tax add-and-remove,Adds VAT
-reverse-vat-calculator,Reverse VAT calculator,calculators,calculate,planned,VAT / sales tax add-and-remove,Removes VAT
-sales-tax-calculator,Sales tax calculator,calculators,calculate,planned,VAT / sales tax add-and-remove,
-reverse-sales-tax-calculator,Reverse sales tax calculator,calculators,calculate,planned,VAT / sales tax add-and-remove,
-bmi-calculator,BMI calculator,calculators,calculate,planned,BMI calculator,
-tdee-calculator,Calorie calculator (TDEE),calculators,calculate,planned,Calorie calculator (TDEE),
-fuel-cost-calculator,Fuel cost calculator,calculators,calculate,planned,Fuel cost calculator,
-electricity-cost-calculator,Electricity cost calculator,calculators,calculate,planned,Electricity cost calculator,
-pace-calculator,Running pace calculator,calculators,calculate,planned,Running pace calculator,
-print-size-calculator,DPI and print size calculator,calculators,calculate,planned,DPI and print size calculator,
-number-to-words,Number to words,calculators,transform,planned,Number to words,English only
-amount-in-words,Amount in words (cheque writer),calculators,transform,planned,Amount in words (cheque writer),
-uptime-calculator,SLA uptime calculator,calculators,calculate,planned,SLA / uptime calculator (99.9% → downtime per month),
-math-expression-calculator,Math expression calculator,calculators,transform,planned,Math expression evaluator,Own parser; no eval
-eta-calculator,ETA calculator,calculators,calculate,planned,ETA calculator (X of Y done after Z minutes → finish time),
-time-card-calculator,Time card calculator,calculators,custom,planned,Time card and overtime calculator,Rows of in/out times
-overtime-calculator,Overtime calculator,calculators,calculate,planned,Time card and overtime calculator,
-ohms-law-calculator,Ohm's law calculator,calculators,calculate,planned,Ohm's law and voltage drop calculators,
-voltage-drop-calculator,Voltage drop calculator,calculators,calculate,planned,Ohm's law and voltage drop calculators,
-resistor-color-code-calculator,Resistor color code calculator,calculators,custom,planned,Resistor colour code decoder,
-distance-between-coordinates,Distance between coordinates,calculators,calculate,planned,Haversine distance and coordinate format converter,Haversine
-dms-to-decimal,DMS to decimal degrees,calculators,transform,planned,Haversine distance and coordinate format converter,
-decimal-to-dms,Decimal degrees to DMS,calculators,transform,planned,Haversine distance and coordinate format converter,
-number-to-scientific-notation,Number to scientific notation,calculators,transform,planned,Scientific notation converter,
-scientific-notation-to-number,Scientific notation to number,calculators,transform,planned,Scientific notation converter,
-pressure-converter,Pressure converter,calculators,calculate,planned,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
-energy-converter,Energy converter,calculators,calculate,planned,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
-power-converter,Power converter,calculators,calculate,planned,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
-angle-converter,Angle converter,calculators,calculate,planned,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
-frequency-converter,Frequency converter,calculators,calculate,planned,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
-fuel-economy-converter,Fuel economy converter,calculators,calculate,planned,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
-cooking-converter,Cooking measurement converter,calculators,calculate,planned,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
-bmr-calculator,BMR calculator,calculators,calculate,planned,"BMR, ideal weight and water intake calculators",
-ideal-weight-calculator,Ideal weight calculator,calculators,calculate,planned,"BMR, ideal weight and water intake calculators",
-water-intake-calculator,Water intake calculator,calculators,calculate,planned,"BMR, ideal weight and water intake calculators",
-due-date-calculator,Due date calculator,calculators,calculate,planned,Due date / pregnancy calculator,Also shows weeks pregnant
-cut-list-optimizer,Cut list optimizer,calculators,custom,planned,Cut list optimizer (woodworking),
-average-calculator,Average calculator,math,calculate,planned,Average and weighted average,
-weighted-average-calculator,Weighted average calculator,math,custom,planned,Average and weighted average,Rows of value and weight
-prime-number-checker,Prime number checker,math,calculate,planned,Prime number checker,
-gcd-calculator,GCD calculator,math,calculate,planned,GCD and LCM calculator,
-lcm-calculator,LCM calculator,math,calculate,planned,GCD and LCM calculator,
-fraction-calculator,Fraction calculator,math,calculate,planned,Fraction calculator,
-quadratic-equation-solver,Quadratic equation solver,math,calculate,planned,Quadratic equation solver,
-proportion-calculator,Proportion calculator,math,calculate,planned,Proportion calculator,
-statistics-calculator,Statistics calculator,math,calculate,planned,"Statistics calculator (mean, median, mode, range)",All results on one page
-standard-deviation-calculator,Standard deviation calculator,math,calculate,planned,Standard deviation calculator,
-percentile-calculator,Percentile calculator,math,calculate,planned,Percentile calculator,
-cagr-calculator,CAGR calculator,finance,calculate,planned,CAGR calculator,
-discount-calculator,Discount calculator,finance,calculate,planned,Discount calculator,
-inflation-calculator,Inflation calculator,finance,calculate,parked,Inflation calculator,Historical CPI data per country or user-entered rate?
-savings-goal-calculator,Savings goal calculator,finance,calculate,planned,Savings goal calculator,
-rule-of-72-calculator,Rule of 72 calculator,finance,calculate,planned,Rule of 72,
-unit-price-calculator,Unit price calculator,finance,custom,planned,Unit price comparison,Compares several items
-mortgage-calculator,Mortgage calculator,finance,calculate,planned,Mortgage calculator,
-profit-margin-calculator,Profit margin calculator,finance,calculate,planned,Profit margin calculator,
-markup-calculator,Markup calculator,finance,calculate,planned,Markup calculator,
-break-even-calculator,Break-even calculator,finance,calculate,planned,Break-even calculator,
-commission-calculator,Commission calculator,finance,calculate,planned,Commission calculator,
-hourly-to-annual-salary,Hourly to annual salary,finance,calculate,planned,Hourly ↔ annual salary,
-annual-salary-to-hourly,Annual salary to hourly,finance,calculate,planned,Hourly ↔ annual salary,
-roi-calculator,ROI calculator,finance,calculate,planned,ROI calculator,
-roas-calculator,ROAS calculator,finance,calculate,planned,ROAS calculator,
-ctr-calculator,CTR calculator,finance,calculate,planned,CTR / CPM / CPC calculators,
-cpm-calculator,CPM calculator,finance,calculate,planned,CTR / CPM / CPC calculators,
-cpc-calculator,CPC calculator,finance,calculate,planned,CTR / CPM / CPC calculators,
-freelance-rate-calculator,Freelance rate calculator,finance,calculate,planned,Freelance rate calculator,
-paypal-fee-calculator,PayPal fee calculator,finance,calculate,planned,PayPal / Stripe fee calculator,Fee tables go stale; dated note on page
-stripe-fee-calculator,Stripe fee calculator,finance,calculate,planned,PayPal / Stripe fee calculator,Fee tables go stale; dated note on page
-encrypt-text,Encrypt text,security,custom,planned,Text encrypt/decrypt with a password (AES via Web Crypto),AES-GCM with PBKDF2
-decrypt-text,Decrypt text,security,custom,planned,Text encrypt/decrypt with a password (AES via Web Crypto),
-totp-generator,TOTP generator,security,custom,planned,TOTP code generator (2FA from a secret),RFC 6238 test vectors
-rsa-key-generator,RSA key pair generator,security,generate,planned,RSA / SSH key pair generator,Web Crypto
-ssh-key-generator,SSH key pair generator,security,generate,planned,RSA / SSH key pair generator,Ed25519 via Web Crypto
-certificate-decoder,Certificate decoder,security,transform,planned,Certificate (PEM/X.509) decoder,
-csr-decoder,CSR decoder,security,transform,planned,CSR decoder,
-password-strength-checker,Password strength checker,security,custom,parked,Password strength checker,zxcvbn dictionaries are heavy; own scoring or measure?
-tracking-parameter-remover,Tracking parameter remover,security,transform,planned,URL tracking-parameter stripper,Also named in the URL parser entry
-file-hash-generator,File hash generator,security,custom,planned,File hash / checksum (SHA-256 of a dropped file),File drop
-argon2-hash-generator,Argon2 hash generator,security,transform,parked,Argon2 and scrypt hashing,Needs WebAssembly (heavy)
-scrypt-hash-generator,scrypt hash generator,security,transform,planned,Argon2 and scrypt hashing,
-sha3-hash-generator,SHA-3 hash generator,security,transform,planned,"SHA-3, BLAKE3, CRC32 and Adler-32 hashes",
-blake3-hash-generator,BLAKE3 hash generator,security,transform,planned,"SHA-3, BLAKE3, CRC32 and Adler-32 hashes",
-adler32-calculator,Adler-32 calculator,security,transform,planned,"SHA-3, BLAKE3, CRC32 and Adler-32 hashes",
+add-prefix-to-lines,Add prefix to lines,text,transform,done,Add prefix / suffix to every line,
+add-suffix-to-lines,Add suffix to lines,text,transform,done,Add prefix / suffix to every line,
+text-repeater,Text repeater,text,transform,done,Text repeater,
+zalgo-text-generator,Zalgo text generator,text,transform,done,Zalgo text and leet speak,
+leet-speak-converter,Leet speak converter,text,transform,done,Zalgo text and leet speak,
+numeronym-generator,Numeronym generator,text,transform,done,Numeronym generator (i18n-style),
+bold-first-letters,Bold first letters,text,custom,done,Bionic reading converter,
+invisible-character-generator,Invisible character generator,text,generate,done,Invisible character generator,
+string-obfuscator,String obfuscator,text,transform,done,String obfuscator (mask secrets for screenshots),
+homoglyph-detector,Homoglyph detector,text,custom,done,Homoglyph detector (spoofed look-alike characters),
+regex-tester,Regex tester,developer,custom,done,Regex tester with match highlighting and explanation,
+timestamp-to-date,Unix timestamp to date,time,transform,done,Unix timestamp ↔ human date converter,
+date-to-timestamp,Date to Unix timestamp,time,transform,done,Unix timestamp ↔ human date converter,
+cron-explainer,Cron expression explainer,developer,transform,done,Cron expression explainer and builder,
+cron-generator,Cron expression generator,developer,custom,done,Cron expression explainer and builder,
+url-parser,URL parser,developer,custom,done,"URL parser (split into host, path, query params; strip tracking params)",Tracking params: tracking-parameter-remover
+query-string-to-json,Query string to JSON,developer,transform,done,Query string ↔ JSON,
+json-to-query-string,JSON to query string,developer,transform,done,Query string ↔ JSON,
+curl-to-fetch,curl to fetch,developer,transform,done,curl to fetch/Python/Go code converter,Own curl parser
+curl-to-python,curl to Python,developer,transform,done,curl to fetch/Python/Go code converter,
+curl-to-go,curl to Go,developer,transform,done,curl to fetch/Python/Go code converter,
+http-status-codes,HTTP status codes,developer,custom,done,HTTP status code and MIME type lookup,Searchable reference
+mime-type-lookup,MIME type lookup,developer,custom,done,HTTP status code and MIME type lookup,
+user-agent-parser,User agent parser,developer,transform,done,User agent parser,
+chmod-calculator,chmod calculator,developer,custom,done,chmod calculator (rwx ↔ 755),
+subnet-calculator,Subnet calculator,developer,custom,done,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",Keyword: cidr
+ipv4-to-ipv6,IPv4 to IPv6,developer,transform,done,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",
+ipv6-to-ipv4,IPv6 to IPv4,developer,transform,done,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",Mapped addresses only
+ipv4-to-integer,IPv4 to integer,developer,transform,done,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",
+integer-to-ipv4,Integer to IPv4,developer,transform,done,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",
+ipv6-to-integer,IPv6 to integer,developer,transform,done,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",BigInt
+integer-to-ipv6,Integer to IPv6,developer,transform,done,"CIDR / subnet calculator, IPv4 ↔ IPv6 ↔ integer",
+keycode-viewer,Keycode viewer,device,custom,done,"Keycode viewer (press a key, see the event codes)",
+llm-token-counter,LLM token counter,developer,custom,dropped,LLM token counter,"Depends on vendors' tokenizers, which change"
+json-escape,JSON escape,developer,transform,done,"String escape/unescape for JSON, SQL, shell, regex",
+json-unescape,JSON unescape,developer,transform,done,"String escape/unescape for JSON, SQL, shell, regex",
+sql-escape,SQL escape,developer,transform,done,"String escape/unescape for JSON, SQL, shell, regex",
+sql-unescape,SQL unescape,developer,transform,done,"String escape/unescape for JSON, SQL, shell, regex",
+shell-escape,Shell escape,developer,transform,done,"String escape/unescape for JSON, SQL, shell, regex",
+shell-unescape,Shell unescape,developer,transform,done,"String escape/unescape for JSON, SQL, shell, regex",
+regex-escape,Regex escape,developer,transform,done,"String escape/unescape for JSON, SQL, shell, regex",
+regex-unescape,Regex unescape,developer,transform,done,"String escape/unescape for JSON, SQL, shell, regex",
+csv-to-sql,CSV to SQL INSERT,developer,transform,done,CSV to SQL INSERT,
+json-to-sql,JSON to SQL INSERT,developer,transform,done,JSON to SQL INSERT,
+sql-in-clause-generator,SQL IN clause generator,developer,transform,done,SQL IN clause generator (paste a column of IDs),
+subnet-splitter,Subnet splitter,developer,custom,done,Subnet splitter,
+ip-range-to-cidr,IP range to CIDR,developer,transform,done,IP range to CIDR,
+jwt-generator,JWT generator,developer,custom,done,JWT generator / signer,HS and RS/ES via Web Crypto
+har-analyzer,HAR analyzer,developer,custom,done,HAR network file analyzer,File drop
+http-client,HTTP client,developer,custom,dropped,"HTTP client (send a request, inspect the response)",Browsers block requests to most other sites (CORS)
+git-cheat-sheet,Git command reference,developer,custom,done,Git command reference,Searchable reference
+serp-preview,SERP preview,web,custom,done,SERP / Open Graph previewer,
+open-graph-preview,Open Graph preview,web,custom,done,SERP / Open Graph previewer,From pasted tags; no fetching
+hex-viewer,Hex viewer,developer,custom,done,Hex viewer,File drop
+file-type-detector,File type detector,developer,custom,done,File type detector (magic bytes),File drop
+uuidv7-decoder,UUIDv7 timestamp decoder,developer,transform,done,UUIDv7 / Snowflake / MongoDB ObjectID timestamp decoder,
+snowflake-id-decoder,Snowflake ID decoder,developer,transform,done,UUIDv7 / Snowflake / MongoDB ObjectID timestamp decoder,Twitter and Discord epochs
+objectid-decoder,MongoDB ObjectId decoder,developer,transform,done,UUIDv7 / Snowflake / MongoDB ObjectID timestamp decoder,
+stripe-webhook-verifier,Stripe webhook signature verifier,developer,custom,done,"Webhook signature verifier (Stripe, GitHub, Slack-style HMAC)",
+github-webhook-verifier,GitHub webhook signature verifier,developer,custom,done,"Webhook signature verifier (Stripe, GitHub, Slack-style HMAC)",
+slack-webhook-verifier,Slack request signature verifier,developer,custom,done,"Webhook signature verifier (Stripe, GitHub, Slack-style HMAC)",
+defang-urls,Defang URLs and IPs,developer,transform,done,Defang / fang URLs and IP addresses,
+refang-urls,Refang URLs and IPs,developer,transform,done,Defang / fang URLs and IP addresses,
+iam-policy-visualizer,AWS IAM policy visualizer,developer,custom,done,AWS IAM policy visualizer,
+ldap-filter-builder,LDAP filter builder,developer,custom,done,LDAP filter builder,
+data-uri-generator,Data URI generator,encoding,custom,done,Data URI generator,Any file; image-to-base64 is images only
+hash-identifier,Hash identifier,hashes,transform,done,Hash identifier (guess the algorithm from a hash),
+email-normalizer,Email address normalizer,developer,transform,done,Email address normalizer (strip dots and plus-tags),
+safelinks-decoder,Outlook SafeLinks decoder,developer,transform,done,Outlook SafeLinks decoder,
+ip-range-expander,IPv4 range expander,developer,transform,done,IPv4 range expander,
+ipv6-ula-generator,IPv6 ULA generator,developer,generate,done,IPv6 ULA generator,
+mac-address-formatter,MAC address formatter,developer,transform,done,MAC address formatter and generator,
+mac-address-generator,MAC address generator,developer,generate,done,"MAC address formatter and generator | Random IP, MAC and team generators",Listed twice in the source
+random-port-generator,Random port generator,developer,generate,done,Random free port picker,Picks from the unregistered range; cannot check what is free
+security-headers-generator,Security headers generator,web,custom,done,HTTP security headers generator,
+csp-generator,Content Security Policy generator,web,custom,done,Content Security Policy (CSP) builder,
+sri-hash-generator,SRI hash generator,web,custom,done,Subresource Integrity (SRI) hash generator,Pasted content or file; no fetching
+cors-header-generator,CORS header generator,web,custom,done,CORS header generator and preflight simulator,
+cors-preflight-simulator,CORS preflight simulator,web,custom,done,CORS header generator and preflight simulator,
+cache-control-generator,Cache-Control header generator,web,custom,done,Cache-Control header builder,
+htaccess-redirect-generator,.htaccess redirect generator,web,custom,done,`.htaccess` redirect and meta viewport generators,
+meta-viewport-generator,Meta viewport generator,web,custom,done,`.htaccess` redirect and meta viewport generators,
+hreflang-generator,hreflang tag generator,web,custom,done,hreflang and canonical tag generators,
+canonical-tag-generator,Canonical tag generator,web,custom,done,hreflang and canonical tag generators,
+time-zone-converter,Time zone converter,time,custom,done,Time zone converter and meeting time finder,Native Intl time zone data
+meeting-planner,Meeting time finder,time,custom,done,Time zone converter and meeting time finder,
+date-difference-calculator,Date difference calculator,time,calculate,done,"Date difference calculator (days between, add N working days)",
+add-working-days,Add working days to a date,time,calculate,done,"Date difference calculator (days between, add N working days)",No public holidays (would need data)
+iso8601-formatter,ISO 8601 date formatter,time,transform,done,ISO 8601 / RFC 2822 formatter,
+rfc2822-formatter,RFC 2822 date formatter,time,transform,done,ISO 8601 / RFC 2822 formatter,
+week-number-calculator,Week number calculator,time,calculate,done,Week number and day-of-year lookup,ISO weeks
+day-of-year-calculator,Day of year calculator,time,calculate,done,Week number and day-of-year lookup,
+countdown-timer,Countdown timer,time,custom,done,"Countdown, stopwatch, Pomodoro timer",
+stopwatch,Stopwatch,time,custom,done,"Countdown, stopwatch, Pomodoro timer",
+pomodoro-timer,Pomodoro timer,time,custom,done,"Countdown, stopwatch, Pomodoro timer",
+age-calculator,Age calculator,time,calculate,done,Age calculator,
+relative-time-to-date,Relative time to date,time,transform,done,"Relative time (""3 days ago"" ↔ date)",
+date-to-relative-time,Date to relative time,time,transform,done,"Relative time (""3 days ago"" ↔ date)",
+duration-calculator,Duration calculator,time,calculate,done,Duration calculator,
+world-clock,World clock,time,custom,done,World clock,
+filetime-to-unix,Windows FILETIME to Unix timestamp,time,transform,done,Windows FILETIME ↔ Unix timestamp,
+unix-to-filetime,Unix timestamp to Windows FILETIME,time,transform,done,Windows FILETIME ↔ Unix timestamp,
+date-to-julian,Date to Julian date,time,transform,done,Julian date and military / Zulu time converters,
+julian-to-date,Julian date to date,time,transform,done,Julian date and military / Zulu time converters,
+standard-to-military-time,Standard to military time,time,transform,done,Julian date and military / Zulu time converters,
+military-to-standard-time,Military to standard time,time,transform,done,Julian date and military / Zulu time converters,
+local-to-zulu-time,Local time to Zulu time,time,transform,done,Julian date and military / Zulu time converters,
+zulu-to-local-time,Zulu time to local time,time,transform,done,Julian date and military / Zulu time converters,
+hex-to-rgb,HEX to RGB,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),Shows a swatch
+rgb-to-hex,RGB to HEX,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
+hex-to-hsl,HEX to HSL,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
+hsl-to-hex,HSL to HEX,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
+hex-to-oklch,HEX to OKLCH,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
+oklch-to-hex,OKLCH to HEX,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),Gamut clipping noted in output
+rgb-to-hsl,RGB to HSL,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
+hsl-to-rgb,HSL to RGB,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
+rgb-to-oklch,RGB to OKLCH,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
+oklch-to-rgb,OKLCH to RGB,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
+hsl-to-oklch,HSL to OKLCH,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
+oklch-to-hsl,OKLCH to HSL,color,transform,done,Colour converter (HEX ↔ RGB ↔ HSL ↔ OKLCH),
+contrast-checker,Contrast checker,color,custom,done,Contrast checker (WCAG ratio),
+color-palette-generator,Color palette generator,color,custom,done,Palette and shade/tint generator,
+color-shade-generator,Color shade generator,color,custom,done,Palette and shade/tint generator,
+color-tint-generator,Color tint generator,color,custom,done,Palette and shade/tint generator,
+css-gradient-generator,CSS gradient generator,color,custom,done,Gradient generator,
+box-shadow-generator,Box-shadow generator,color,custom,done,"Box-shadow, border-radius, clip-path builders",
+border-radius-generator,Border-radius generator,color,custom,done,"Box-shadow, border-radius, clip-path builders",
+clip-path-generator,Clip-path generator,color,custom,done,"Box-shadow, border-radius, clip-path builders",
+px-to-rem,px to rem,color,calculate,done,px ↔ rem ↔ em converter,Base font size as input
+rem-to-px,rem to px,color,calculate,done,px ↔ rem ↔ em converter,
+px-to-em,px to em,color,calculate,done,px ↔ rem ↔ em converter,
+em-to-px,em to px,color,calculate,done,px ↔ rem ↔ em converter,
+rem-to-em,rem to em,color,calculate,done,px ↔ rem ↔ em converter,
+em-to-rem,em to rem,color,calculate,done,px ↔ rem ↔ em converter,
+type-scale-calculator,Type scale calculator,color,custom,done,Type scale calculator,
+flexbox-playground,Flexbox playground,color,custom,done,Flexbox / grid playground,
+css-grid-playground,CSS grid playground,color,custom,done,Flexbox / grid playground,
+cubic-bezier-editor,Cubic-bezier easing editor,color,custom,done,Cubic-bezier easing editor,
+css-clamp-generator,CSS clamp() generator,color,calculate,done,CSS clamp() generator (fluid type),
+color-blindness-simulator,Color blindness simulator,color,custom,done,Colour blindness simulator,Colours or palette; small image optional
+glassmorphism-generator,Glassmorphism generator,color,custom,done,Glassmorphism generator,
+neumorphism-generator,Neumorphism generator,color,custom,done,Neumorphism generator,
+css-blob-generator,CSS blob generator,color,custom,done,CSS blob generator,Border-radius blob; svg-blob-generator draws paths
+css-pattern-generator,CSS pattern generator,color,custom,done,CSS pattern generator,
+tailwind-color-generator,Tailwind color scale generator,color,custom,done,Tailwind colour scale generator,
+contrast-matrix,WCAG contrast matrix,color,custom,done,WCAG contrast matrix,
+golden-ratio-calculator,Golden ratio calculator,color,calculate,done,Golden ratio calculator,
+8px-grid-calculator,8px grid calculator,color,calculate,done,8px grid calculator,
+svg-optimizer,SVG optimizer,color,transform,parked,SVG optimizer,"Needs SVGO, which is heavy and not yet measured against the size limit"
+svg-viewer,SVG viewer,color,custom,done,SVG viewer,
+svg-to-jsx,SVG to JSX,code,transform,done,SVG to React / JSX converter,
+svg-wave-generator,SVG wave generator,color,custom,done,SVG wave / blob section-divider generator,
+svg-blob-generator,SVG blob generator,color,custom,done,SVG wave / blob section-divider generator,
+css-loader-generator,CSS loader generator,color,custom,done,"CSS loader, toggle switch, checkbox and triangle generators",
+css-toggle-switch-generator,CSS toggle switch generator,color,custom,done,"CSS loader, toggle switch, checkbox and triangle generators",
+css-checkbox-generator,CSS checkbox generator,color,custom,done,"CSS loader, toggle switch, checkbox and triangle generators",
+css-triangle-generator,CSS triangle generator,color,custom,done,"CSS loader, toggle switch, checkbox and triangle generators",
+css-glitch-text-generator,CSS glitch text generator,color,custom,done,CSS text-glitch and keyframe animation generators,
+css-animation-generator,CSS keyframe animation generator,color,custom,done,CSS text-glitch and keyframe animation generators,
+length-converter,Length converter,calculators,calculate,done,"Unit converter (length, weight, temperature, data sizes)",
+weight-converter,Weight converter,calculators,calculate,done,"Unit converter (length, weight, temperature, data sizes)",
+temperature-converter,Temperature converter,calculators,calculate,done,"Unit converter (length, weight, temperature, data sizes)",
+data-size-converter,Data size converter,calculators,calculate,done,"Unit converter (length, weight, temperature, data sizes) | Byte/bit and transfer-time calculator",Covers bits and bytes
+transfer-time-calculator,Transfer time calculator,cloud,calculate,done,Byte/bit and transfer-time calculator,
+percentage-calculator,Percentage calculator,calculators,calculate,done,"Percentage calculator (X% of Y, percent change)",
+percent-change-calculator,Percent change calculator,calculators,calculate,done,"Percentage calculator (X% of Y, percent change)",
+aspect-ratio-calculator,Aspect ratio calculator,calculators,calculate,done,Aspect ratio calculator,
+number-to-roman-numerals,Number to Roman numerals,calculators,transform,done,Roman numeral converter,
+roman-numerals-to-number,Roman numerals to number,calculators,transform,done,Roman numeral converter,
+loan-calculator,Loan calculator,finance,calculate,done,Loan / compound interest calculator,
+compound-interest-calculator,Compound interest calculator,finance,calculate,done,Loan / compound interest calculator,
+tip-calculator,Tip calculator,calculators,calculate,done,Tip and bill splitter,
+bill-splitter,Bill splitter,calculators,calculate,done,Tip and bill splitter,
+add-vat-calculator,VAT calculator,finance,calculate,done,VAT / sales tax add-and-remove,Adds VAT
+reverse-vat-calculator,Reverse VAT calculator,finance,calculate,done,VAT / sales tax add-and-remove,Removes VAT
+sales-tax-calculator,Sales tax calculator,finance,calculate,done,VAT / sales tax add-and-remove,
+reverse-sales-tax-calculator,Reverse sales tax calculator,finance,calculate,done,VAT / sales tax add-and-remove,
+bmi-calculator,BMI calculator,calculators,calculate,done,BMI calculator,
+tdee-calculator,Calorie calculator (TDEE),calculators,calculate,done,Calorie calculator (TDEE),
+fuel-cost-calculator,Fuel cost calculator,calculators,calculate,done,Fuel cost calculator,
+electricity-cost-calculator,Electricity cost calculator,calculators,calculate,done,Electricity cost calculator,
+pace-calculator,Running pace calculator,calculators,calculate,done,Running pace calculator,
+print-size-calculator,DPI and print size calculator,calculators,calculate,done,DPI and print size calculator,
+number-to-words,Number to words,calculators,transform,done,Number to words,English only
+amount-in-words,Amount in words (cheque writer),finance,transform,done,Amount in words (cheque writer),
+uptime-calculator,SLA uptime calculator,cloud,calculate,done,SLA / uptime calculator (99.9% → downtime per month),
+math-expression-calculator,Math expression calculator,math,transform,done,Math expression evaluator,Own parser; no eval
+eta-calculator,ETA calculator,calculators,calculate,done,ETA calculator (X of Y done after Z minutes → finish time),
+time-card-calculator,Time card calculator,finance,custom,done,Time card and overtime calculator,Rows of in/out times
+overtime-calculator,Overtime calculator,finance,calculate,done,Time card and overtime calculator,
+ohms-law-calculator,Ohm's law calculator,calculators,calculate,done,Ohm's law and voltage drop calculators,
+voltage-drop-calculator,Voltage drop calculator,calculators,calculate,done,Ohm's law and voltage drop calculators,
+resistor-color-code-calculator,Resistor color code calculator,calculators,custom,done,Resistor colour code decoder,
+distance-between-coordinates,Distance between coordinates,calculators,calculate,done,Haversine distance and coordinate format converter,Haversine
+dms-to-decimal,DMS to decimal degrees,calculators,transform,done,Haversine distance and coordinate format converter,
+decimal-to-dms,Decimal degrees to DMS,calculators,transform,done,Haversine distance and coordinate format converter,
+number-to-scientific-notation,Number to scientific notation,math,transform,done,Scientific notation converter,
+scientific-notation-to-number,Scientific notation to number,math,transform,done,Scientific notation converter,
+pressure-converter,Pressure converter,calculators,calculate,done,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
+energy-converter,Energy converter,calculators,calculate,done,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
+power-converter,Power converter,calculators,calculate,done,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
+angle-converter,Angle converter,calculators,calculate,done,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
+frequency-converter,Frequency converter,calculators,calculate,done,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
+fuel-economy-converter,Fuel economy converter,calculators,calculate,done,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
+cooking-converter,Cooking measurement converter,calculators,calculate,done,"More unit converters: pressure, energy, power, angle, frequency, fuel economy, cooking",
+bmr-calculator,BMR calculator,calculators,calculate,done,"BMR, ideal weight and water intake calculators",
+ideal-weight-calculator,Ideal weight calculator,calculators,calculate,done,"BMR, ideal weight and water intake calculators",
+water-intake-calculator,Water intake calculator,calculators,calculate,done,"BMR, ideal weight and water intake calculators",
+due-date-calculator,Due date calculator,calculators,calculate,done,Due date / pregnancy calculator,Also shows weeks pregnant
+cut-list-optimizer,Cut list optimizer,calculators,custom,done,Cut list optimizer (woodworking),
+average-calculator,Average calculator,math,calculate,done,Average and weighted average,
+weighted-average-calculator,Weighted average calculator,math,custom,done,Average and weighted average,Rows of value and weight
+prime-number-checker,Prime number checker,math,calculate,done,Prime number checker,
+gcd-calculator,GCD calculator,math,calculate,done,GCD and LCM calculator,
+lcm-calculator,LCM calculator,math,calculate,done,GCD and LCM calculator,
+fraction-calculator,Fraction calculator,math,calculate,done,Fraction calculator,
+quadratic-equation-solver,Quadratic equation solver,math,calculate,done,Quadratic equation solver,
+proportion-calculator,Proportion calculator,math,calculate,done,Proportion calculator,
+statistics-calculator,Statistics calculator,math,calculate,done,"Statistics calculator (mean, median, mode, range)",All results on one page
+standard-deviation-calculator,Standard deviation calculator,math,calculate,done,Standard deviation calculator,
+percentile-calculator,Percentile calculator,math,calculate,done,Percentile calculator,
+cagr-calculator,CAGR calculator,finance,calculate,done,CAGR calculator,
+discount-calculator,Discount calculator,finance,calculate,done,Discount calculator,
+inflation-calculator,Inflation calculator,finance,calculate,parked,Inflation calculator,"Needs price index data per country, which has to be kept current"
+savings-goal-calculator,Savings goal calculator,finance,calculate,done,Savings goal calculator,
+rule-of-72-calculator,Rule of 72 calculator,finance,calculate,done,Rule of 72,
+unit-price-calculator,Unit price calculator,finance,custom,done,Unit price comparison,Compares several items
+mortgage-calculator,Mortgage calculator,finance,calculate,done,Mortgage calculator,
+profit-margin-calculator,Profit margin calculator,finance,calculate,done,Profit margin calculator,
+markup-calculator,Markup calculator,finance,calculate,done,Markup calculator,
+break-even-calculator,Break-even calculator,finance,calculate,done,Break-even calculator,
+commission-calculator,Commission calculator,finance,calculate,done,Commission calculator,
+hourly-to-annual-salary,Hourly to annual salary,finance,calculate,done,Hourly ↔ annual salary,
+annual-salary-to-hourly,Annual salary to hourly,finance,calculate,done,Hourly ↔ annual salary,
+roi-calculator,ROI calculator,finance,calculate,done,ROI calculator,
+roas-calculator,ROAS calculator,finance,calculate,done,ROAS calculator,
+ctr-calculator,CTR calculator,finance,calculate,done,CTR / CPM / CPC calculators,
+cpm-calculator,CPM calculator,finance,calculate,done,CTR / CPM / CPC calculators,
+cpc-calculator,CPC calculator,finance,calculate,done,CTR / CPM / CPC calculators,
+freelance-rate-calculator,Freelance rate calculator,finance,calculate,done,Freelance rate calculator,
+paypal-fee-calculator,PayPal fee calculator,finance,calculate,dropped,PayPal / Stripe fee calculator,"Removed: holds a company's prices, which change"
+stripe-fee-calculator,Stripe fee calculator,finance,calculate,dropped,PayPal / Stripe fee calculator,"Removed: holds a company's prices, which change"
+encrypt-text,Encrypt text,security,custom,done,Text encrypt/decrypt with a password (AES via Web Crypto),AES-GCM with PBKDF2
+decrypt-text,Decrypt text,security,custom,done,Text encrypt/decrypt with a password (AES via Web Crypto),
+totp-generator,TOTP generator,security,custom,done,TOTP code generator (2FA from a secret),RFC 6238 test vectors
+rsa-key-generator,RSA key pair generator,security,generate,done,RSA / SSH key pair generator,Web Crypto
+ssh-key-generator,SSH key pair generator,security,generate,done,RSA / SSH key pair generator,Ed25519 via Web Crypto
+certificate-decoder,Certificate decoder,security,transform,done,Certificate (PEM/X.509) decoder,
+csr-decoder,CSR decoder,security,transform,done,CSR decoder,
+password-strength-checker,Password strength checker,security,custom,parked,Password strength checker,The zxcvbn dictionaries are heavy; needs its own scoring
+tracking-parameter-remover,Tracking parameter remover,security,transform,done,URL tracking-parameter stripper,Also named in the URL parser entry
+file-hash-generator,File hash generator,hashes,custom,done,File hash / checksum (SHA-256 of a dropped file),File drop
+argon2-hash-generator,Argon2 hash generator,hashes,transform,parked,Argon2 and scrypt hashing,Needs WebAssembly (heavy)
+scrypt-hash-generator,scrypt hash generator,hashes,transform,done,Argon2 and scrypt hashing,
+sha3-hash-generator,SHA-3 hash generator,hashes,transform,done,"SHA-3, BLAKE3, CRC32 and Adler-32 hashes",
+blake3-hash-generator,BLAKE3 hash generator,hashes,transform,done,"SHA-3, BLAKE3, CRC32 and Adler-32 hashes",
+adler32-calculator,Adler-32 calculator,hashes,transform,done,"SHA-3, BLAKE3, CRC32 and Adler-32 hashes",
 pgp-key-generator,PGP key generator,security,generate,parked,"PGP key generation, encrypt, decrypt and sign",OpenPGP.js is hundreds of KB
-pgp-encrypt,PGP encrypt,security,custom,parked,"PGP key generation, encrypt, decrypt and sign",
-pgp-decrypt,PGP decrypt,security,custom,parked,"PGP key generation, encrypt, decrypt and sign",
-pgp-sign,PGP sign,security,custom,parked,"PGP key generation, encrypt, decrypt and sign",
-bip39-generator,BIP39 mnemonic generator,security,generate,planned,BIP39 mnemonic generator,2048-word list (about 13 KB)
-hotp-generator,HOTP generator,security,custom,planned,HOTP code generator,RFC 4226 test vectors
-tone-generator,Tone generator,audio,custom,planned,Tone generator,
-white-noise-generator,White noise generator,audio,custom,planned,White / pink / brown noise,
-pink-noise-generator,Pink noise generator,audio,custom,planned,White / pink / brown noise,
-brown-noise-generator,Brown noise generator,audio,custom,planned,White / pink / brown noise,
-metronome,Metronome,audio,custom,planned,Metronome,
-dtmf-generator,DTMF tone generator,audio,custom,planned,DTMF tone generator,
-text-to-speech,Text to speech,audio,custom,planned,Text-to-speech reader (browser voices),Voices vary by browser and OS
-exponential-backoff-visualizer,Exponential backoff visualizer,cloud,custom,planned,Retry and exponential backoff visualizer,
-rate-limit-calculator,Rate limit calculator,cloud,calculate,planned,Rate limit calculator,
-connection-pool-size-calculator,Connection pool size calculator,cloud,calculate,planned,Connection pool sizer,
-kafka-partition-calculator,Kafka partition calculator,cloud,calculate,planned,Kafka partition calculator,
-cache-hit-ratio-calculator,CDN cache hit ratio calculator,cloud,calculate,planned,CDN cache hit ratio calculator,
-llm-cost-calculator,LLM API cost calculator,cloud,custom,parked,LLM API cost calculator (multi-model),Prices change often; who keeps the table current?
-context-window-visualizer,Context window visualizer,cloud,custom,parked,Context window visualizer,Depends on the token counting decision
-prompt-diff,Prompt diff,cloud,custom,planned,Prompt diff,Reuses the diff component
-rag-chunking-visualizer,RAG chunking visualizer,cloud,custom,planned,RAG chunking visualizer,
-function-calling-schema-generator,Tool / function JSON schema generator,cloud,custom,parked,Tool / function JSON schema generator,The vendors change their formats often; parked until the rest is built
-pii-redactor,PII and secret redactor,cloud,transform,planned,PII and secret redactor for text,One page; both are pattern-based redaction
-ascii-art-generator,ASCII art generator,misc,transform,planned,Text to ASCII art / box-drawing table generator,A few bundled FIGlet fonts
-ascii-table-generator,ASCII table generator,misc,transform,planned,Text to ASCII art / box-drawing table generator,Box-drawing table from CSV
-markdown-table-generator,Markdown table generator,misc,custom,planned,Markdown table generator and CSV ↔ Markdown table,
-csv-to-markdown-table,CSV to Markdown table,misc,transform,planned,Markdown table generator and CSV ↔ Markdown table,
-markdown-table-to-csv,Markdown table to CSV,misc,transform,planned,Markdown table generator and CSV ↔ Markdown table,
-emoji-picker,Emoji picker,misc,custom,planned,Emoji and Unicode character picker with code points,Emoji data about 100–200 KB
-unicode-character-picker,Unicode character picker,misc,custom,parked,Emoji and Unicode character picker with code points,Character names data is MBs; a smaller subset?
-fancy-text-generator,Fancy text generator,misc,transform,planned,"Fancy/Unicode text styles (bold, strikethrough)",All styles listed at once
-bold-text-generator,Bold text generator,misc,transform,planned,"Fancy/Unicode text styles (bold, strikethrough)",
-strikethrough-text-generator,Strikethrough text generator,misc,transform,planned,"Fancy/Unicode text styles (bold, strikethrough)",
-column-letter-to-number,Column letter to number,misc,transform,planned,Spreadsheet column letter ↔ number,
-column-number-to-letter,Column number to letter,misc,transform,planned,Spreadsheet column letter ↔ number,
-semver-comparator,Semver comparator,misc,custom,planned,Semver comparator and range tester,
-semver-range-tester,Semver range tester,misc,custom,planned,Semver comparator and range tester,
-iban-validator,IBAN validator,misc,transform,planned,IBAN / credit card (Luhn) / VAT number validator,
-credit-card-validator,Credit card validator (Luhn),misc,transform,planned,IBAN / credit card (Luhn) / VAT number validator,
-vat-number-validator,VAT number validator,misc,transform,planned,IBAN / credit card (Luhn) / VAT number validator,Format and checksum only; no VIES lookup
-cron-schedule-preview,Cron next-run preview,misc,transform,planned,Crontab next-run previewer,
-screen-resolution-checker,Screen resolution checker,misc,custom,planned,"Screen resolution, viewport and device-pixel-ratio reporter",
-viewport-size-checker,Viewport size checker,misc,custom,planned,"Screen resolution, viewport and device-pixel-ratio reporter",
-device-pixel-ratio-checker,Device pixel ratio checker,misc,custom,planned,"Screen resolution, viewport and device-pixel-ratio reporter",
-what-is-my-ip,What is my IP,misc,custom,dropped,"""What is my IP"" and request header echo (the one entry that needs a small server endpoint)",Needs a server
-keyboard-test,Keyboard test,misc,custom,planned,"Device tests: keyboard, mouse, dead pixel, webcam and microphone",
-mouse-test,Mouse test,misc,custom,planned,"Device tests: keyboard, mouse, dead pixel, webcam and microphone",
-dead-pixel-test,Dead pixel test,misc,custom,planned,"Device tests: keyboard, mouse, dead pixel, webcam and microphone",
-webcam-test,Webcam test,misc,custom,planned,"Device tests: keyboard, mouse, dead pixel, webcam and microphone",
-microphone-test,Microphone test,misc,custom,planned,"Device tests: keyboard, mouse, dead pixel, webcam and microphone",
-spin-the-wheel,Spin the wheel,fun,custom,planned,Spin the wheel / random picker wheel,
-bracket-generator,Bracket generator,fun,custom,planned,Bracket and tier list maker,
-tier-list-maker,Tier list maker,fun,custom,planned,Bracket and tier list maker,
-bingo-card-generator,Bingo card generator,fun,custom,planned,"Bingo card, word search and maze generators",
-word-search-generator,Word search generator,fun,custom,planned,"Bingo card, word search and maze generators",
-maze-generator,Maze generator,fun,custom,planned,"Bingo card, word search and maze generators",
-secret-santa-generator,Secret Santa generator,fun,custom,planned,Secret Santa drawer,
-chess-clock,Chess clock,fun,custom,planned,Chess clock / board game timer,
-typing-test,Typing speed test,fun,custom,planned,Typing speed test,
-sorting-algorithm-visualizer,Sorting algorithm visualizer,fun,custom,planned,Sorting algorithm visualizer,
-enigma-machine-simulator,Enigma machine simulator,fun,custom,planned,Enigma machine simulator,
+pgp-encrypt,PGP encrypt,security,custom,parked,"PGP key generation, encrypt, decrypt and sign",Needs OpenPGP.js (hundreds of KB)
+pgp-decrypt,PGP decrypt,security,custom,parked,"PGP key generation, encrypt, decrypt and sign",Needs OpenPGP.js (hundreds of KB)
+pgp-sign,PGP sign,security,custom,parked,"PGP key generation, encrypt, decrypt and sign",Needs OpenPGP.js (hundreds of KB)
+bip39-generator,BIP39 mnemonic generator,security,generate,done,BIP39 mnemonic generator,2048-word list (about 13 KB)
+hotp-generator,HOTP generator,security,custom,done,HOTP code generator,RFC 4226 test vectors
+tone-generator,Tone generator,audio,custom,done,Tone generator,
+white-noise-generator,White noise generator,audio,custom,done,White / pink / brown noise,
+pink-noise-generator,Pink noise generator,audio,custom,done,White / pink / brown noise,
+brown-noise-generator,Brown noise generator,audio,custom,done,White / pink / brown noise,
+metronome,Metronome,audio,custom,done,Metronome,
+dtmf-generator,DTMF tone generator,audio,custom,done,DTMF tone generator,
+text-to-speech,Text to speech,audio,custom,done,Text-to-speech reader (browser voices),Voices vary by browser and OS
+exponential-backoff-visualizer,Exponential backoff visualizer,cloud,custom,done,Retry and exponential backoff visualizer,
+rate-limit-calculator,Rate limit calculator,cloud,calculate,done,Rate limit calculator,
+connection-pool-size-calculator,Connection pool size calculator,cloud,calculate,done,Connection pool sizer,
+kafka-partition-calculator,Kafka partition calculator,cloud,calculate,done,Kafka partition calculator,
+cache-hit-ratio-calculator,CDN cache hit ratio calculator,cloud,calculate,done,CDN cache hit ratio calculator,
+llm-cost-calculator,LLM API cost calculator,cloud,custom,dropped,LLM API cost calculator (multi-model),"Depends on vendors' prices, which change"
+context-window-visualizer,Context window visualizer,cloud,custom,dropped,Context window visualizer,"Depends on vendors' model sizes, which change"
+prompt-diff,Prompt diff,text,custom,done,Prompt diff,Reuses the diff component
+rag-chunking-visualizer,RAG chunking visualizer,text,custom,done,RAG chunking visualizer,
+function-calling-schema-generator,Tool / function JSON schema generator,cloud,custom,dropped,Tool / function JSON schema generator,"Depends on vendors' formats, which change"
+pii-redactor,PII and secret redactor,security,transform,done,PII and secret redactor for text,One page; both are pattern-based redaction
+ascii-art-generator,ASCII art generator,text,transform,done,Text to ASCII art / box-drawing table generator,A few bundled FIGlet fonts
+ascii-table-generator,Text table generator (ASCII borders),formatting,transform,done,Text to ASCII art / box-drawing table generator,Box-drawing table from CSV
+markdown-table-generator,Markdown table generator,formatting,custom,done,Markdown table generator and CSV ↔ Markdown table,
+csv-to-markdown-table,CSV to Markdown table,formatting,transform,done,Markdown table generator and CSV ↔ Markdown table,
+markdown-table-to-csv,Markdown table to CSV,formatting,transform,done,Markdown table generator and CSV ↔ Markdown table,
+emoji-picker,Emoji picker,text,custom,done,Emoji and Unicode character picker with code points,Emoji data about 100–200 KB
+unicode-character-picker,Unicode character picker,text,custom,parked,Emoji and Unicode character picker with code points,The character names data is several MB
+fancy-text-generator,Fancy text generator,text,transform,done,"Fancy/Unicode text styles (bold, strikethrough)",All styles listed at once
+bold-text-generator,Bold text generator,text,transform,done,"Fancy/Unicode text styles (bold, strikethrough)",
+strikethrough-text-generator,Strikethrough text generator,text,transform,done,"Fancy/Unicode text styles (bold, strikethrough)",
+column-letter-to-number,Column letter to number,calculators,transform,done,Spreadsheet column letter ↔ number,
+column-number-to-letter,Column number to letter,calculators,transform,done,Spreadsheet column letter ↔ number,
+semver-comparator,Semver comparator,developer,custom,done,Semver comparator and range tester,
+semver-range-tester,Semver range tester,developer,custom,done,Semver comparator and range tester,
+iban-validator,IBAN validator,finance,transform,done,IBAN / credit card (Luhn) / VAT number validator,
+credit-card-validator,Credit card validator (Luhn),finance,transform,done,IBAN / credit card (Luhn) / VAT number validator,
+vat-number-validator,VAT number validator,finance,transform,done,IBAN / credit card (Luhn) / VAT number validator,Format and checksum only; no VIES lookup
+cron-schedule-preview,Cron schedule preview,developer,transform,done,Crontab next-run previewer,
+screen-resolution-checker,Screen resolution checker,device,custom,done,"Screen resolution, viewport and device-pixel-ratio reporter",
+viewport-size-checker,Viewport size checker,device,custom,done,"Screen resolution, viewport and device-pixel-ratio reporter",
+device-pixel-ratio-checker,Device pixel ratio checker,device,custom,done,"Screen resolution, viewport and device-pixel-ratio reporter",
+what-is-my-ip,What is my IP,web,custom,dropped,"""What is my IP"" and request header echo (the one entry that needs a small server endpoint)",Needs a server
+keyboard-test,Keyboard test,device,custom,done,"Device tests: keyboard, mouse, dead pixel, webcam and microphone",
+mouse-test,Mouse test,device,custom,done,"Device tests: keyboard, mouse, dead pixel, webcam and microphone",
+dead-pixel-test,Dead pixel test,device,custom,done,"Device tests: keyboard, mouse, dead pixel, webcam and microphone",
+webcam-test,Webcam test,device,custom,done,"Device tests: keyboard, mouse, dead pixel, webcam and microphone",
+microphone-test,Microphone test,device,custom,done,"Device tests: keyboard, mouse, dead pixel, webcam and microphone",
+spin-the-wheel,Spin the wheel,fun,custom,done,Spin the wheel / random picker wheel,
+bracket-generator,Bracket generator,fun,custom,done,Bracket and tier list maker,
+tier-list-maker,Tier list maker,fun,custom,done,Bracket and tier list maker,
+bingo-card-generator,Bingo card generator,fun,custom,done,"Bingo card, word search and maze generators",
+word-search-generator,Word search generator,fun,custom,done,"Bingo card, word search and maze generators",
+maze-generator,Maze generator,fun,custom,done,"Bingo card, word search and maze generators",
+secret-santa-generator,Secret Santa generator,fun,custom,done,Secret Santa drawer,
+chess-clock,Chess clock,fun,custom,done,Chess clock / board game timer,
+typing-test,Typing speed test,fun,custom,done,Typing speed test,
+sorting-algorithm-visualizer,Sorting algorithm visualizer,fun,custom,done,Sorting algorithm visualizer,
+enigma-machine-simulator,Enigma machine simulator,fun,custom,done,Enigma machine simulator,

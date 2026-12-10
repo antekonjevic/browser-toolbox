@@ -1,4 +1,5 @@
 // Julian dates back to calendar dates.
+import { checkCommas } from '#lib/math/check-commas.js'
 import { eachLine } from '#lib/text/lines.js'
 import { writeDay } from '#lib/time/dates.js'
 import { JULIAN_KIND_FIELD, julianKind, julianToMs, readOrdinalCode } from '#lib/time/julian.js'
@@ -23,6 +24,8 @@ export const run = (input, { kind: chosen }) =>
     if (kind === 'ordinal' || kind === 'short') {
       return writeDay(readOrdinalCode(line, kind === 'short'))
     }
+    // "2461071,5" may be meant as a half day: not read as 24610715.
+    checkCommas(line)
     const clean = line.replace(/[\s,_]/g, '')
     if (!/^-?\d+(\.\d+)?$/.test(clean)) {
       throw new ToolError(
@@ -75,6 +78,8 @@ export const examples = [
 
 export const invalid = [
   'someday',
+  '2461071,5',
+  { input: '61071,25', options: { kind: 'mjd' } },
   '2026-01-31',
   '1e7',
   '99999999999',

@@ -12,5 +12,5 @@ export default {
     'bluesky thread',
     'split long post',
   ],
-  related: ['social-character-counter', 'line-break-formatter', 'wrap-text'],
+  related: ['character-counter', 'line-break-formatter', 'wrap-text'],
 }

@@ -1,3 +1,4 @@
+import { runPattern } from '#lib/text/patterns.js'
 import { ToolError } from '#toolkit/tool-error.js'
 
 export const outputLabel = 'Result'
@@ -47,10 +48,12 @@ export function build(values) {
   const { text, find, replace, regex } = values
   if (find === '') return { count: 0, text }
   const search = pattern(values)
-  const count = (text.match(search) ?? []).length
-  if (!regex) return { count, text: text.replace(search, () => replace) }
-  const replacement = replace.replace(/\\([nt\\])/g, (_, char) => ESCAPES[char])
-  return { count, text: text.replace(search, replacement) }
+  return runPattern(() => {
+    const count = (text.match(search) ?? []).length
+    if (!regex) return { count, text: text.replace(search, () => replace) }
+    const replacement = replace.replace(/\\([nt\\])/g, (_, char) => ESCAPES[char])
+    return { count, text: text.replace(search, replacement) }
+  })
 }
 
 export const examples = [
@@ -92,4 +95,8 @@ export const examples = [
   { values: { text: 'Nothing to find yet.' }, output: { count: 0, text: 'Nothing to find yet.' } },
 ]
 
-export const invalid = [{ values: { text: 'text', find: '(unclosed', regex: true } }]
+export const invalid = [
+  { values: { text: 'text', find: '(unclosed', regex: true } },
+  // Valid, but too large for a browser to run.
+  { values: { text: 'text', find: 'a'.repeat(300000), regex: true } },
+]

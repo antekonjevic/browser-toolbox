@@ -7,7 +7,6 @@ export default {
   keywords: [
     'are these anagrams',
     'anagram test',
-    'anagram solver',
     'compare letters',
     'word puzzle',
     'anagram detector',

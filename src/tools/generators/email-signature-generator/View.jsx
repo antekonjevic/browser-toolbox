@@ -29,7 +29,7 @@ function Signature({ result }) {
       </Paper>
       {result?.hasImage && (
         <Text size="sm" c="dimmed">
-          The grey box stands in for your image. This page loads nothing from other sites; your mail
+          The gray box stands in for your image. This page loads nothing from other sites; your mail
           program loads the image when it shows the signature.
         </Text>
       )}

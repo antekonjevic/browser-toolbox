@@ -1,7 +1,9 @@
 #!/bin/sh
-# Runs before every push: lint, format check, unit tests, build and the
-# browser tests, which no pipeline runs. It tests the files as they are on
-# disk. `git push --no-verify` skips it.
+# Not switched on by default. To run everything before each push, switch it
+# on once with: git config core.hooksPath .githooks
+# It runs lint, the format check, the unit tests, the build and the browser
+# tests on the files as they are on disk (about 15 minutes).
+# `git push --no-verify` skips it.
 set -e
 npm run lint
 npm run format:check

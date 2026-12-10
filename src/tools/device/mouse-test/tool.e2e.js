@@ -14,7 +14,9 @@ export default async function mouseTest({ page, expect, expectAccessible }) {
   await expect(mark('left')).toHaveAttribute('data-state', 'held')
   await page.mouse.up()
   await expect(mark('left')).toHaveAttribute('data-state', 'seen')
-  // A double click as a hand makes it: a tenth of a second between the two.
+  // A double click as a hand makes it: a tenth of a second between the two,
+  // and as long after the press before. Faster, the tool takes it for a worn switch.
+  await page.waitForTimeout(100)
   await page.mouse.click(box.x + box.width / 2, box.y + 20)
   await page.waitForTimeout(100)
   await page.mouse.click(box.x + box.width / 2, box.y + 20)

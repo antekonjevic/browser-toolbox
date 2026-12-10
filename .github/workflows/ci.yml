@@ -1,8 +1,8 @@
 name: Test and deploy
 
 # Every push and pull request is tested and built; a push to main is then
-# published. The browser tests are not run here: the pre-push hook in
-# .githooks runs them on the machine that pushes.
+# published. The browser tests run beside that and the deploy does not wait
+# for them: when they fail, the run turns red after the site is published.
 on:
   push:
     branches: [main]
@@ -54,9 +54,36 @@ jobs:
         with:
           path: dist/client
 
+  browser:
+    name: Browser tests (${{ matrix.shard }} of 4)
+    runs-on: ubuntu-latest
+    concurrency:
+      group: browser-${{ matrix.shard }}-${{ github.ref }}
+      cancel-in-progress: true
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --shard=${{ matrix.shard }}/4
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-traces-${{ matrix.shard }}
+          path: test-results/
+          retention-days: 7
+
   deploy:
     name: Deploy to GitHub Pages
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # Not the browser job: see the note at the top.
     needs: [unit, build]
     runs-on: ubuntu-latest
     permissions:

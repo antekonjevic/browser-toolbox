@@ -14,6 +14,10 @@ import { useEffect, useId, useRef, useState } from 'react'
  * phone, the choices stand below each other, so that the page never has to be
  * scrolled sideways.
  */
+// One under the other, a choice may still be longer than the screen is wide
+// (a long label in a wide font on a narrow phone): it then takes several lines.
+const STACKED = { root: { maxWidth: '100%' }, label: { whiteSpace: 'normal' } }
+
 function Choices({ field, value, onChange }) {
   const labelId = useId()
   const place = useRef(null)
@@ -44,6 +48,7 @@ function Choices({ field, value, onChange }) {
         value={value}
         onChange={onChange}
         orientation={stacked ? 'vertical' : 'horizontal'}
+        styles={stacked ? STACKED : undefined}
       />
     </div>
   )

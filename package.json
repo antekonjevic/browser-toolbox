@@ -31,8 +31,7 @@
     "test:e2e": "npm run build && playwright test",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "prepare": "git config core.hooksPath .githooks || exit 0"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@mantine/core": "^9.9.0",

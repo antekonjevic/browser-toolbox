@@ -26,6 +26,8 @@ npm run test:e2e       # build, then browser tests (Playwright)
 
 Before the first `npm run test:e2e`, install the test browser with `npx playwright install chromium`.
 
+Every push is tested on GitHub. To run the same checks on your machine before each push (about 15 minutes), switch on the hook in [.githooks/pre-push](.githooks/pre-push) once with `git config core.hooksPath .githooks`. `git push --no-verify` skips it, and `git config --unset core.hooksPath` switches it off again.
+
 ## License
 
 [MIT](LICENSE). The notices of the data the site includes are in [THIRD-PARTY.md](THIRD-PARTY.md); the build collects them, with the licenses of the packages in its code, into `licenses.txt`, which the footer links to.

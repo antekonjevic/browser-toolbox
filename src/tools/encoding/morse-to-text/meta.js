@@ -8,5 +8,5 @@ export default {
   related: ['text-to-morse', 'nato-alphabet-to-text'],
   inverse: 'text-to-morse',
   notice:
-    'To hear Morse code or flash it as light, try the Morse coder at antekonjevic.github.io/browser-morse-coder.',
+    'To hear Morse code or flash it as light, try the Morse coder at morse-coder.konjevicante.com.',
 }

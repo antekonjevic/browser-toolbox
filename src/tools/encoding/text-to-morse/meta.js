@@ -9,5 +9,5 @@ export default {
   inverse: 'morse-to-text',
   roundTrip: true,
   notice:
-    'To hear Morse code or flash it as light, try the Morse coder at antekonjevic.github.io/browser-morse-coder.',
+    'To hear Morse code or flash it as light, try the Morse coder at morse-coder.konjevicante.com.',
 }

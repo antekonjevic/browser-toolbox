@@ -84,7 +84,13 @@ describe('CopyFormatted', () => {
 })
 
 describe('OutputBox', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
   it('names its copy button when a page has several, and can be one line high', () => {
+    // Mantine sets the height of a text area only outside its test mode.
+    vi.stubEnv('NODE_ENV', 'development')
     renderWithTheme(
       <>
         <OutputBox label="Name" value="mail._domainkey" minRows={1} copyName="name" />

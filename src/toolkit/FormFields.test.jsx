@@ -1,7 +1,7 @@
 import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderWithTheme } from '../../tests/render.jsx'
 import { describeSettings } from './Fields.jsx'
 import { initialFieldState } from './fields.js'
@@ -48,7 +48,13 @@ function Form({ errors, types, list = fields }) {
 const state = () => JSON.parse(screen.getByTestId('state').textContent)
 
 describe('FormFields', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
   it('draws every type of field with its label, and gives what is entered', async () => {
+    // Mantine sets the height of a text area only outside its test mode.
+    vi.stubEnv('NODE_ENV', 'development')
     renderWithTheme(<Form />)
     await userEvent.type(screen.getByRole('textbox', { name: 'Title' }), 'Hi')
     await userEvent.type(screen.getByRole('textbox', { name: 'Body' }), 'One{Enter}two')

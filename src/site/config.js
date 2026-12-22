@@ -6,7 +6,7 @@ export const LAUNCHED = true
 
 export const SITE_NAME = 'Toolbox'
 export const REPO_URL = 'https://github.com/antekonjevic/browser-toolbox'
-export const QR_APP_URL = 'https://antekonjevic.github.io/browser-qr-code-generator/'
+export const QR_APP_URL = 'https://qr-code-generator.konjevicante.com/'
 export const SITE_URL = 'https://toolbox.konjevicante.com'
 export const SITE_DESCRIPTION =
   'Hundreds of small single-purpose tools that run entirely in your browser. Nothing you type leaves your device.'

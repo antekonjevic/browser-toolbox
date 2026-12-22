@@ -7,7 +7,7 @@ export function Footer() {
     <footer>
       <Divider mt={48} mb="md" />
       <Text size="sm" c="dimmed">
-        Everything you type stays in your browser. Toolbox is hosted on GitHub Pages, which, like
+        Everything you type stays in your browser. Toolbox is hosted on our own server, which, like
         any web host, sees your IP address and the pages you load.
       </Text>
       <Box mt="md">
